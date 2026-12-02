@@ -1246,6 +1246,32 @@ regenerated: its assessment and spatial blocks cite methodological notes, not CS
 State on 2026-11-22: none of the six species has a field row, so all needed fields are gaps
 (`docs/parameter_gaps.md`, with suggested modes per species for the user to decide).
 
+**T23. Mechanical field rows for the six rust-affected species** [decided, 2026-12-02]
+Drafted 2026-11-22 and approved by the user. 20 rows per species (120 in all), added to
+`data/rust_species_params.csv`, each citing this entry. They copy *M. nodosa*'s reasoning for
+fields that are model machinery rather than species biology, so all species share them:
+- *Rust level from the shared anchor* (C2, T18): `rust_pressure` = 1 (neutral multiplier);
+  `annual_env_alpha` = 14 and `annual_env_beta` = 6, derived from the anchor (0.70 × 20).
+- *Resprout delay from rust* (C5): `delay__max_effect` = 1.79 = 1 / (0.8 × 0.70), from the shared
+  microsite mean and anchor level (recompute if either changes); `delay__form` linear; its
+  `half_sat` and `hill` fixed at 1 (no effect under the linear form).
+- *Fixed forms* (T6): senescence `sigmoid` (the only bounded rising form); rust-resprout
+  `saturating`, its `hill` fixed at 1 (no effect).
+- *Fire machinery* (D3, T13): `fire_extent_mode` stand; `resprout_delay_dist` fixed;
+  `resprout_recovery` countdown; `resprout_prob_recovery` 1/3 and `fire_kill_prob` 0.35, both with
+  no effect under the current settings.
+- *Resistance placeholders* (CLAUDE.md rule 1; E3): one locus, effect 1, dominance 1, starting
+  frequency 0.
+- *Microsite* (C1): Beta(20, 5) in every species. [assumption] No data for any species; kept the
+  same so species differ only where evidence says they do.
+Judgement calls within these, accepted: microsite Beta(20, 5) for all species; `resprout_recovery`
+fixed at countdown (M. nodosa had a choice prior); rust-resprout form fixed at saturating (the
+M. nodosa reason holds exactly only at the anchor's pressure); `delay__max_effect` is a formula,
+not data.
+Left out, pending the user's decisions: mode choices, shade on or off, forms of the flowering,
+fruit and juvenile terms, `fire_stand_cover`, `selfing_rate`, `rust_site_sd`. Gaps per species
+fall from 67 to 47 (`docs/parameter_gaps.md`).
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1290,3 +1316,4 @@ State on 2026-11-22: none of the six species has a field row, so all needed fiel
 | 2026-11-20 | T15 | Species `fire_exposure` (optional, habitat share of cell fire rate); fire-change scenario (from a year: rate and fire size multiplied, optional ramp), set by runners, paired with baseline |
 | 2026-11-21 | T21 | Rust suppression of flowering and fruit: site pressure in both hooks; mothers weighted by fruit success; optional flowering driver `damage` (crown damage D); census columns; mature count unchanged, a prospective "will never reproduce" test left for later |
 | 2026-11-22 | T22 | Species files generated from the CSV by `scripts/csv_to_yaml.R`; only rows named after model fields fill them; literature rows are evidence linked by `data/param_evidence_map.csv`; gaps in `docs/parameter_gaps.md` |
+| 2026-12-02 | T23 | Mechanical field rows (anchor-derived rust level, fixed forms, fire machinery, resistance placeholders, microsite) added for the six species, as for M. nodosa |
