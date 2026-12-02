@@ -1272,6 +1272,31 @@ Left out, pending the user's decisions: mode choices, shade on or off, forms of 
 fruit and juvenile terms, `fire_stand_cover`, `selfing_rate`, `rust_site_sd`. Gaps per species
 fall from 67 to 47 (`docs/parameter_gaps.md`).
 
+**T24. Modes per species** [decided, 2026-12-02]
+The user approved the suggested modes in `docs/parameter_gaps.md` section 2. 25 rows
+(`model_choice`, one field rust_arrival_year from a field observation) added to
+`data/rust_species_params.csv`, each citing this entry and its evidence row:
+
+| Species | clonal_mode | rust_hazard_mode | rust_anchor mode | rust_flower_driver | Other |
+|---|---|---|---|---|---|
+| *R. rubescens* | genet | damage | sdm | damage | |
+| *R. psidioides* | genet | damage | constant | damage | |
+| *U. australis* | genet | instant | sdm | pressure | rust_arrival_year 2018 |
+| *A. beckleri* | none | instant | sdm_gradient | pressure | |
+| *D. humile* | none | instant | sdm | pressure | |
+| *B. leptopetala* | none | instant | sdm | pressure | |
+
+- Defaults are recorded as rows too, so each species' choice is explicit.
+- *U. australis* hazard: no recommendation was made (impact distributions 2020-21 and 2024 could
+  support damage mode); the default `instant` is kept. [open] Revisit before calibration.
+- *U. australis* arrival: rust first detected on the species 2018-2019; the earlier year is taken.
+- *A. beckleri* `sdm_gradient`: the gradient itself is a run-level draw (`rust_gradient`); its
+  range is set when the species' range runs are planned.
+- Not modes, still priors: *U. australis* low `fire_exposure` ("very rarely burns") and the
+  exposure of the other rainforest species (T15).
+Effect on gaps: the clonal and damage modes add their fields, so needed fields with no row are 62
+(*R. rubescens*, *R. psidioides*), 53 (*U. australis*) and 47 (the other three).
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1317,3 +1342,4 @@ fall from 67 to 47 (`docs/parameter_gaps.md`).
 | 2026-11-21 | T21 | Rust suppression of flowering and fruit: site pressure in both hooks; mothers weighted by fruit success; optional flowering driver `damage` (crown damage D); census columns; mature count unchanged, a prospective "will never reproduce" test left for later |
 | 2026-11-22 | T22 | Species files generated from the CSV by `scripts/csv_to_yaml.R`; only rows named after model fields fill them; literature rows are evidence linked by `data/param_evidence_map.csv`; gaps in `docs/parameter_gaps.md` |
 | 2026-12-02 | T23 | Mechanical field rows (anchor-derived rust level, fixed forms, fire machinery, resistance placeholders, microsite) added for the six species, as for M. nodosa |
+| 2026-12-02 | T24 | Modes per species: clonal genet for R. rubescens, R. psidioides, U. australis; damage mode and damage-driven flowering for the two Rhodo- species; constant pressure for R. psidioides, latitude gradient for A. beckleri; U. australis rust from 2018 |
