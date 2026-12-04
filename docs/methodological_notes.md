@@ -1297,6 +1297,25 @@ The user approved the suggested modes in `docs/parameter_gaps.md` section 2. 25 
 Effect on gaps: the clonal and damage modes add their fields, so needed fields with no row are 62
 (*R. rubescens*, *R. psidioides*), 53 (*U. australis*) and 47 (the other three).
 
+**T25. Age at first flowering prior for R. rubescens and R. psidioides** [decided, 2026-12-02]
+`age_first_flower_mean`: prior [2, 8] yr for both species, set by the user (value 5, the midpoint).
+Evidence (web search and the listing documents, 2026-12-02):
+- No source gives an age at first reproduction for either species: not the NSW TSSC conservation
+  assessments or final determination, nor the EPBC Conservation Advice. The listings give only
+  generation length: *R. rubescens* at least 30-40 yr, inferred from tree height (Floyd 2008);
+  *R. psidioides* up to 20 yr (B. Makinson in litt. 2016).
+- *R. psidioides* in cultivation: flowering and fruit/seed set within two years of propagation in
+  the ex situ metacollection (Makinson et al. 2026, supplement; Viler & Offord 2020); "flowering
+  freely at an early age" (Brisbane rainforest database). [assumption] Many of those plants came
+  from cuttings of wild adults, which flower early, so two years is a lower bound for clonal
+  nursery material, not a wild seedling's juvenile period.
+- *R. rubescens*: nothing found; the same range is used.
+For comparison, *M. nodosa* uses a fixed mean of 5 yr (E2, an assumption with no data).
+New evidence rows: `age_first_reproduction[cultivated]` and `age_first_reproduction[descriptive]`
+(*R. psidioides*).
+`age_first_flower_sd`: the *M. nodosa* prior [0.5, 3] yr (value 1.5) for both species, set by the
+user "for now": no data on the between-plant spread for either.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1343,3 +1362,4 @@ Effect on gaps: the clonal and damage modes add their fields, so needed fields w
 | 2026-11-22 | T22 | Species files generated from the CSV by `scripts/csv_to_yaml.R`; only rows named after model fields fill them; literature rows are evidence linked by `data/param_evidence_map.csv`; gaps in `docs/parameter_gaps.md` |
 | 2026-12-02 | T23 | Mechanical field rows (anchor-derived rust level, fixed forms, fire machinery, resistance placeholders, microsite) added for the six species, as for M. nodosa |
 | 2026-12-02 | T24 | Modes per species: clonal genet for R. rubescens, R. psidioides, U. australis; damage mode and damage-driven flowering for the two Rhodo- species; constant pressure for R. psidioides, latitude gradient for A. beckleri; U. australis rust from 2018 |
+| 2026-12-02 | T25 | Age at first flowering prior [2, 8] yr (sd as M. nodosa, [0.5, 3]) for R. rubescens and R. psidioides (set by the user); R. psidioides flowers within 2 yr in cultivation (lower bound) |
