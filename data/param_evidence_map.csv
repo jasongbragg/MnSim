@@ -19,8 +19,9 @@ R_max,mature_individuals,constrains
 R_max,mature_individuals_pre_threat,constrains
 K_half,local_population_size,constrains
 K_half,mature_individuals,constrains
-juv_decline_dose_response,seedling_survival_infected,informs
-juv_decline_dose_response,seedling_sucker_survival,informs
+rust_dose_response,seedling_survival_infected,target
+rust_dose_response,seedling_sucker_survival,target
+sucker_rate,seedling_sucker_survival,informs
 clonal_mode,clonal_reproduction,informs
 clonal_mode,surviving_clonal_clumps,informs
 clonal_mode,root_sucker_decline,target

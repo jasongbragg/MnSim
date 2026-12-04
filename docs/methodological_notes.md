@@ -1347,6 +1347,29 @@ Consequences:
 Rows: `weibull_lambda`, `weibull_k` and the three senescence rows per species; the `longevity`
 gap rows point here.
 
+**T27. Juvenile decline priors for R. rubescens and R. psidioides** [decided, 2026-12-04]
+The *M. nodosa* priors (T6, T7) for both species, set by the user 2026-12-04:
+`juv_decline_dose_response` max_effect 0.5 [0.3, 0.99], form saturating {saturating, sigmoid},
+half_sat 5000 [1000, 20000] canopy plants (scaled to N0 = 10000), hill 2 (inactive under the
+saturating form); `juv_decline_age_half_sat` 2 [1, 8] yr; `juv_decline_age_hill` 2 [1, 4].
+- No data on canopy suppression of juveniles for either species. A higher centre for
+  *R. psidioides* (a light-demanding pioneer) was considered and declined: if the two differ from
+  *M. nodosa*, they likely differ together, and the prior ranges already cover it.
+- [assumption] Juvenile decline counts only the species' own canopy (`canopy_density()`).
+  *M. nodosa* often forms dense single-species stands, where that fits. The two Rhodo- species
+  usually grow among other rainforest plants, so shading by other species is left out and the
+  conspecific density dependence is a simplification. Accepted by the user to keep the framework
+  simple, given the parameters stay underdetermined anyway.
+- `half_sat` is a count tied to N0, a shared run setting rather than a property of either species
+  (*R. psidioides* now survives in patches of a few dozen plants). Revisit with `R_max` and
+  `K_half`.
+- Evidence map corrected: the seedling rust evidence (*R. psidioides*
+  `seedling_survival_infected`, seedlings die at the cotyledon stage; *R. rubescens*
+  `seedling_sucker_survival`, all seedlings and suckers killed by rust) was linked to
+  `juv_decline_dose_response`. It is rust mortality, so it now targets `rust_dose_response` (its
+  juvenile age terms); the *R. rubescens* row also informs `sucker_rate`. Using it for juvenile
+  decline as well would count the same deaths twice.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1395,3 +1418,4 @@ gap rows point here.
 | 2026-12-02 | T24 | Modes per species: clonal genet for R. rubescens, R. psidioides, U. australis; damage mode and damage-driven flowering for the two Rhodo- species; constant pressure for R. psidioides, latitude gradient for A. beckleri; U. australis rust from 2018 |
 | 2026-12-02 | T25 | Age at first flowering prior [2, 8] yr (sd as M. nodosa, [0.5, 3]) for R. rubescens and R. psidioides (set by the user); R. psidioides flowers within 2 yr in cultivation (lower bound) |
 | 2026-12-04 | T26 | Longevity priors (set by the user): `weibull_lambda` 40 [20, 80] (R. rubescens), 15 [8, 30] (R. psidioides), k = 1; senescence half_sat 100 [40, 200] and 30 [15, 60], max_effect and hill as M. nodosa; centred on the listings' generation lengths, so the A4 window follows them |
+| 2026-12-04 | T27 | Juvenile decline priors as M. nodosa for R. rubescens and R. psidioides (set by the user); conspecific-only canopy accepted as a simplification for mixed rainforest; seedling rust evidence relinked to `rust_dose_response` |
