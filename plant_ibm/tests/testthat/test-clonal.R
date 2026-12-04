@@ -155,3 +155,29 @@ test_that("only established genets keep a rootstock once their ramets are dead",
   e2 <- clonal_end_year(pop, g, integer(0))
   expect_true(1L %in% e2$df$genet_id && e2$df$established[e2$df$genet_id == 1L])
 })
+
+test_that("seedling genets that never matured face no rootstock hazard (notes T29)", {
+  set.seed(1)
+  p  <- clonal_params(n_years = 1L, N0 = 10L, clonal_founder_genets = 10L,
+                      rootstock_hazard_no_canopy = 1)
+  ci <- clonal_init(create_population(p)$pop, create_population(p)$resist_gt, p)
+  g  <- ci$genets
+  g$df$established[1:5] <- FALSE                    # seedling genets
+  pop <- ci$pop; pop$age <- 0L                      # no ramet is mature
+  s <- clonal_rootstock_step(pop, g, p, 1L)
+  expect_true(all(s$genets$df$rootstock_alive[1:5]))
+  expect_false(any(s$genets$df$rootstock_alive[6:10]))
+  expect_true(all(pop$alive[pop$genet_id %in% 1:5] == s$pop$alive[s$pop$genet_id %in% 1:5]))
+})
+
+test_that("only mature ramets killed drive the sucker pulse (notes T29)", {
+  set.seed(1)
+  p  <- clonal_params(n_years = 1L, N0 = 10L, clonal_founder_genets = 10L)
+  ci <- clonal_init(create_population(p)$pop, create_population(p)$resist_gt, p)
+  pop <- ci$pop
+  pop$age <- ifelse(seq_len(10) <= 5, 0L, pop$age_first_flower + 1L)
+  pop$alive <- FALSE                                # all ten died this year
+  e <- clonal_end_year(pop, ci$genets, 1:10)
+  k <- e$df$n_killed[match(1:10, e$df$genet_id)]
+  expect_identical(k, rep(c(0L, 1L), each = 5))
+})

@@ -59,6 +59,8 @@ and the params list and run IDs stay as they are.
 Each year, a living genet with its rootstock alive produces suckers:
 
   E[suckers] = (sucker_rate × n_canopy_ramets + sucker_pulse × n_ramets_killed_last_year)
+
+  (Amended 2026-12-04, notes T29: only mature ramets killed count towards the pulse.)
                × (1 − shade_suppression)
 
 - `n_canopy_ramets` counts the genet's mature ramets.
@@ -82,7 +84,8 @@ A genet dies when its rootstock dies. The rootstock is at risk in two ways:
 - **When fire kills all its ramets:** it survives with P = `rootstock_fire_survival`. For
   U. australis this is a prior. At least 5 of the 34 burnt monitored genets were lost (Nightcap), so at most about 0.85.
 - **Each year without a mature ramet:** an extra hazard `rootstock_hazard_no_canopy`, representing
-  reserves running down while suckers keep dying.
+  reserves running down while suckers keep dying. Only genets that have had a mature ramet are
+  at risk (amended 2026-12-04, notes T29: it had also applied to seedling genets).
   - This sets how long a "living dead" sucker pool lasts.
   - R. psidioides populations reduced to suckers are the calibration target.
 
@@ -108,7 +111,7 @@ Ramets otherwise die as now. The genet survives while any ramet or the rootstock
 | `clonal_founder_genets` | species | number of founding genets (U. australis ~300) |
 | `sucker_rate` | species | suckers per mature ramet per year |
 | `sucker_rate_rootstock` | species | suckers per year from a genet with no mature ramet |
-| `sucker_pulse` | species | suckers per ramet killed in the previous year |
+| `sucker_pulse` | species | suckers per mature ramet killed in the previous year (T29) |
 | `rootstock_fire_survival` | species | P a genet's rootstock survives a fire that kills all its ramets |
 | `rootstock_hazard_no_canopy` | species | annual rootstock death risk while the genet has no mature ramet |
 | `sucker_microsite` | species | `parent` (default) or `new` |

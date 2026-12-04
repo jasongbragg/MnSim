@@ -10,14 +10,16 @@
 # its genotype and microsite. The genet state is
 #   genets = list(df = data.frame(genet_id, rootstock_alive, n_killed, env, established),
 #                 gt = genotype matrix, one row per df row)
-# n_killed: the genet's ramets killed last year (fire, mortality, rootstock);
-# it drives next year's sucker pulse. Dead genets are dropped from the table.
+# n_killed: the genet's MATURE ramets killed last year (fire, mortality,
+# rootstock); it drives next year's sucker pulse, a response to canopy loss.
+# Juvenile ramets and young suckers that die do not trigger it (notes T29). Dead genets are dropped from the table.
 #
 # A genet is alive while its rootstock is. The rootstock dies
 #   - with P = 1 - rootstock_fire_survival when a fire that reaches the stand
 #     leaves the genet with no living ramet;
-#   - with P = rootstock_hazard_no_canopy in each year the genet has no mature
-#     ramet (reserves running down while suckers keep dying).
+#   - with P = rootstock_hazard_no_canopy in each year an ESTABLISHED genet has
+#     no mature ramet (reserves running down while suckers keep dying). A
+#     seedling genet that has never matured is not at risk (notes T29).
 # Its remaining ramets (suckers attached to it) die with it.
 # Only an ESTABLISHED genet (one that has had a mature ramet; founders count)
 # keeps a rootstock once all its ramets are dead: a seedling that dies young
@@ -91,11 +93,12 @@ clonal_after_fire <- function(pop, genets, params, t) {
   genets
 }
 
-# Rootstocks of genets with no mature ramet die with P = rootstock_hazard_no_canopy;
+# Rootstocks of established genets with no mature ramet die with
+# P = rootstock_hazard_no_canopy (never-matured seedling genets are not at risk);
 # their remaining ramets die with them. Returns list(pop, genets, n_dead).
 clonal_rootstock_step <- function(pop, genets, params, t) {
   cnt <- genet_counts(pop, genets)
-  at_risk <- which(genets$df$rootstock_alive & cnt$n_mature == 0L)
+  at_risk <- which(genets$df$rootstock_alive & genets$df$established & cnt$n_mature == 0L)
   n_dead <- 0L
   h <- params$rootstock_hazard_no_canopy
   if (length(at_risk) && h > 0) {
@@ -205,10 +208,11 @@ clonal_sucker <- function(pop, resist_gt, genets, t, params, next_id) {
   list(pop = append_rows(pop, new), resist_gt = rbind(resist_gt, gt), n_suckers = S)
 }
 
-# End of year: record each genet's ramets killed this year (for next year's
+# End of year: record each genet's mature ramets killed this year (for next year's
 # pulse), mark genets that now have a mature ramet as established, end
 # unestablished genets with no living ramet, and drop dead genets.
 clonal_end_year <- function(pop, genets, killed_idx) {
+  killed_idx <- killed_idx[pop$age[killed_idx] >= pop$age_first_flower[killed_idx]]
   gi <- match(pop$genet_id[killed_idx], genets$df$genet_id)
   genets$df$n_killed <- tabulate(gi[!is.na(gi)], nbins = nrow(genets$df))
   cnt <- genet_counts(pop, genets)

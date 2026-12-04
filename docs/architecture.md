@@ -300,13 +300,14 @@ Used only when a species sets `clonal_mode: genet` (`is_clonal()`); otherwise
 - Founders are grouped into `clonal_founder_genets` genets; each seedling
   starts its own genet.
 - After recruitment, each living genet produces Poisson suckers:
-  `sucker_rate` × mature ramets + `sucker_pulse` × ramets killed last year
+  `sucker_rate` × mature ramets + `sucker_pulse` × mature ramets killed last year
   + `sucker_rate_rootstock` if it has no mature ramet, times
   (1 − shade suppression) × `sucker_density_factor()` (the recruitment
   curve's saturation, so seed and suckers share the same space).
 - Rootstock: survives a fire that leaves the genet without ramets with
   P = `rootstock_fire_survival`; dies with P = `rootstock_hazard_no_canopy` in
-  each year without a mature ramet (its remaining ramets die with it,
+  each year an established genet has no mature ramet (never-matured seedling
+  genets are not at risk; notes T29) (its remaining ramets die with it,
   cause `"rootstock"`). Only established genets (ever had a mature ramet)
   keep a rootstock without ramets.
 - Census adds `N_genets`, `N_rootstock_only` and `births_sucker`. T_g counts

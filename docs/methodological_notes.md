@@ -1398,6 +1398,67 @@ Set by the user 2026-12-04:
   `half_sat` values are scaled to a shared N0 of 10000, while *R. psidioides* now survives in
   patches of a few dozen plants. Decide stand size per species before the range runs.
 
+**T29. Two corrections to the clonal stage; clonal priors for R. rubescens and R. psidioides** [decided, 2026-12-04]
+*Corrections* (found in no-rust, no-fire test runs while setting the priors; approved by the user
+2026-12-04). Both change T17 behaviour in clonal mode only; *M. nodosa* is unaffected.
+1. **The rootstock hazard applied to seedlings.** `clonal_rootstock_step()` applied
+   `rootstock_hazard_no_canopy` to every genet without a mature ramet, including each seedling's
+   own genet before it first flowered, and killed its stems with the rootstock. That was an extra
+   juvenile hazard (about 40% more deaths before first flowering at 5 yr with a hazard of 0.1):
+   with all sucker rates 0, an *R. psidioides* clonal stand settled at ~7,000 stems against
+   ~11,000 without clonal mode. The hazard stands for reserves running down after the canopy is
+   lost (design note 3.3), which a never-matured seedling does not have. It now applies only to
+   established genets (those that have had a mature ramet; founders count), the same rule T17
+   already used for keeping a bare rootstock. After the fix the two runs agree (~11,000).
+2. **The sucker pulse followed every stem death.** `n_killed` counted all of a genet's ramets that
+   died the year before, including juveniles and young suckers. Each sucker that died young then
+   spawned more, so a pulse near 1 nearly refilled itself (no-rust *R. psidioides* stands of
+   24,000-31,000). The design describes the pulse as a response to canopy loss (fire, rust
+   dieback, slashing); suckering from a canopy-less rootstock is already covered by
+   `sucker_rate_rootstock`. Only mature ramets killed now count.
+Code `R/clonal.R`; tests in `tests/testthat/test-clonal.R`; design note and architecture amended.
+
+*Priors* (set by the user 2026-12-04). No species has rate data for any of these; all are priors
+for Phase 5 to fit or check, and each row's note gives its reason.
+
+| Field | *R. rubescens* | *R. psidioides* |
+|---|---|---|
+| `clonal_founder_genets` | 5000 [1000, 10000] | 2000 [500, 10000] |
+| `sucker_rate` | 0.01 [0, 0.05] | 0.02 [0, 0.1] |
+| `sucker_pulse` | 0.5 [0, 2] | 0.5 [0, 2] |
+| `sucker_rate_rootstock` | 0.2 [0, 1] | 0.5 [0.1, 2] |
+| `rootstock_fire_survival` | 0.8 [0.5, 0.95] | 0.8 [0.5, 0.95] |
+| `rootstock_hazard_no_canopy` | 0.1 [0.02, 0.3] | 0.2 [0.05, 0.5] |
+
+Reasons:
+- **The two species differ in how clonal they are.** *R. rubescens* recovers mainly from seed,
+  with a few suspected clonal clumps (2 of 3 persist; Fensham et al. 2025) and suckers that rust
+  kills (A. Carnegie in litt. 2016). So it has many genets (2 stems each on average) and low
+  sucker rates. *R. psidioides* grows in patches of a few dozen plants. By 2018, 61% of 66
+  populations persisted only as root suckers and 23% were gone (Fensham et al. 2020). So it has
+  fewer, larger genets (5 stems each) and a stronger rootstock floor.
+- **Pulse below 1.** With the pulse at or above ~1, each lost mature stem is about replaced by
+  suckers. That would make both species near-immune to stem loss, which contradicts the observed
+  declines.
+- **Fire.** Both resprout after fire (Pegg et al. 2025; *R. psidioides* n = 1). After the 2019/20
+  fires, 17 of 79 *R. rubescens* trees were dead in walkthrough surveys. That is whole plants, not
+  rootstocks after total stem loss, so it informs the prior rather than sets it. The upper bound
+  0.95 sits above the ~0.85 implied for *U. australis* (>= 5 of 34 burnt genets lost).
+- **Rootstock persistence.** A hazard h means a mean persistence of 1/h years without a mature
+  stem: ~10 yr (3-50) for *R. rubescens*, ~5 yr (2-20) for *R. psidioides*. The *R. psidioides*
+  rate and hazard are the parameters the 2018 sucker-population figures will fit (Phase 5), so
+  their ranges are wide.
+- **Effect on the pre-rust stand** (300-yr runs, no rust, no fire, N0 = 10000, one seed each,
+  T26-T28 priors): *R. rubescens* ~15,000-17,000 stems (~14,000 without suckers);
+  *R. psidioides* ~17,000-19,000 (~11,000 without). Suckers add to seed, and each mature stem
+  that dies leaves a rootstock that suckers for a while. The rates were chosen as low values
+  consistent with the evidence, not tuned to a stand size. The larger stand is accepted; stand
+  size per species is decided before the range runs (T28).
+Evidence map: `rootstock_fire_survival` also linked to `post_fire_mortality`;
+`clonal_founder_genets` to `local_population_size` and `surviving_clonal_clumps`;
+`sucker_rate_rootstock` to `root_sucker_height_before_infection`; `rootstock_hazard_no_canopy`
+targets `populations_reduced_to_suckers_2018`.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1448,3 +1509,4 @@ Set by the user 2026-12-04:
 | 2026-12-04 | T26 | Longevity priors (set by the user): `weibull_lambda` 40 [20, 80] (R. rubescens), 15 [8, 30] (R. psidioides), k = 1; senescence half_sat 100 [40, 200] and 30 [15, 60], max_effect and hill as M. nodosa; centred on the listings' generation lengths, so the A4 window follows them |
 | 2026-12-04 | T27 | Juvenile decline priors as M. nodosa for R. rubescens and R. psidioides (set by the user); conspecific-only canopy accepted as a simplification for mixed rainforest; seedling rust evidence relinked to `rust_dose_response` |
 | 2026-12-04 | T28 | Recruitment priors (set by the user): R_max 1000 (R. rubescens) and 2000 (R. psidioides, faster turnover; holds the no-rust stand near N0), K_half 4000; shade off; selfing 0.05 [0, 0.2] for both |
+| 2026-12-04 | T29 | Clonal corrections: rootstock hazard only for established genets (it had also killed seedling genets); sucker pulse counts mature ramets killed only. Clonal priors for R. rubescens (mostly seed, low suckering) and R. psidioides (sucker pools; rootstock floor and hazard to fit to the 2018 figures) |
