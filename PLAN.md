@@ -147,7 +147,7 @@ For each item: design note in `docs/` → [you] approve → implement → add te
 - [x] [agent] Write `scripts/csv_to_yaml.R`: turns `role == parameter` rows into `species/<sp>.yaml`, each value carrying its CSV row reference
   Done 2026-11-22 (notes T22). Only rows named after model fields fill a species file; literature rows are evidence (`data/param_evidence_map.csv`). Rebuilds M. nodosa's params exactly.
 - [x] [agent] List every gap (value NA, or low confidence) per species in `docs/parameter_gaps.md`
-  Done 2026-11-22: all needed fields were gaps; suggested modes per species (section 2) to decide first. Mechanical rows added 2026-12-02 (notes T23): 47 gaps left per species. Modes decided and added 2026-12-02 (T24); gaps now 62 (R. rubescens, R. psidioides), 53 (U. australis), 47 (others); 60 for the two after the age-at-first-flowering priors (T25); 55 after the longevity priors (T26); 49 after juvenile decline (T27).
+  Done 2026-11-22: all needed fields were gaps; suggested modes per species (section 2) to decide first. Mechanical rows added 2026-12-02 (notes T23): 47 gaps left per species. Modes decided and added 2026-12-02 (T24); gaps now 62 (R. rubescens, R. psidioides), 53 (U. australis), 47 (others); 60 for the two after the age-at-first-flowering priors (T25); 55 after the longevity priors (T26); 49 after juvenile decline (T27); 42 after recruitment (T28).
 - [ ] [you] Set prior ranges for the gaps, at minimum generation length, age at first reproduction and longevity, with a reason for each
 - [ ] [agent] Build `species/r_rubescens.yaml`, then `species/r_psidioides.yaml`; the loader validates both
 - [ ] [agent] Smoke test: each species runs 50 years without errors and gives plausible output

@@ -1370,6 +1370,34 @@ saturating form); `juv_decline_age_half_sat` 2 [1, 8] yr; `juv_decline_age_hill`
   juvenile age terms); the *R. rubescens* row also informs `sucker_rate`. Using it for juvenile
   decline as well would count the same deaths twice.
 
+**T28. Recruitment priors for R. rubescens and R. psidioides** [decided, 2026-12-04]
+Set by the user 2026-12-04:
+
+| Field | *R. rubescens* | *R. psidioides* | *M. nodosa* |
+|---|---|---|---|
+| `R_max` | 1000 [500, 2000] | 2000 [1000, 4000] | 1000 (E2) |
+| `K_half` | 4000 [2000, 8000] | 4000 [2000, 8000] | 4000 (E2) |
+| `shade_dose_response` | off (max_effect 0 [0, 0.95]) | off | off (T7) |
+| `selfing_rate` | 0.05 [0, 0.2] | 0.05 [0, 0.2] | 0.10 (E2) |
+
+- No recruitment data for either species. With the T26 longevity priors and the *M. nodosa*
+  recruitment values, 300-yr runs with no rust and no fire from N0 = 10000 (one seed each, run
+  2026-12-04): *M. nodosa* ~10,800-13,000 plants; *R. rubescens* ~14,000; *R. psidioides* ~4,400.
+  *R. psidioides* at R_max 2000: ~11,000; at 3000: ~17,500. [assumption] `R_max` for
+  *R. psidioides* is doubled so the pre-rust stand holds near N0, because its stems turn over about
+  four times as fast. This scales to stand size (a run setting); it is not a fit to a calibration
+  target (rule 4).
+- Shade suppression off: juvenile decline already acts through the species' own canopy (T27);
+  turning both on would add a second density effect with no data for either.
+- Selfing: no breeding-system data for either species. *R. psidioides* is visited by a diverse
+  assemblage of small generalist insects (Williams 2018); outcrossing is probably widespread in
+  Myrtoideae, though some species self. The user set 0.05 [0, 0.2], a little below *M. nodosa*,
+  with reference to their *M. nodosa* mating-system estimates; to update later.
+- Later items: (1) pollen moved between stems of one genet is in effect selfing (geitonogamy),
+  and `selfing_rate` does not count it for clonal species; (2) `R_max`, `K_half` and the canopy
+  `half_sat` values are scaled to a shared N0 of 10000, while *R. psidioides* now survives in
+  patches of a few dozen plants. Decide stand size per species before the range runs.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1419,3 +1447,4 @@ saturating form); `juv_decline_age_half_sat` 2 [1, 8] yr; `juv_decline_age_hill`
 | 2026-12-02 | T25 | Age at first flowering prior [2, 8] yr (sd as M. nodosa, [0.5, 3]) for R. rubescens and R. psidioides (set by the user); R. psidioides flowers within 2 yr in cultivation (lower bound) |
 | 2026-12-04 | T26 | Longevity priors (set by the user): `weibull_lambda` 40 [20, 80] (R. rubescens), 15 [8, 30] (R. psidioides), k = 1; senescence half_sat 100 [40, 200] and 30 [15, 60], max_effect and hill as M. nodosa; centred on the listings' generation lengths, so the A4 window follows them |
 | 2026-12-04 | T27 | Juvenile decline priors as M. nodosa for R. rubescens and R. psidioides (set by the user); conspecific-only canopy accepted as a simplification for mixed rainforest; seedling rust evidence relinked to `rust_dose_response` |
+| 2026-12-04 | T28 | Recruitment priors (set by the user): R_max 1000 (R. rubescens) and 2000 (R. psidioides, faster turnover; holds the no-rust stand near N0), K_half 4000; shade off; selfing 0.05 [0, 0.2] for both |

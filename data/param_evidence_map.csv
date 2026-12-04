@@ -36,6 +36,7 @@ rootstock_hazard_no_canopy,root_sucker_decline,target
 rootstock_hazard_no_canopy,genets_near_death_2024,target
 sucker_microsite,root_sucker_height_before_infection,informs
 selfing_rate,clonal_reproduction,informs
+selfing_rate,pollination,informs
 resprout_yrs_base,post_fire_response,informs
 resprout_yrs_base,resprout_fate,informs
 fire_kill_prob,post_fire_response,informs
