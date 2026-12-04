@@ -1316,6 +1316,37 @@ New evidence rows: `age_first_reproduction[cultivated]` and `age_first_reproduct
 `age_first_flower_sd`: the *M. nodosa* prior [0.5, 3] yr (value 1.5) for both species, set by the
 user "for now": no data on the between-plant spread for either.
 
+**T26. Longevity and senescence priors for R. rubescens and R. psidioides** [decided, 2026-12-04]
+Priors set by the user 2026-12-04 (values are the centres):
+
+| Field | *R. rubescens* | *R. psidioides* | *M. nodosa* |
+|---|---|---|---|
+| `weibull_lambda` | 40 [20, 80] | 15 [8, 30] | 60 (E1) |
+| `weibull_k` | 1, fixed | 1, fixed | 1 |
+| senescence `max_effect` | 0.1 [0, 0.6] | 0.1 [0, 0.6] | same (T6) |
+| senescence `half_sat` | 100 [40, 200] | 30 [15, 60] | 40 [15, 60] |
+| senescence `hill` | 8 [2, 12] | 8 [2, 12] | same (T6) |
+
+Evidence (web search and the listing documents, 2026-12-04): no source gives a lifespan or
+longevity for either species. The only related evidence is the listings' generation lengths:
+*R. rubescens* at least 30-40 yr, inferred from tree height (Floyd 2008); *R. psidioides* up to
+20 yr (expert opinion), a fast-growing pioneer; longevity of its root suckers also unknown.
+[assumption] The priors are centred so that the implied generation length (mean age of
+flowering plants under background and senescence mortality, first flowering at 5 yr, no rust,
+no fire) falls within the listing's figure: about 34 yr for *R. rubescens* (18-48 yr across the
+`weibull_lambda` range with `half_sat` fixed at its centre) and about 15 yr for *R. psidioides*
+(10-25 yr). Calculated by hand outside the model; the model's own inferred generation length
+will differ once rust, fire and clonal growth act.
+Consequences:
+- Each A4 run infers its generation length, and so its window, from these priors. Centring them
+  on the committees' figures means the model will roughly reproduce the committees' windows; it
+  cannot test them. The generation-length rows stay evidence (`constrains` in
+  `data/param_evidence_map.csv`), not calibration targets (rule 4).
+- Both species are `clonal_mode: genet` (T24). These hazards apply to stems; a genet can outlive
+  its stems through suckers.
+Rows: `weibull_lambda`, `weibull_k` and the three senescence rows per species; the `longevity`
+gap rows point here.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1363,3 +1394,4 @@ user "for now": no data on the between-plant spread for either.
 | 2026-12-02 | T23 | Mechanical field rows (anchor-derived rust level, fixed forms, fire machinery, resistance placeholders, microsite) added for the six species, as for M. nodosa |
 | 2026-12-02 | T24 | Modes per species: clonal genet for R. rubescens, R. psidioides, U. australis; damage mode and damage-driven flowering for the two Rhodo- species; constant pressure for R. psidioides, latitude gradient for A. beckleri; U. australis rust from 2018 |
 | 2026-12-02 | T25 | Age at first flowering prior [2, 8] yr (sd as M. nodosa, [0.5, 3]) for R. rubescens and R. psidioides (set by the user); R. psidioides flowers within 2 yr in cultivation (lower bound) |
+| 2026-12-04 | T26 | Longevity priors (set by the user): `weibull_lambda` 40 [20, 80] (R. rubescens), 15 [8, 30] (R. psidioides), k = 1; senescence half_sat 100 [40, 200] and 30 [15, 60], max_effect and hill as M. nodosa; centred on the listings' generation lengths, so the A4 window follows them |
