@@ -1505,6 +1505,44 @@ anchor level; run 2026-12-07): mature stems dead after ~3.5 yr ~41% (*R. rubesce
 *R. psidioides* 57% at 3.5 yr, transparency 0.95. The right order of magnitude, somewhat low;
 nothing was adjusted to match (rule 4); fitting is Phase 5.
 
+**T31. Fire priors and fire exposure for R. rubescens and R. psidioides** [decided, 2026-12-07]
+Set by the user 2026-12-07. The fire machinery is the *M. nodosa* one (D3; T23): a fire reaches the
+stand with probability f (its size), burns a share `fire_stand_cover`, kills older plants up to a
+ceiling `fire_kill_scalar` × f, and survivors resprout for `resprout_yrs_base` years plus a
+rust-dependent delay.
+
+| Field | *R. rubescens* | *R. psidioides* | *M. nodosa* |
+|---|---|---|---|
+| `fire_kill_scalar` | 0.3 [0.1, 0.6] | same | 0.30 (fixed) |
+| `fire_stand_cover` | 0.9 [0.5, 1] | same | 0.9 (fixed) |
+| `fire_kill_half_sat` | 2 [1, 5] yr | same | 2 [1, 5] |
+| `fire_kill_hill` | 2 [1, 4] | same | 2 [1, 4] |
+| `resprout_yrs_base` | 2 [1, 4] yr | same | 2 (fixed) |
+| `fire_exposure` | 0.5 [0.2, 1] | 0.5 [0.2, 1] | (absent: 1) |
+
+Evidence: the 2019/20 fires only (Pegg et al. 2025). *R. rubescens*: 17 of 79 trees dead in
+walkthrough surveys (Lamington 2/20, Mt Barney 1/10, Main Range 14/49), reshoots 66-100% infected;
+*R. psidioides*: one resprouting plant, reshoots all infected. These are one-off counts, not rates.
+A tree counted dead combines fire kill of the stem, rootstock loss (T29) and rust deaths of the
+resprouts (T30), so the counts are a Phase 5 target, not the value of any one parameter.
+Reasons:
+- Kill and cover: centred on *M. nodosa*, whose values were fixed judgements (D3). The ranges are
+  wider: thin-barked rainforest trees may be killed more easily, and rainforest margins burn
+  patchily.
+- `resprout_yrs_base` also sets how long resprouts carry the extra rust risk (T30). This is where
+  fire modulates rust impacts: a longer window means more post-fire rust deaths.
+- Fire exposure (T15): the cell fire rates come from the whole cell's fire history, mostly drier
+  sclerophyll forest. Both species grow in littoral, warm temperate and subtropical rainforest and
+  wet sclerophyll forest (NSW BioNet profiles), which burn less often. New evidence rows
+  `habitat`. [assumption] 0.5 is a judgement, set by the user for now; the range reaches 1.
+  The same value for both: *R. psidioides* was first given 0.3, then set equal to *R. rubescens*
+  because little evidence motivates a difference. It is a pioneer of rainforest margins and
+  regrowth (NSW TSSC 2019), where fire may reach more often than in rainforest interiors, which
+  argues against a lower value.
+[open] Revisit both exposure priors with vegetation-specific fire rates: the user's separate
+fire-rust project is analysing fire frequency by vegetation type (FESM fire extent and severity
+mapping, etc.). PLAN.md Phase 5 item.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1557,3 +1595,4 @@ nothing was adjusted to match (rule 4); fitting is Phase 5.
 | 2026-12-04 | T28 | Recruitment priors (set by the user): R_max 1000 (R. rubescens) and 2000 (R. psidioides, faster turnover; holds the no-rust stand near N0), K_half 4000; shade off; selfing 0.05 [0, 0.2] for both |
 | 2026-12-04 | T29 | Clonal corrections: rootstock hazard only for established genets (it had also killed seedling genets); sucker pulse counts mature ramets killed only. Clonal priors for R. rubescens (mostly seed, low suckering) and R. psidioides (sucker pools; rootstock floor and hazard to fit to the 2018 figures) |
 | 2026-12-07 | T30 | Rust and damage priors, the same for R. rubescens and R. psidioides: high young-plant hazard, low adult floor (adults die by damage), saturating damage gain, Olney-based recovery [0.5, 0.95] (replaces T19's include-0 condition), sigmoid damage death; site sd 1 [0, 3] |
+| 2026-12-07 | T31 | Fire priors for R. rubescens and R. psidioides as M. nodosa with wider ranges; fire exposure 0.5 [0.2, 1] for both for now (rainforest habitat; no evidence for a difference), to revisit with FESM-based fire rates by vegetation type |

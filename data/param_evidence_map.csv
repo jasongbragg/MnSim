@@ -48,6 +48,7 @@ fire_kill_prob,post_fire_response,informs
 fire_kill_prob,post_fire_mortality,target
 fire_kill_prob,adult_loss_2019_20_fires,target
 fire_exposure,habitat_fire_frequency,informs
+fire_exposure,habitat,informs
 fire_exposure,area_burnt_2019_20,informs
 fire_exposure,genets_burnt_2019_20,informs
 rust_anchor$mode,climate_predictors_of_infection,informs
