@@ -1,0 +1,668 @@
+# species/r_psidioides.yaml
+#
+# Rhodomyrtus psidioides: generated on 2026-12-07 by scripts/csv_to_yaml.R from data/rust_species_params.csv.
+# Do not edit by hand: change the CSV rows and regenerate (notes T22).
+# Each value cites its CSV row (species + parameter = the path joined with '__')
+# or is a prior whose range and reason come from that row (CLAUDE.md rule 5).
+
+species: Rhodomyrtus psidioides
+rust_anchor:
+  mode:
+    value: constant
+    cite: rust_species_params.csv
+params:
+  weibull_k:
+    value: 1.0
+    cite: rust_species_params.csv
+  weibull_lambda:
+    value: 15.0
+    prior: yes
+    min: 8.0
+    max: 30.0
+    reason: Set by the user 2026-12-04. No longevity data (also unknown for root suckers).
+      Annual background death ~1/lambda; with the senescence and flowering priors
+      the central values give a generation length of ~15 yr, within the committee
+      generation length <= 20 yr (expert opinion); fast-growing pioneer. Applies to
+      stems; genets can outlive stems
+    cite: rust_species_params.csv
+  senescence_dose_response:
+    max_effect:
+      value: 0.1
+      prior: yes
+      min: 0.0
+      max: 0.6
+      reason: Same prior as M. nodosa (T6), set by the user 2026-12-04. No data
+      cite: rust_species_params.csv
+    form:
+      value: sigmoid
+      prior: yes
+      choices:
+        - sigmoid
+      reason: The only bounded rising form in dose_response(); kept fixed (T6)
+      cite: rust_species_params.csv
+    half_sat:
+      value: 30.0
+      prior: yes
+      min: 15.0
+      max: 60.0
+      reason: Set by the user 2026-12-04. Short-lived pioneer; range as M. nodosa,
+        centre lower. No data
+      cite: rust_species_params.csv
+    hill:
+      value: 8.0
+      prior: yes
+      min: 2.0
+      max: 12.0
+      reason: 'Same prior as M. nodosa (T6), set by the user 2026-12-04: 2 = gradual
+        onset, above ~10 = near step at half_sat. No data'
+      cite: rust_species_params.csv
+  juv_decline_dose_response:
+    max_effect:
+      value: 0.5
+      prior: yes
+      min: 0.3
+      max: 0.99
+      reason: 'Set by the user 2026-12-04: same prior as M. nodosa (T6). No data on
+        canopy suppression of juveniles; the seedling rust evidence belongs to rust_dose_response,
+        not here. Substantial to near-certain juvenile death under full canopy'
+      cite: rust_species_params.csv
+    form:
+      value: saturating
+      prior: yes
+      choices:
+        - saturating
+        - sigmoid
+      reason: 'Set by the user 2026-12-04: same prior as M. nodosa (T6). No data on
+        canopy suppression of juveniles; the seedling rust evidence belongs to rust_dose_response,
+        not here. saturating = effect rises from the first canopy plant; sigmoid =
+        threshold-like'
+      cite: rust_species_params.csv
+    half_sat:
+      value: 5000.0
+      prior: yes
+      min: 1000.0
+      max: 20000.0
+      reason: 'Set by the user 2026-12-04: same prior as M. nodosa (T6). No data on
+        canopy suppression of juveniles; the seedling rust evidence belongs to rust_dose_response,
+        not here. 0.1-2 x stand size (N0 10000, a shared run setting); revisit with
+        R_max and K_half'
+      cite: rust_species_params.csv
+    hill:
+      value: 2.0
+      prior: yes
+      min: 2.0
+      max: 2.0
+      reason: 'Inactive: the saturating form ignores hill; fixed at this value, as
+        M. nodosa (T7)'
+      cite: rust_species_params.csv
+  juv_decline_age_half_sat:
+    value: 2.0
+    prior: yes
+    min: 1.0
+    max: 8.0
+    reason: 'Set by the user 2026-12-04: same prior as M. nodosa (T6). No data on
+      canopy suppression of juveniles; the seedling rust evidence belongs to rust_dose_response,
+      not here. Juvenile hazard halves by age 1 to still declining at age 8'
+    cite: rust_species_params.csv
+  juv_decline_age_hill:
+    value: 2.0
+    prior: yes
+    min: 1.0
+    max: 4.0
+    reason: 'Set by the user 2026-12-04: same prior as M. nodosa (T6). No data on
+      canopy suppression of juveniles; the seedling rust evidence belongs to rust_dose_response,
+      not here. 1 = near-exponential decay with age, 4 = gate-like'
+    cite: rust_species_params.csv
+  R_max:
+    value: 2000.0
+    prior: yes
+    min: 1000.0
+    max: 4000.0
+    reason: 'Set by the user 2026-12-04. Twice M. nodosa (E2, no data) for faster
+      stem turnover (weibull_lambda 15 yr, T26): with 1000 a no-rust, no-fire run
+      settles at ~40% of N0, with 2000 near N0 (notes T28). Scaled to stand size,
+      not fitted to a target. Scales with stand size (N0 10000, notes T1)'
+    cite: rust_species_params.csv
+  K_half:
+    value: 4000.0
+    prior: yes
+    min: 2000.0
+    max: 8000.0
+    reason: Set by the user 2026-12-04. Same value as M. nodosa (E2, no data). Scales
+      with stand size (N0 10000, notes T1)
+    cite: rust_species_params.csv
+  clonal_mode:
+    value: genet
+    cite: rust_species_params.csv
+  clonal_founder_genets:
+    value: 2000.0
+    prior: yes
+    min: 500.0
+    max: 10000.0
+    reason: 'Set by the user 2026-12-04. Patches of a few dozen plants that persist
+      as root suckers (local_population_size; populations_reduced_to_suckers_2018),
+      so fewer, larger genets than R. rubescens: on average 5 stems per genet among
+      N0 10000. No genet counts'
+    cite: rust_species_params.csv
+  sucker_rate:
+    value: 0.02
+    prior: yes
+    min: 0.0
+    max: 0.1
+    reason: Set by the user 2026-12-04. Suckers more prominent than in R. rubescens
+      (sucker pools at 61% of populations by 2018); kept low so the no-rust stand
+      is not dominated by suckers (notes T29). No rate data; fitted in Phase 5
+    cite: rust_species_params.csv
+  sucker_rate_rootstock:
+    value: 0.5
+    prior: yes
+    min: 0.1
+    max: 2.0
+    reason: 'Set by the user 2026-12-04. Rootstocks keep suckering after the canopy
+      dies (populations_reduced_to_suckers_2018: 0.61 of 66 populations); suckers
+      infected at ~30 cm and die young (root_sucker_height_before_infection). Calibration
+      target in Phase 5, so a wide range'
+    cite: rust_species_params.csv
+  sucker_pulse:
+    value: 0.5
+    prior: yes
+    min: 0.0
+    max: 2.0
+    reason: Set by the user 2026-12-04. Canopy death is followed by root suckers (populations_reduced_to_suckers_2018;
+      80+ suckers at Shark Bay, root_sucker_decline); above ~1 each lost stem is nearly
+      replaced. No rate data; fitted in Phase 5
+    cite: rust_species_params.csv
+  rootstock_fire_survival:
+    value: 0.8
+    prior: yes
+    min: 0.5
+    max: 0.95
+    reason: Set by the user 2026-12-04. Reshoots after fire (post_fire_response, n
+      = 1); same prior as R. rubescens; upper bound below U. australis' ~0.85 ceiling
+    cite: rust_species_params.csv
+  rootstock_hazard_no_canopy:
+    value: 0.2
+    prior: yes
+    min: 0.05
+    max: 0.5
+    reason: 'Set by the user 2026-12-04. Mean ~5 yr persistence (range 2-20 yr) of
+      a rootstock without a mature stem: by 2018, ~8 yr after rust arrived, 61% of
+      66 populations persisted as suckers and 23% were gone; 60% of 80+ suckers in
+      severe decline (root_sucker_decline). Calibration target in Phase 5, so a wide
+      range'
+    cite: rust_species_params.csv
+  shade_dose_response:
+    max_effect:
+      value: 0.0
+      prior: yes
+      min: 0.0
+      max: 0.95
+      reason: 'Set by the user 2026-12-04: off, as M. nodosa (T7). Juvenile decline
+        already acts through the species'' own canopy (T27); no data for either'
+      cite: rust_species_params.csv
+    form:
+      value: saturating
+      prior: yes
+      choices:
+        - saturating
+      reason: 'Inactive: has no effect with the current settings; fixed at this value
+        (shade is off)'
+      cite: rust_species_params.csv
+    half_sat:
+      value: 1000.0
+      prior: yes
+      min: 1000.0
+      max: 1000.0
+      reason: 'Inactive: has no effect with the current settings; fixed at this value
+        (shade is off)'
+      cite: rust_species_params.csv
+    hill:
+      value: 4.0
+      prior: yes
+      min: 4.0
+      max: 4.0
+      reason: 'Inactive: has no effect with the current settings; fixed at this value
+        (shade is off)'
+      cite: rust_species_params.csv
+  age_first_flower_mean:
+    value: 5.0
+    prior: yes
+    min: 2.0
+    max: 8.0
+    reason: 'Set by the user 2026-12-02. Lower bound: flowering and fruit within two
+      years of propagation in cultivation (age_first_reproduction[cultivated]); fast
+      growing, flowers early; generation length up to 20 yr (expert opinion)'
+    cite: rust_species_params.csv
+  age_first_flower_sd:
+    value: 1.5
+    prior: yes
+    min: 0.5
+    max: 3.0
+    reason: 'Same prior as M. nodosa, set by the user 2026-12-02 ''for now'': between-plant
+      spread in years; up to about half the mean (5 yr). No data'
+    cite: rust_species_params.csv
+  selfing_rate:
+    value: 0.05
+    prior: yes
+    min: 0.0
+    max: 0.2
+    reason: Set by the user 2026-12-04, a little below M. nodosa (0.10), with reference
+      to the user's M. nodosa mating-system estimates; to update later. No data for
+      this species; Myrtoideae mostly outcrossing. Does not count pollen moved between
+      stems of one genet
+    cite: rust_species_params.csv
+  resprout_yrs_base:
+    value: 2.0
+    prior: yes
+    min: 1.0
+    max: 4.0
+    reason: Set by the user 2026-12-07; same for both species. Years before a resprout
+      can flower again, from fire alone (D3; M. nodosa 2, fixed judgement). Also sets
+      how long resprouts carry the extra rust risk (T30), so it is where fire modulates
+      rust; post-fire reshoots 66-100% infected (post_fire_reshoot_infection). No
+      data on time to flowering after fire
+    cite: rust_species_params.csv
+  resprout_delay_dist:
+    value: fixed
+    cite: rust_species_params.csv
+  resprout_recovery:
+    value: countdown
+    prior: yes
+    choices:
+      - countdown
+    reason: countdown matches the fixed resprout window (D3); geometric is the matrix-test
+      alternative
+    cite: rust_species_params.csv
+  resprout_prob_recovery:
+    value: 1/3
+    prior: yes
+    min: 1/3
+    max: 1/3
+    reason: 'Inactive: has no effect with the current settings; fixed at this value
+      (used only with resprout_recovery = geometric)'
+    cite: rust_species_params.csv
+  fire_kill_prob:
+    value: 0.35
+    prior: yes
+    min: 0.35
+    max: 0.35
+    reason: 'Inactive: has no effect with the current settings; fixed at this value
+      (legacy fire mode, used only when fire_p_fimp = 0)'
+    cite: rust_species_params.csv
+  fire_extent_mode:
+    value: stand
+    cite: rust_species_params.csv
+  fire_stand_cover:
+    value: 0.9
+    prior: yes
+    min: 0.5
+    max: 1.0
+    reason: Set by the user 2026-12-07; same for both species. Share of the stand
+      burnt when a fire arrives (D3). Centred on M. nodosa (0.9, fixed); lower bound
+      because rainforest margins burn patchily. No data
+    cite: rust_species_params.csv
+  fire_kill_scalar:
+    value: 0.3
+    prior: yes
+    min: 0.1
+    max: 0.6
+    reason: Set by the user 2026-12-07; same for both species. Old-plant kill ceiling
+      = scalar x fire size (D3). Both resprout (post_fire_response); 17 of 79 R. rubescens
+      trees dead after the 2019/20 fires (post_fire_mortality), which also includes
+      rootstock loss and post-fire rust deaths, so a Phase 5 target, not a value.
+      Centred on M. nodosa (0.30, fixed); wider because thin-barked rainforest trees
+      may be killed more easily
+    cite: rust_species_params.csv
+  fire_kill_half_sat:
+    value: 2.0
+    prior: yes
+    min: 1.0
+    max: 5.0
+    reason: 'Set by the user 2026-12-07; same for both species. As M. nodosa (T6):
+      seedlings almost always die (D3). No data'
+    cite: rust_species_params.csv
+  fire_kill_hill:
+    value: 2.0
+    prior: yes
+    min: 1.0
+    max: 4.0
+    reason: Set by the user 2026-12-07; same for both species. As M. nodosa (T6).
+      No data
+    cite: rust_species_params.csv
+  fire_exposure:
+    value: 0.5
+    prior: yes
+    min: 0.2
+    max: 1.0
+    reason: 'Set by the user 2026-12-07 for now, the same as R. rubescens: little
+      evidence for a difference. Coastal, littoral and subtropical rainforest and
+      wet sclerophyll habitat (habitat) burns less often than the cell average; as
+      a pioneer of margins and regrowth it may also sit where fire reaches more often
+      than rainforest interiors. Revisit with the FESM-based analyses of fire by vegetation
+      type (notes T31)'
+    cite: rust_species_params.csv
+  rust_pressure:
+    value: 1.0
+    cite: rust_species_params.csv
+  microclim_alpha:
+    value: 20.0
+    cite: rust_species_params.csv
+  microclim_beta:
+    value: 5.0
+    cite: rust_species_params.csv
+  annual_env_alpha:
+    derived: rust_anchor
+    cite: rust_species_params.csv
+  annual_env_beta:
+    derived: rust_anchor
+    cite: rust_species_params.csv
+  rust_site_sd:
+    value: 1.0
+    prior: yes
+    min: 0.0
+    max: 3.0
+    reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+      to each species'' own data in Phase 5. Strong between-site spread in mortality
+      (R. rubescens deaths at 18 of 43 sites; R. psidioides sites ~50-100% dead; site_mortality_distribution,
+      site_mortality_by_site). M. nodosa: 0, interim fit ~2 (V6). Fitted to the per-site
+      tables'
+    cite: rust_species_params.csv
+  rust_dose_response:
+    age_peak:
+      value: 0.9
+      prior: yes
+      min: 0.5
+      max: 1.0
+      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species' own data in Phase 5. Seedlings die at the cotyledon stage
+        and all seedlings and suckers are killed (seedling_survival_infected, seedling_sucker_survival);
+        Extremely Susceptible (susceptibility_class). M. nodosa 0.3 [0.1, 0.6]
+      cite: rust_species_params.csv
+    age_floor:
+      value: 0.01
+      prior: yes
+      min: 0.0
+      max: 0.05
+      reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species'' own data in Phase 5. Damage mode: adults die mainly through
+        crown damage, so the memoryless adult hazard is low (notes T19, decision 2).
+        M. nodosa 0.025 [0, 0.1]'
+      cite: rust_species_params.csv
+    age_half_sat:
+      value: 2.0
+      prior: yes
+      min: 1.0
+      max: 5.0
+      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species' own data in Phase 5. Suckers infected and killed by ~30 cm
+        (root_sucker_height_before_infection), i.e. within the first few years
+      cite: rust_species_params.csv
+    age_hill:
+      value: 4.0
+      prior: yes
+      min: 1.0
+      max: 8.0
+      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species' own data in Phase 5. As M. nodosa (T6); no data. 1 = gradual
+        decline with age, 8 = sharp
+      cite: rust_species_params.csv
+    resprout:
+      max_effect:
+        value: 0.5
+        prior: yes
+        min: 0.2
+        max: 0.9
+        reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+          to each species'' own data in Phase 5. Post-fire reshoots 66-100% infected
+          (post_fire_reshoot_infection, Pegg et al. 2025); R. psidioides: resprouting
+          gives no escape (resprout_fate). Centred on the M. nodosa calibration (0.53,
+          range 0.32-0.78, V4), upper bound raised for these more susceptible species'
+        cite: rust_species_params.csv
+      form:
+        value: saturating
+        prior: yes
+        choices:
+          - saturating
+        reason: 'As M. nodosa (T6): with the level set by the anchor, the form mainly
+          rescales max_effect, which is fitted'
+        cite: rust_species_params.csv
+      half_sat:
+        value: 0.2
+        prior: yes
+        min: 0.05
+        max: 1.0
+        reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+          to each species' own data in Phase 5. As M. nodosa (T6); no data
+        cite: rust_species_params.csv
+      hill:
+        value: 1.0
+        prior: yes
+        min: 1.0
+        max: 1.0
+        reason: 'Inactive: has no effect with the current settings; fixed at this
+          value (the saturating form ignores hill)'
+        cite: rust_species_params.csv
+    delay:
+      max_effect:
+        value: 1.79
+        cite: rust_species_params.csv
+      form:
+        value: linear
+        cite: rust_species_params.csv
+      half_sat:
+        value: 1.0
+        prior: yes
+        min: 1.0
+        max: 1.0
+        reason: 'Inactive: has no effect with the current settings; fixed at this
+          value (the linear form ignores half_sat)'
+        cite: rust_species_params.csv
+      hill:
+        value: 1.0
+        prior: yes
+        min: 1.0
+        max: 1.0
+        reason: 'Inactive: has no effect with the current settings; fixed at this
+          value (the linear form ignores hill)'
+        cite: rust_species_params.csv
+  rust_hazard_mode:
+    value: damage
+    cite: rust_species_params.csv
+  damage_gain_dose_response:
+    max_effect:
+      value: 0.9
+      prior: yes
+      min: 0.5
+      max: 1.0
+      reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species'' own data in Phase 5. Untreated Olney trees held crown damage
+        at ~0.76-0.83 (transparency 0.83-0.88, baseline 0.30; olney_untreated_trajectory)
+        against recovery ~0.85: needs an annual gain of ~0.8 at the anchor'
+      cite: rust_species_params.csv
+    form:
+      value: saturating
+      prior: yes
+      choices:
+        - saturating
+      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species' own data in Phase 5. Extremely susceptible species saturate
+        at moderate pressure; a linear form cannot reach the ~0.8 annual gain implied
+        at Olney (max_effect <= 1, effective susceptibility ~0.56)
+      cite: rust_species_params.csv
+    half_sat:
+      value: 0.2
+      prior: yes
+      min: 0.05
+      max: 1.0
+      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species' own data in Phase 5. No data; with max_effect 0.9 gives a
+        gain of ~0.66 at mean effective susceptibility at the anchor
+      cite: rust_species_params.csv
+    hill:
+      value: 1.0
+      prior: yes
+      min: 1.0
+      max: 1.0
+      reason: 'Inactive: the saturating form ignores hill; fixed at this value'
+      cite: rust_species_params.csv
+  damage_recovery:
+    value: 0.85
+    prior: yes
+    min: 0.5
+    max: 0.95
+    reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+      to each species'' own data in Phase 5. Fungicide-treated Olney trees recovered
+      ~0.8-0.95 of crown damage per year (olney_treated_recovery; notes T20). Range
+      from the data, replacing T19''s condition that it include 0 (decided 2026-12-07,
+      notes T30). R. psidioides: from R. rubescens (T20, decision 5)'
+    cite: rust_species_params.csv
+  damage_mortality_dose_response:
+    max_effect:
+      value: 0.6
+      prior: yes
+      min: 0.2
+      max: 0.95
+      reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species'' own data in Phase 5. Olney: fully defoliated trees stopped
+        flushing and were dead within ~8 months (olney_untreated_trajectory); stand
+        53% dead in < 4 yr (exclusion_trial_stand_mortality); R. psidioides 57% in
+        3.5 yr (tree_mortality_2014)'
+      cite: rust_species_params.csv
+    form:
+      value: sigmoid
+      prior: yes
+      choices:
+        - sigmoid
+      reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species'' own data in Phase 5. Death once the crown is mostly gone
+        (olney_untreated_trajectory): a threshold-like rise with damage'
+      cite: rust_species_params.csv
+    half_sat:
+      value: 0.8
+      prior: yes
+      min: 0.6
+      max: 0.95
+      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species' own data in Phase 5. Death risk halfway to its maximum at
+        80% crown loss; trees near full defoliation die
+      cite: rust_species_params.csv
+    hill:
+      value: 8.0
+      prior: yes
+      min: 2.0
+      max: 16.0
+      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
+        to each species' own data in Phase 5. No data; 2 = gradual, 16 = near step
+        at half_sat
+      cite: rust_species_params.csv
+  rust_flower_dose_response:
+    max_effect:
+      value: 0.95
+      prior: yes
+      min: 0.5
+      max: 1.0
+      reason: 'Set by the user 2026-12-07; same for both species. Driver: crown damage
+        D (rust_flower_driver damage, T21/T24). R. psidioides: no flowering or seed
+        since 2010 (fruit_production_post_rust); R. rubescens: severe decline in fruit
+        production since 2012 (fruit_production_trend, low confidence); Olney trial
+        trees produced no flowers or fruit (possibly below reproductive size)'
+      cite: rust_species_params.csv
+    form:
+      value: sigmoid
+      prior: yes
+      choices:
+        - sigmoid
+      reason: 'Set by the user 2026-12-07; same for both species. Reproductive buds
+        form on healthy growth: little suppression until much of the crown is lost,
+        then near-total'
+      cite: rust_species_params.csv
+    half_sat:
+      value: 0.5
+      prior: yes
+      min: 0.3
+      max: 0.8
+      reason: Set by the user 2026-12-07; same for both species. Suppression halfway
+        to its maximum at half the crown lost. No data
+      cite: rust_species_params.csv
+    hill:
+      value: 4.0
+      prior: yes
+      min: 2.0
+      max: 8.0
+      reason: Set by the user 2026-12-07; same for both species. No data; 2 = gradual,
+        8 = near step at half_sat
+      cite: rust_species_params.csv
+  rust_flower_driver:
+    value: damage
+    cite: rust_species_params.csv
+  rust_recruit_dose_response:
+    max_effect:
+      value: 0.95
+      prior: yes
+      min: 0.5
+      max: 1.0
+      reason: 'Set by the user 2026-12-07; same for both species. Fruit lost on flowering
+        plants, driven by the year''s rust pressure (T21). R. rubescens at Tucki Tucki:
+        all fruit on untreated branches infected, none matured (fruit_survival_on_infected_branches);
+        R. psidioides: no mature fruit since rust arrived (fruit_production_post_rust).
+        Both fruit in summer, the rust season (flowering_fruiting_phenology; design
+        note 4.4)'
+      cite: rust_species_params.csv
+    form:
+      value: saturating
+      prior: yes
+      choices:
+        - saturating
+      reason: Set by the user 2026-12-07; same for both species. Fruit infected directly;
+        loss saturates at moderate pressure, as for damage gain (T30)
+      cite: rust_species_params.csv
+    half_sat:
+      value: 0.1
+      prior: yes
+      min: 0.02
+      max: 0.5
+      reason: 'Set by the user 2026-12-07; same for both species. Low: fruit fails
+        even on trees that keep their crowns (Tucki Tucki). ~80% loss at mean effective
+        susceptibility at the anchor'
+      cite: rust_species_params.csv
+    hill:
+      value: 1.0
+      prior: yes
+      min: 1.0
+      max: 1.0
+      reason: 'Inactive: the saturating form ignores hill; fixed at this value'
+      cite: rust_species_params.csv
+  resist_locus_effect:
+    value: 1.0
+    cite: rust_species_params.csv
+  resist_dominance:
+    value: 1.0
+    cite: rust_species_params.csv
+  resist_freq0:
+    value: 0.0
+    cite: rust_species_params.csv
+assessment:
+  year_spinup:
+    cite: rust_species_params.csv
+    row: assessment__year_spinup
+  year_gentime_start:
+    cite: rust_species_params.csv
+    row: assessment__year_gentime_start
+  year_gentime_end:
+    cite: rust_species_params.csv
+    row: assessment__year_gentime_end
+spatial:
+  range_box:
+    lon_min:
+      cite: rust_species_params.csv
+      row: spatial__range_box__lon_min
+    lon_max:
+      cite: rust_species_params.csv
+      row: spatial__range_box__lon_max
+    lat_min:
+      cite: rust_species_params.csv
+      row: spatial__range_box__lat_min
+    lat_max:
+      cite: rust_species_params.csv
+      row: spatial__range_box__lat_max
+

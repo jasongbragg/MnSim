@@ -150,8 +150,10 @@ For each item: design note in `docs/` → [you] approve → implement → add te
   Done 2026-11-22: all needed fields were gaps; suggested modes per species (section 2) to decide first. Mechanical rows added 2026-12-02 (notes T23): 47 gaps left per species. Modes decided and added 2026-12-02 (T24); gaps now 62 (R. rubescens, R. psidioides), 53 (U. australis), 47 (others); 60 for the two after the age-at-first-flowering priors (T25); 55 after the longevity priors (T26); 49 after juvenile decline (T27); 42 after recruitment (T28); 36 after the clonal priors (T29, with two clonal-stage corrections); 20 after rust and damage (T30); 15 after fire (T31); 7 after flowering and fruit (T32); 0 after the assessment windows and range box (T33).
 - [ ] [you] Set prior ranges for the gaps, at minimum generation length, age at first reproduction and longevity, with a reason for each
   Done for R. rubescens and R. psidioides 2026-12-07 (notes T25-T33); the other four species to follow.
-- [ ] [agent] Build `species/r_rubescens.yaml`, then `species/r_psidioides.yaml`; the loader validates both
-- [ ] [agent] Smoke test: each species runs 50 years without errors and gives plausible output
+- [x] [agent] Build `species/r_rubescens.yaml`, then `species/r_psidioides.yaml`; the loader validates both
+  Done 2026-12-07 (notes T34).
+- [x] [agent] Smoke test: each species runs 50 years without errors and gives plausible output
+  Done 2026-12-07: `tests/testthat/test-species-smoke.R` (notes T34).
 
 ## Phase 5 — Calibration  [agent builds, you judge]
 Targets are the `role == calibration_target` rows in the CSV.

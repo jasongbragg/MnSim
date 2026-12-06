@@ -1592,6 +1592,26 @@ Set by the user 2026-12-07.
 With these rows neither species has a gap left: both files build and pass the loader (not yet
 written to `species/`; the next PLAN item).
 
+**T34. Species files for R. rubescens and R. psidioides; smoke test** [done, 2026-12-07]
+`species/r_rubescens.yaml` and `species/r_psidioides.yaml` written by `scripts/csv_to_yaml.R`
+(55 parameters each; every value cites its CSV row or is a prior with its range and reason). Do
+not edit them by hand: change the CSV rows and regenerate.
+Smoke test (`tests/testthat/test-species-smoke.R`): each species loads, runs 50 years at a small
+stand (N0 400, with R_max, K_half, the canopy half_sat values and founder genets scaled from
+N0 10000, notes T1), persists without rust, loses mature plants once rust arrives (year 20),
+shows crown damage and flowering suppression, survives a forced fire (fire kill, resprouting and
+rootstock paths), and writes the clonal, damage and reproduction census columns.
+Full-size check (N0 10000, rust from year 20, one seed each; 2 s per run): no-rust stands grow
+from ~8,700 to ~10,800 mature stems (*R. rubescens*) and ~7,000 to ~10,500 (*R. psidioides*) over
+19 years, towards the larger clonal equilibria of T29. With rust, mean crown damage ~0.7 within a
+year, 61-77% of eligible plants kept from flowering, flowering plants keep ~20% of their fruit,
+seed recruits fall from ~700-1,400 to under 10 a year by year 40, and mature stems fall ~98% in
+30 years (both species). Sucker pools persist: rootstock-only genets peak at ~3,100
+(*R. rubescens*) and ~3,100 (*R. psidioides*) a few years after rust, then decline. A forced fire
+10 years after rust kills ~1,350-1,700 stems; suckering rises the next year. No stochastic fire
+occurred in 50 years at the default exposure (yearly chance ~1%). These are smoke checks, not
+calibrated results: Phase 5 fits the priors.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1647,3 +1667,4 @@ written to `species/`; the next PLAN item).
 | 2026-12-07 | T31 | Fire priors for R. rubescens and R. psidioides as M. nodosa with wider ranges; fire exposure 0.5 [0.2, 1] for both for now (rainforest habitat; no evidence for a difference), to revisit with FESM-based fire rates by vegetation type |
 | 2026-12-07 | T32 | Flowering (sigmoid in crown damage) and fruit (saturating in pressure) suppression priors, the same for R. rubescens and R. psidioides; strong, from Tucki Tucki and no fruit since rust |
 | 2026-12-07 | T33 | Assessment windows: R. psidioides as M. nodosa, R. rubescens longer (1300; 1660-1910) for a T_g up to ~48 yr; range box 148-155 E, 38-23 S for both; loader resolves settings cited by CSV row. No gaps left for either species |
+| 2026-12-07 | T34 | Species files written for R. rubescens and R. psidioides; smoke test (50 yr, small stand, rust and forced fire) passes |
