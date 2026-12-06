@@ -1459,6 +1459,52 @@ Evidence map: `rootstock_fire_survival` also linked to `post_fire_mortality`;
 `sucker_rate_rootstock` to `root_sucker_height_before_infection`; `rootstock_hazard_no_canopy`
 targets `populations_reduced_to_suckers_2018`.
 
+**T30. Rust and damage priors for R. rubescens and R. psidioides** [decided, 2026-12-07]
+Set by the user 2026-12-07. The same priors for both species: they are more alike than either is
+to *M. nodosa*, and Phase 5 fits each to its own data (T20, decision 5). Each row's note gives its
+reason and evidence rows.
+
+| Field | Prior | *M. nodosa* |
+|---|---|---|
+| `rust_site_sd` | 1 [0, 3] | 0 (interim fit ~2, V6) |
+| `rust_dose_response` age_peak | 0.9 [0.5, 1] | 0.3 [0.1, 0.6] |
+| age_floor | 0.01 [0, 0.05] | 0.025 [0, 0.1] |
+| age_half_sat | 2 [1, 5] yr | 2 [1, 8] |
+| age_hill | 4 [1, 8] | same |
+| resprout max_effect | 0.5 [0.2, 0.9] | 0.53 (V4, 0.32-0.78) |
+| resprout half_sat | 0.2 [0.05, 1] | same |
+| `damage_gain_dose_response` | saturating; max_effect 0.9 [0.5, 1]; half_sat 0.2 [0.05, 1]; hill 1 (inactive) | (instant mode) |
+| `damage_recovery` | 0.85 [0.5, 0.95] | (instant mode) |
+| `damage_mortality_dose_response` | sigmoid; max_effect 0.6 [0.2, 0.95]; half_sat 0.8 [0.6, 0.95]; hill 8 [2, 16] | (instant mode) |
+
+Reasons:
+- **Young plants.** Seedlings die at the cotyledon stage, and all seedlings and suckers are killed
+  (Pegg et al. 2014; Carnegie in litt. 2016); suckers are infected by ~30 cm. Both are rated
+  Extremely Susceptible. Hence a high `age_peak` that falls within the first few years.
+- **Adults die by damage.** In damage mode the memoryless hazard is kept for young plants (T19,
+  decision 2), and adults die mainly through crown loss, so `age_floor` is low.
+- **Resprouts.** Post-fire reshoots were 66-100% infected (Pegg et al. 2025); for *R. psidioides*
+  resprouting gives no escape. Centred on the *M. nodosa* calibration, with the upper bound raised.
+  This is the term through which fire modulates rust impacts; it is revisited with the fire block.
+- **Damage gain.** Untreated Olney trees held damage at ~0.76-0.83 (transparency 0.83-0.88 with a
+  0.30 baseline) against recovery of ~0.85, which needs an annual gain of ~0.8 at the anchor. A
+  linear form cannot reach that (max_effect <= 1, mean effective susceptibility ~0.56), so the
+  gain saturates.
+- **Recovery.** The fungicide-treated Olney trees recovered ~0.8-0.95 of their damage per year
+  (T20), the best evidence for any parameter here. [decision] The range is [0.5, 0.95], from these
+  data. This replaces T19's condition that the range include 0, which was written before the Olney
+  data were extracted.
+- **Damage death.** Fully defoliated Olney trees stopped flushing and were dead within ~8 months;
+  hence a threshold-like (sigmoid) risk, halfway at 80% crown loss.
+- **Site spread.** Deaths at only 18 of 43 *R. rubescens* sites; *R. psidioides* sites ~50-100%
+  dead. Fitted to the per-site tables (Carnegie et al. 2016, Tables 2 and 4).
+Check (one run each, all priors to T30, rust from a stand at its no-rust level, pressure 1, the
+anchor level; run 2026-12-07): mature stems dead after ~3.5 yr ~41% (*R. rubescens*) and ~45%
+(*R. psidioides*); mean crown damage ~0.7 (transparency ~0.78). Observed: Olney stand 53% in < 4 yr,
+*R. rubescens* range-wide 12% (many sites at lower pressure), mean transparency 0.76;
+*R. psidioides* 57% at 3.5 yr, transparency 0.95. The right order of magnitude, somewhat low;
+nothing was adjusted to match (rule 4); fitting is Phase 5.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1510,3 +1556,4 @@ targets `populations_reduced_to_suckers_2018`.
 | 2026-12-04 | T27 | Juvenile decline priors as M. nodosa for R. rubescens and R. psidioides (set by the user); conspecific-only canopy accepted as a simplification for mixed rainforest; seedling rust evidence relinked to `rust_dose_response` |
 | 2026-12-04 | T28 | Recruitment priors (set by the user): R_max 1000 (R. rubescens) and 2000 (R. psidioides, faster turnover; holds the no-rust stand near N0), K_half 4000; shade off; selfing 0.05 [0, 0.2] for both |
 | 2026-12-04 | T29 | Clonal corrections: rootstock hazard only for established genets (it had also killed seedling genets); sucker pulse counts mature ramets killed only. Clonal priors for R. rubescens (mostly seed, low suckering) and R. psidioides (sucker pools; rootstock floor and hazard to fit to the 2018 figures) |
+| 2026-12-07 | T30 | Rust and damage priors, the same for R. rubescens and R. psidioides: high young-plant hazard, low adult floor (adults die by damage), saturating damage gain, Olney-based recovery [0.5, 0.95] (replaces T19's include-0 condition), sigmoid damage death; site sd 1 [0, 3] |

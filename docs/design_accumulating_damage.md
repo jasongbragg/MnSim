@@ -166,5 +166,7 @@ row, and is then fitted in Phase 5. Likely targets:
 4. **Include recovery** (`damage_recovery`, prior including 0) (*recommended*: *A. beckleri* at
    Knorrit had seedlings without dieback after the last infection event, and pressure varies
    from year to year). The alternative is no recovery, so damage only accumulates.
+   (Amended 2026-12-07, notes T30: for *R. rubescens* and *R. psidioides* the range is set from
+   the Olney treated arm, [0.5, 0.95], and no longer includes 0.)
 5. **Fecundity and flowering effects of D** go into the fruit-infection note, not here
    (*recommended*).
