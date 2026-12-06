@@ -35,6 +35,8 @@
 
 OLNEY_YEAR_RUST <- 2010        # model year in which rust starts (detected Oct 2010)
 OLNEY_YEARS     <- 2011:2013   # trial model years (ends compared with Aug 2012, 2013, 2014)
+# What a run carries into the next year: the clone table too in clonal mode (notes T35).
+OLNEY_STATE     <- c("individuals", "resist_gt", "genets")
 OLNEY_ARMS <- list(
   untreated         = NULL,
   treated           = c(2011, 2014 + 2 / 12),
@@ -65,7 +67,7 @@ run_olney_replicate <- function(base, seed, tree_age, baseline, spinup_years = 1
   p$seed    <- seeds[1]
   p$n_years <- spinup_years + 1L
   start <- run_simulation(p, year0 = OLNEY_YEAR_RUST - spinup_years)
-  state <- start[c("individuals", "resist_gt")]
+  state <- start[intersect(OLNEY_STATE, names(start))]
   ind   <- state$individuals
 
   # Trial trees: living, in the age range; randomly assigned to arms
@@ -101,7 +103,7 @@ run_olney_replicate <- function(base, seed, tree_age, baseline, spinup_years = 1
       yr <- OLNEY_YEARS[j]
       q$seed <- seeds[1L + j]                              # same seed per year in every arm
       r <- run_simulation(q, init_state = s, year0 = yr)
-      s <- r[c("individuals", "resist_gt")]
+      s <- r[intersect(OLNEY_STATE, names(r))]
       rows[[length(rows) + 1L]] <- obs(s, yr)
     }
     if (arm == "untreated") {

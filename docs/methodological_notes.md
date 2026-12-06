@@ -1612,6 +1612,46 @@ seed recruits fall from ~700-1,400 to under 10 a year by year 40, and mature ste
 occurred in 50 years at the default exposure (yearly chance ~1%). These are smoke checks, not
 calibrated results: Phase 5 fits the priors.
 
+**T35. First Olney validation run (R. rubescens, priors only)** [done, 2026-12-07]
+Fix first: `runner/olney_validation.R` predated the clonal stage and carried only the plants and
+genotypes from year to year, so a clonal species stopped with "clonal run continued from a state
+without genets". It now carries the clone table too (`OLNEY_STATE`); a test runs the runner in
+clonal mode.
+Run: `species/r_rubescens.yaml` at its prior centres, 20 replicates, rust pressure 1 (the shared
+anchor level; the Olney cell's own SDM pressure is not yet computed, as the species has no site
+table), trial trees aged 3-15 yr (an assumption standing in for the 0.5-4 m height range; the
+age-height link is a species prior), healthy baseline 0.32 (within [0.30, 0.35], T20). Mean crown
+transparency, model median (10-90% over replicates) against the trial's August values:
+
+| Arm | Aug 2011 | Aug 2012 | Aug 2013 | Aug 2014 |
+|---|---|---|---|---|
+| Untreated, model | 0.77 (0.75-0.79) | 0.83 (0.80-0.87) | 0.85 (0.83-0.88) | 0.87 (0.81-0.92) |
+| Untreated, observed | 0.66 | 0.84 | 0.88-0.90 | 0.93 |
+| Treated, model | 0.77 | 0.41 (0.38-0.51) | 0.36 (0.33-0.46) | 0.37 (0.32-0.46) |
+| Treated, observed | 0.66 | 0.36 | 0.30-0.34 | 0.44 |
+| Partially treated, model | 0.77 | 0.41 | 0.55 (0.50-0.63) | 0.83 (0.76-0.88) |
+| Partially treated, observed | 0.66 | 0.36 (pooled with treated) | 0.31-0.33 | 0.66 |
+
+Stand mortality by Oct 2014 (untreated run): median 0.48 (0.43-0.50); observed 0.53.
+Reading: with no fitting, the untreated trajectory, the treated arm's recovery and stand mortality
+are close. Three differences:
+1. The start (Aug 2011) is too damaged (0.77 against 0.66): one full model year of rust before the
+   trial, where rust was detected in Oct 2010 and so acted for under a year.
+2. The partially treated arm rises a year early (0.55 against ~0.32 in Aug 2013). Protection ended
+   in Jun 2013, two months before the end of model year 2012, and the model applies that
+   unprotected share at once. The trial showed no change for ~6 months. This is the sub-annual lag
+   T19 left open; an annual step cannot show it.
+3. The partially treated arm overshoots in Aug 2014 (0.83 against 0.66).
+Not adjusted (rule 4).
+[decision, 2026-12-07, user] **Olney is held out entirely as a validation** in Phase 5: none of its
+arms, nor its stand mortality, is a calibration target. The fit uses the other targets (site
+mortality tables, Table 10 resurveys, *R. psidioides* declines and sucker populations), and the
+fitted model is then checked against all of Olney. If that check is poor, fitting to Olney will be
+reconsidered; doing so would cost its value as an independent test. Caveat: the T30 priors already
+used Olney to set the `damage_recovery` range ([0.5, 0.95], from the treated arm) and to centre
+`damage_gain` (from the untreated level). Olney is therefore not wholly independent of the priors;
+it remains independent of the fit.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1668,3 +1708,4 @@ calibrated results: Phase 5 fits the priors.
 | 2026-12-07 | T32 | Flowering (sigmoid in crown damage) and fruit (saturating in pressure) suppression priors, the same for R. rubescens and R. psidioides; strong, from Tucki Tucki and no fruit since rust |
 | 2026-12-07 | T33 | Assessment windows: R. psidioides as M. nodosa, R. rubescens longer (1300; 1660-1910) for a T_g up to ~48 yr; range box 148-155 E, 38-23 S for both; loader resolves settings cited by CSV row. No gaps left for either species |
 | 2026-12-07 | T34 | Species files written for R. rubescens and R. psidioides; smoke test (50 yr, small stand, rust and forced fire) passes |
+| 2026-12-07 | T35 | Olney runner carries the clone table (clonal species); first Olney validation of R. rubescens at prior centres: untreated, treated and stand mortality close; start too damaged and the partially treated arm early (annual step, no lag). Decided: Olney held out entirely as validation in Phase 5 |

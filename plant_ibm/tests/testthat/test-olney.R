@@ -78,6 +78,22 @@ test_that("the runner: arms share their start and years; treated recovers, untre
   expect_error(run_olney_replicate(make_toy_params(), 1L, c(1, 2), 0.3), "damage mode")
 })
 
+test_that("the runner carries the clone table between years in clonal mode (notes T35)", {
+  set.seed(1)
+  base <- make_toy_params(N0 = 300L, rust_hazard_mode = "damage",
+                          annual_env_alpha = 14, annual_env_beta = 6,
+                          damage_gain_dose_response = dr(1, "linear", 0, 1),
+                          damage_recovery = 0.6, weibull_lambda = 1e9,
+                          damage_mortality_dose_response = dr(0.5, "sigmoid", 0.9, 8),
+                          clonal_mode = "genet", clonal_founder_genets = 100L, sucker_rate = 0.02,
+                          sucker_rate_rootstock = 0.2, sucker_pulse = 0.5,
+                          rootstock_fire_survival = 0.8, rootstock_hazard_no_canopy = 0.1)
+  base$rust_pressure <- 1
+  r <- run_olney_replicate(base, seed = 11L, tree_age = c(1, 200), baseline = 0.3, spinup_years = 20L)
+  expect_setequal(unique(r$trees$model_year), 2010:2013)
+  expect_true(r$stand$stand_mortality >= 0 && r$stand$stand_mortality <= 1)
+})
+
 test_that("the observed August values load with their model years", {
   set.seed(1)
   o <- olney_observed()
