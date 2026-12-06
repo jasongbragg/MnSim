@@ -51,3 +51,21 @@ test_that("a prior row becomes a prior entry with its range and reason", {
                        list(type = "character"), "f.csv")
   expect_identical(e$choices, list("instant", "damage"))
 })
+
+test_that("the Rhodo- species files build from the CSV and load, settings cited by row (notes T33)", {
+  set.seed(1)
+  root <- tempfile("mnsim_c2y_"); dir.create(root); on.exit(unlink(root, recursive = TRUE))
+  for (d in c("config", "species", "data")) file.copy(file.path(repo_root, d), root, recursive = TRUE)
+  win <- list(r_rubescens = c(1300L, 1660L, 1910L), r_psidioides = c(1600L, 1810L, 1910L))
+  for (s in names(win)) {
+    r <- c2y$build_species_yaml(s, repo_root)
+    expect_true(r$ok)
+    writeLines(r$text, file.path(root, "species", paste0(s, ".yaml")))
+    cfg <- species_config(s, root = root)
+    a <- cfg$assessment
+    expect_identical(c(a$year_spinup, a$year_gentime_start, a$year_gentime_end), win[[s]])
+    expect_identical(unlist(cfg$spatial$range_box), c(lon_min = 148, lon_max = 155, lat_min = -38, lat_max = -23))
+    expect_identical(cfg$params$clonal_mode, "genet")
+    expect_identical(cfg$params$rust_hazard_mode, "damage")
+  }
+})

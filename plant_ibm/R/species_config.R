@@ -417,7 +417,7 @@ species_config <- function(species = NULL, root = mnsim_root(), check_sources = 
   spf  <- function(block) list(data = sp[[block]], label = paste0(fname[["species"]], ": ", block))
   assessment <- read_settings(schema$assessment,
     list(assessment = list(data = af$assessment, label = "config/assessment.yaml: assessment"),
-         species    = spf("assessment")), err)
+         species    = spf("assessment")), err, csv_of, sp$species)
   extra <- setdiff(names(af), c("assessment", "categories", "window_checks"))
   if (length(extra)) err("config/assessment.yaml", paste("unknown top-level keys:", paste(extra, collapse = ", ")))
   if (length(assessment) == length(schema_leaves(schema$assessment))) {
@@ -433,7 +433,7 @@ species_config <- function(species = NULL, root = mnsim_root(), check_sources = 
     err("config/assessment.yaml: categories", "thresholds must increase: VU < EN < CR")
   window_checks <- read_settings(schema$window_checks,
     list(assessment = list(data = af$window_checks, label = "config/assessment.yaml: window_checks")), err)
-  spatial <- read_settings(schema$spatial, list(species = spf("spatial")), err)
+  spatial <- read_settings(schema$spatial, list(species = spf("spatial")), err, csv_of, sp$species)
   if (!is.null(spatial$range_box$lon_min) && !is.null(spatial$range_box$lat_min) &&
       (spatial$range_box$lon_min >= spatial$range_box$lon_max || spatial$range_box$lat_min >= spatial$range_box$lat_max))
     err(paste0(fname[["species"]], ": spatial$range_box"), "needs lon_min < lon_max and lat_min < lat_max")

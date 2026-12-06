@@ -1543,6 +1543,55 @@ Reasons:
 fire-rust project is analysing fire frequency by vegetation type (FESM fire extent and severity
 mapping, etc.). PLAN.md Phase 5 item.
 
+**T32. Flowering and fruit suppression priors for R. rubescens and R. psidioides** [decided, 2026-12-07]
+Set by the user 2026-12-07; the same for both species. Flowering is driven by crown damage D
+(`rust_flower_driver: damage`, T21, T24), so suppression persists while the crown stays damaged;
+fruit loss on flowering plants is driven by the year's rust pressure, and mothers are weighted by
+fruit success (T21).
+
+| Hook | Form | max_effect | half_sat | hill |
+|---|---|---|---|---|
+| `rust_flower_dose_response` (x = D) | sigmoid | 0.95 [0.5, 1] | 0.5 [0.3, 0.8] | 4 [2, 8] |
+| `rust_recruit_dose_response` (x = pressure × eff_susc) | saturating | 0.95 [0.5, 1] | 0.1 [0.02, 0.5] | 1 (inactive) |
+
+Evidence: *R. psidioides* no mature fruit since rust arrived and no flowering or seed since 2010
+(Fensham et al. 2020; Carnegie et al. 2016 pers. comms). *R. rubescens*: at Tucki Tucki all fruit
+on untreated branches was infected and none matured (G. Pegg in litt. 2016); severe decline in fruit
+production since 2012 (low confidence); the Olney trial trees produced no flowers or fruit (weak:
+possibly below reproductive size). Both fruit in summer, the warm, wet rust season; per the design
+note (4.4) phenology is absorbed into these priors, and it supports strong fruit loss for both.
+Reasons: buds form on healthy growth, so flowering suppression stays low until much of the crown is
+lost, then becomes near-total (sigmoid in D). Fruit is infected directly and fails even on trees
+that keep their crowns, so loss saturates at moderate pressure (low half_sat).
+Check (one run each, all priors to T32, pressure 1; run 2026-12-07): once crowns are damaged
+(mean D ~0.7), ~70-77% of eligible plants are kept from flowering and flowering plants keep ~20% of
+their fruit; recruits fall from ~820 to 50-130 a year (*R. rubescens*) and ~1,550 to 50-300
+(*R. psidioides*), before rust kills most seedlings. Strong, but short of the observed "no fruit"
+for *R. psidioides*; fitting is Phase 5 (targets in the design note, 4.5). The mature count is
+unchanged (A4).
+
+**T33. Assessment windows and range box for R. rubescens and R. psidioides; settings cited by CSV row** [decided, 2026-12-07]
+Set by the user 2026-12-07.
+- **Windows.** The T11 checks want the generation-time window >= 3 T_g and the spin-up before it
+  >= 5 T_g. *R. psidioides* (expected T_g ~15 yr, 10-25 across the T26 priors) keeps the
+  *M. nodosa* windows (E4): spin-up from 1600, window 1810-1910, i.e. >= 4 T_g and >= 8 T_g at
+  25 yr. *R. rubescens* (expected ~34 yr, 18-48) needs longer ones: spin-up from 1300, window
+  1660-1910 (250 yr), i.e. >= 5 T_g and >= 7.5 T_g at 48 yr. The *M. nodosa* window would be only
+  ~2 T_g at the top of its range. Each run still checks its own windows (T_g also counts sucker
+  parents, T17).
+- **Range box** (occurrence download only): 148-155 E, 38-23 S for both, the *M. nodosa* box with
+  the northern edge moved from 24 S to 23 S to pass Bundaberg. Distributions (NSW BioNet profiles;
+  new `distribution` evidence rows): *R. rubescens* from Batemans Bay (~35.7 S) to inland of
+  Bundaberg (~24.9 S); *R. psidioides* from Broken Bay (~33.6 S) to Maryborough (~25.5 S).
+- **Loader fix.** The schema allows a setting as `{cite, row}` (value from that CSV row), and
+  `scripts/csv_to_yaml.R` writes the assessment and range-box settings that way (T22), but
+  `species_config()` read those two blocks without the CSV lookup (only the validation file had
+  it), so a cited setting failed with "cited file not found". *M. nodosa* writes them inline, so
+  this never showed. Both blocks now get the lookup (`R/species_config.R`); a test builds both
+  Rhodo- species files from the CSV and loads them.
+With these rows neither species has a gap left: both files build and pass the loader (not yet
+written to `species/`; the next PLAN item).
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1596,3 +1645,5 @@ mapping, etc.). PLAN.md Phase 5 item.
 | 2026-12-04 | T29 | Clonal corrections: rootstock hazard only for established genets (it had also killed seedling genets); sucker pulse counts mature ramets killed only. Clonal priors for R. rubescens (mostly seed, low suckering) and R. psidioides (sucker pools; rootstock floor and hazard to fit to the 2018 figures) |
 | 2026-12-07 | T30 | Rust and damage priors, the same for R. rubescens and R. psidioides: high young-plant hazard, low adult floor (adults die by damage), saturating damage gain, Olney-based recovery [0.5, 0.95] (replaces T19's include-0 condition), sigmoid damage death; site sd 1 [0, 3] |
 | 2026-12-07 | T31 | Fire priors for R. rubescens and R. psidioides as M. nodosa with wider ranges; fire exposure 0.5 [0.2, 1] for both for now (rainforest habitat; no evidence for a difference), to revisit with FESM-based fire rates by vegetation type |
+| 2026-12-07 | T32 | Flowering (sigmoid in crown damage) and fruit (saturating in pressure) suppression priors, the same for R. rubescens and R. psidioides; strong, from Tucki Tucki and no fruit since rust |
+| 2026-12-07 | T33 | Assessment windows: R. psidioides as M. nodosa, R. rubescens longer (1300; 1660-1910) for a T_g up to ~48 yr; range box 148-155 E, 38-23 S for both; loader resolves settings cited by CSV row. No gaps left for either species |

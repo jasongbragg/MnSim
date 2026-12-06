@@ -103,3 +103,4 @@ assessment$year_gentime_start,generation_length,informs
 assessment$year_gentime_end,generation_length,informs
 spatial$range_box,EOO,informs
 spatial$range_box,AOO,informs
+spatial$range_box,distribution,informs
