@@ -169,6 +169,7 @@ likelihood over simulated sites). Decide whether that stays the M. nodosa route 
 - [ ] [agent] Rejection ABC with the `abc` package; draw from the priors; distance on the summary statistics
 - [ ] [agent] Benchmark (first pass 2026-12-08, notes T38: 83 s and 170 s per draw, spin-up ~95% of it; decided: full spin-ups in every draw, so the ABC runs as a script on a multi-core machine): runs per hour on the laptop → estimate the cost of a full ABC; if it is more than about an overnight run, write it as a script to run on a larger machine
 - [ ] [you] Check the posterior predictive plots: does the fitted model reproduce the between-site variance as well as the mean?
+- [ ] [agent] For every parameter, report how far the data narrowed it (posterior against prior width; prior-only parameters stay at their full range). Unnarrowed parameters are the candidates for measurement: they feed the Phase 6 fieldwork-priority item. The project's aim is to learn which parameters must be measured better to tell which species are most imperilled by myrtle rust (user, 2026-12-08)
 - [ ] Decide whether rejection ABC is enough or whether ABC-SMC is needed
 
 ## Phase 6 — IUCN comparison and sensitivity  [both]
@@ -185,6 +186,7 @@ likelihood over simulated sites). Decide whether that stays the M. nodosa route 
   below a threshold. Example: *R. psidioides* ramets in a phase of repeated suckering after canopy
   death. Needs a design note, and an IUCN decision by the user before it changes any count.
 - [ ] [you] Interpret the results: which unmeasured parameters most change the category? These set the fieldwork priorities.
+  A parameter is a fieldwork priority when the data leave it open (Phase 5) **and** it moves the IUCN category (sensitivity above). Compare the lists across species: where species' rankings depend on different unmeasured parameters, those measurements decide which species is most imperilled.
 
 ## Phase 7 — Independent check  [fresh agent session]
 - [ ] Start a new Claude Code session with no history. Prompt: *"Check every value in species/*.yaml against data/rust_species_params.csv and the cited source. Report mismatches, unsourced values and priors without a reason. Do not edit anything."*

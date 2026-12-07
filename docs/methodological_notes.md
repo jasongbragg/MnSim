@@ -1752,6 +1752,28 @@ Run as for *R. rubescens* (T37), so that its survey sites take fire regimes from
   probability 0.021 (0.012-0.265), median burnt fraction 0.23, fire interval median 48 yr.
   Wildfire is recorded in 43% of cells.
 
+**T40. Morris screening of the calibration statistics** [built, 2026-12-08; running]
+Code: `runner/morris_survey.R`; tests in `test-morris-survey.R`. Design note decision 4 (T36).
+- Each design point is a whole simulated survey (`simulate_survey()`, T38: every site with its own
+  full spin-up), scored with `survey_stats()`.
+- Factors: the 44 numeric priors with a range per species. Left out:
+  - choice priors (dose-response forms);
+  - `fire_prob_annual` and `fire_p_fimp`, which each site takes from its cell.
+- Morris OAT design on the unit scale (r = 10, 4 levels; 450 surveys per species), mapped to each
+  prior's [min, max]. Each elementary effect is the change over a step of the full prior range,
+  so effects compare across parameters. Integer fields are rounded.
+- Common random numbers: every design point uses the same master seed (same cells, site-effect
+  normals and stem samples), so differences come from the parameters.
+- Ranking: per statistic, mu* divided by the statistic's sd over all runs; the score is the
+  mean over statistics. Output `results/morris_survey/<sp>/` (not in git): `morris_ee.csv`,
+  `morris_rank.csv`, `morris_runs.csv`.
+- Phase 5 approach discussed with the user:
+  - Stage 1: about 1,000 prior draws per species, run locally (prior-data conflict, informative
+    statistics, tolerances).
+  - Stage 2: ABC-SMC from those draws on a bigger machine, with regression adjustment.
+  - With 5-7 statistics, some fitted parameters will stay near their priors; those, where they
+    move the IUCN category, are the fieldwork priorities (PLAN Phases 5-6).
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1813,3 +1835,4 @@ Run as for *R. rubescens* (T37), so that its survey sites take fire regimes from
 | 2026-12-08 | T37 | Spatial pipeline run for R. rubescens: 583 occupied cells, 439 cells added to the shared fire tables, site table written; SDM rust pressure nearly uniform over the range (381/583 cells within 1% of the anchor), so site spread rests mainly on `rust_site_sd`; `MNSIM_SPECIES` and `ALA_EMAIL` environment variables |
 | 2026-12-08 | T38 | Survey-site runner (`runner/survey_sites.R`): one stand per site and population, stems alive before rust and aged >= 3 yr; N0 100 per site, 30 per status population; transparency baseline 0.32 for both species. At prior centres R. rubescens mortality far above the surveys (0.42 vs 0.08). Benchmark: 83 s and 170 s per draw, spin-up ~95% of the time |
 | 2026-12-08 | T39 | Spatial pipeline run for R. psidioides (279 cells, 21 added to the fire tables); its survey sites take fire from cells and keep constant pressure. Decided (user): every ABC draw runs its own full spin-ups (T38) |
+| 2026-12-08 | T40 | Morris screening of the survey statistics (`runner/morris_survey.R`): 44 factors, r = 10, unit-scale design, common random numbers, full spin-ups. Phase 5 to run in stages (1,000 prior draws locally, then ABC-SMC elsewhere); parameters the data leave open feed the fieldwork priorities |
