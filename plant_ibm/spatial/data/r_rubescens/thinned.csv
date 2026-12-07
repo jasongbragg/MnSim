@@ -1,0 +1,584 @@
+longitude,latitude,year,month,coordinateUncertaintyInMeters,basisOfRecord,datasetName,institutionCode,stateProvince,cell_id
+151.8761,-25.8711,1996,9,1000,PRESERVED_SPECIMEN,NA,MEL,Queensland,84419
+152.782428,-26.087467,2023,11,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,85428
+152.826444,-26.099056,2026,6,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,85429
+152.42473,-26.19581,2014,8,NA,HUMAN_OBSERVATION,NA,NA,Queensland,85925
+152.566877,-26.188039,2025,6,NA,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,85926
+152.712111,-26.108694,2022,12,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,85928
+152.811028,-26.122083,2020,12,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,85929
+153.014167,-26.199722,2018,7,NA,HUMAN_OBSERVATION,NA,NA,Queensland,85931
+152.574021,-26.202198,2024,4,461,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,86426
+152.65507,-26.28902,2022,1,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,86427
+152.708938,-26.21783,2025,7,33,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,86428
+152.800892,-26.275774,2026,6,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,86429
+152.926287,-26.279933,2024,1,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,86430
+153.015556,-26.202778,2018,7,NA,HUMAN_OBSERVATION,NA,NA,Queensland,86431
+152.635418,-26.35891,2026,2,8,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,86927
+152.704036,-26.396663,2025,6,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,86928
+152.837037,-26.39882,2026,8,5,HUMAN_OBSERVATION,iNaturalist observations,iNaturalist,Queensland,86929
+152.954159,-26.33595,2026,8,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,86930
+152.3752397,-26.4746551,2007,10,100,PRESERVED_SPECIMEN,NA,NSW,Queensland,87424
+152.597703,-26.400945,2024,2,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,87426
+152.620972,-26.43775,2023,3,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,87427
+152.752975,-26.456997,2025,10,2,HUMAN_OBSERVATION,iNaturalist observations,iNaturalist,Queensland,87428
+152.85286,-26.458265,2026,8,6,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,87429
+152.98465,-26.463762,2023,6,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,87430
+152.358644,-26.530032,2022,6,100,PRESERVED_SPECIMEN,NA,BRI,Queensland,87924
+152.402778,-26.584444,2021,3,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,87925
+152.541292,-26.557605,2025,4,5,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,87926
+152.788542,-26.568814,2026,1,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,87928
+152.852753,-26.570958,2025,12,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,87929
+152.984587,-26.515818,2025,10,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,87930
+153.016372,-26.596925,2026,4,27,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,87931
+152.318599,-26.62887,2024,7,100,PRESERVED_SPECIMEN,NA,BRI,Queensland,88424
+152.582985,-26.667705,2025,11,9,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88426
+152.600046,-26.667306,2025,11,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88427
+152.741674,-26.690876,2026,9,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88428
+152.81308,-26.670205,2026,7,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88429
+152.94545,-26.602853,2023,10,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88430
+153.078126,-26.686894,2026,2,1,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88431
+152.471062,-26.737665,2024,9,9,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88925
+152.536398,-26.70363,1997,9,100,PRESERVED_SPECIMEN,NA,BRI,Queensland,88926
+152.630387,-26.756037,2023,7,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88927
+152.76793,-26.753786,2025,12,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88928
+152.881942,-26.781238,2025,4,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88929
+152.965131,-26.772638,2026,6,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88930
+153.024357,-26.700755,2026,6,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,88931
+151.949067,-26.834349,2016,10,NA,HUMAN_OBSERVATION,NA,NA,Queensland,89420
+152.69416,-26.87559,2025,8,7,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,89427
+152.730178,-26.880808,2023,12,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,89428
+152.810827,-26.847286,2021,6,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,89429
+152.919465,-26.824601,2025,10,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,89430
+152.757048,-26.902706,2026,3,6,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,89928
+152.813982,-26.986231,2026,4,16,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,89929
+152.693065,-27.099787,2023,1,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,90427
+152.702805,-27.093728,2023,5,20,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,90428
+152.837433,-27.089842,2026,8,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,90429
+152.785172,-27.128319,2025,10,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,90928
+152.814025,-27.145286,2025,9,16,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,90929
+152.2685,-27.292472,2019,1,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,91423
+152.52529,-27.27244,2014,8,NA,HUMAN_OBSERVATION,NA,NA,Queensland,91426
+152.754803,-27.28902,2025,1,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,91428
+152.810304,-27.238664,2025,6,122,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,91429
+152.178584,-27.368301,2003,8,100,PRESERVED_SPECIMEN,NA,BRI,Queensland,91922
+152.256788,-27.301087,2025,7,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,91923
+152.774793,-27.380659,2026,6,7,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,91928
+152.8801,-27.38897,2015,1,3,PRESERVED_SPECIMEN,TERN Ecosystem Surveillance,NA,Queensland,91929
+152.929367,-27.304588,2024,7,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,91930
+152.15941,-27.400354,1996,7,100,PRESERVED_SPECIMEN,NA,BRI,Queensland,92422
+152.213683,-27.4597,2025,10,5,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,92423
+152.79274,-27.401976,2020,8,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,92428
+152.804713,-27.404776,2025,1,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,92429
+152.920279,-27.494135,2026,2,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,92430
+152.856611,-27.543861,2021,8,100,PRESERVED_SPECIMEN,NA,BRI,Queensland,92929
+153.177,-27.590241,2022,3,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,92932
+153.175339,-27.639047,2021,8,7,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,93432
+153.187867,-27.701983,2025,5,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,93932
+153.250833,-27.781111,2016,9,NA,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,93933
+152.331901,-27.892677,2026,10,4,HUMAN_OBSERVATION,iNaturalist observations,iNaturalist,Queensland,94424
+152.816103,-27.81722,2024,10,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,94429
+153.1919,-27.890919,2025,12,NA,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,94432
+153.266941,-27.890474,2025,7,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,94433
+152.378796,-27.963826,2024,9,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,94924
+153.17502,-27.93398,2021,6,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,94932
+153.204632,-27.915182,2024,11,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,94933
+152.233187,-28.024391,2014,11,NA,HUMAN_OBSERVATION,NA,NA,Queensland,95423
+152.393783,-28.050692,2024,11,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,95424
+152.418889,-28.081944,1992,10,100,PRESERVED_SPECIMEN,NA,BRI,Queensland,95425
+153.1609,-28.06272,2025,5,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,95432
+153.259304,-28.033909,2025,12,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,95433
+153.326114,-28.048734,2026,8,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,95434
+152.4528,-28.19635,2023,4,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,95925
+153.191833,-28.198092,2026,5,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,95932
+153.275446,-28.187216,2020,4,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,95933
+153.396606,-28.166487,2024,11,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,95934
+153.423128,-28.159647,2023,12,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,95935
+152.343389,-28.287278,2020,7,50,PRESERVED_SPECIMEN,NA,BRI,Queensland,96424
+152.484529,-28.256742,2020,5,9,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,96425
+152.56487,-28.254270000000002,2023,11,122,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,96426
+152.698333,-28.29298,2023,6,93,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,96427
+153.099468,-28.298115,2025,4,7,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,96431
+153.119797,-28.22778,2025,6,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,96432
+153.262413,-28.299838,2025,9,1,HUMAN_OBSERVATION,iNaturalist observations,iNaturalist,New South Wales,96433
+153.369217,-28.233028,2026,5,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,96434
+153.416337,-28.264823,2020,7,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,96435
+153.51163,-28.278297,2025,12,246,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,96436
+152.347288,-28.353783,2023,1,12,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Queensland,96924
+152.403609,-28.37198,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,96925
+152.549646,-28.348402,2016,1,5,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,96926
+152.661019,-28.363655,2016,1,5,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,96927
+152.763053,-28.370812,2018,6,20,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,96928
+152.841526,-28.321152,2026,6,10,HUMAN_OBSERVATION,iNaturalist observations,iNaturalist,New South Wales,96929
+152.985237,-28.338202,2026,10,10,HUMAN_OBSERVATION,iNaturalist observations,iNaturalist,Queensland,96930
+153.063223,-28.387701,2026,1,8,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,96931
+153.175688,-28.335621,2021,4,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,96932
+153.292201,-28.310794,2025,11,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,96933
+153.358016,-28.324601,2023,2,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,96934
+153.454646,-28.390506,2021,3,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,96935
+153.55911,-28.345978,2020,7,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,96936
+152.340556,-28.403805,1993,10,100,HUMAN_OBSERVATION,NEFVEG Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97424
+152.496296,-28.444737,2016,1,6,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97425
+152.697608,-28.423452,2015,12,5,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97427
+152.762417,-28.449611,2013,11,3,PRESERVED_SPECIMEN,NA,NSW,New South Wales,97428
+152.825656,-28.46997,2022,11,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97429
+152.904184,-28.497587,2025,3,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97430
+153.036871,-28.452614,2022,5,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97431
+153.163806,-28.493944,2013,11,4,PRESERVED_SPECIMEN,NA,NSW,New South Wales,97432
+153.292881,-28.458623,2023,11,3.79,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97433
+153.300306,-28.486389,2013,11,3,PRESERVED_SPECIMEN,NA,NSW,New South Wales,97434
+153.40267,-28.494245,2025,7,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,97435
+153.536683,-28.489453,2023,9,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,97436
+152.362571,-28.506277,2018,4,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97924
+152.489799,-28.575045,1991,4,100,HUMAN_OBSERVATION,EUCADUNN Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97925
+152.504955,-28.569649,2018,4,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97926
+152.606012,-28.510442,2016,1,8,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97927
+152.784287,-28.548871,2015,12,5,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97928
+152.810085,-28.585891,2017,11,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97929
+152.995851,-28.519868,2017,12,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97930
+153.003107,-28.507404,1994,11,100,HUMAN_OBSERVATION,NRAC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97931
+153.182358,-28.59292,2026,6,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,97932
+153.212353,-28.55598,2018,2,3,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97933
+153.384658,-28.555393,2018,2,4,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97934
+153.486629,-28.570589,2020,3,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97935
+153.533859,-28.527376,2018,2,3,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,97936
+152.163448,-28.661608,1992,3,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98422
+152.309905,-28.650899,1975,1,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98424
+152.456764,-28.637848,2018,4,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98425
+152.518355,-28.658643,1992,9,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98426
+152.623307,-28.678292,2018,5,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98427
+152.737,-28.67821,1994,1,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98428
+152.881623,-28.609071,2017,10,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98429
+153.095011,-28.65043,2018,1,3,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98431
+153.191318,-28.660348,2018,1,3,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98432
+153.286891,-28.655279,2026,3,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,98433
+153.352608,-28.641475,2019,2,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98434
+153.47036,-28.635488,2025,10,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,98435
+153.56792,-28.661684,2017,10,3,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98436
+153.601455,-28.694187,2023,7,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,98437
+152.265648,-28.792961,2025,10,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98923
+152.333694,-28.739906,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98924
+152.42501,-28.759289,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98925
+152.754555,-28.731162,2018,4,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98928
+153.096064,-28.726491,2024,3,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98931
+153.163741,-28.727799,2020,6,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98932
+153.211037,-28.732604,2005,8,10,HUMAN_OBSERVATION,NCT_NC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98933
+153.399062,-28.723851,2023,5,NA,HUMAN_OBSERVATION,NE NSW GHFF Site Description and Work Details,Griffith University,New South Wales,98934
+153.470512,-28.7361,2018,1,5,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98935
+153.593756,-28.719196,2018,2,3,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98936
+153.607063,-28.711411,2018,3,3,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,98937
+152.743056,-28.805278,2019,1,6,PRESERVED_SPECIMEN,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,99428
+153.297352,-28.809902,2017,5,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,99433
+153.345638,-28.816722,2025,9,1,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,99434
+153.421374,-28.815926,2022,7,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,99435
+153.52202,-28.807046,2025,2,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,99436
+152.292222,-28.961161,2026,1,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,99923
+152.300228,-28.95447,2026,4,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,99924
+152.448462,-28.988799,2015,11,5,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,99925
+152.740433,-28.937808,2015,12,10,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,99928
+153.316601,-28.929003,2022,11,2,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,99934
+153.407929,-28.963989,2021,3,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,99935
+152.306257,-29.085271,1992,3,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100424
+152.443753,-29.093278,1992,1,100,HUMAN_OBSERVATION,CGRAAUS Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100425
+152.698203,-29.004086,2007,8,10,HUMAN_OBSERVATION,REVS Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100427
+152.7149,-29.013213,1994,1,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100428
+153.395066,-29.017637,2018,5,100,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100434
+152.126214,-29.150267,2021,1,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100922
+152.264719,-29.136892,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100923
+152.418907,-29.153328,1994,2,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100925
+152.748629,-29.158855,1997,1,100,HUMAN_OBSERVATION,CRA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100928
+152.997282,-29.129777,2024,9,NA,HUMAN_OBSERVATION,NA,NA,New South Wales,100930
+153.18195,-29.130886,2008,1,800,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100932
+153.207072,-29.176271,1994,2,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100933
+153.376328,-29.151191,2020,7,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,100934
+152.116377,-29.279819,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,101422
+152.325679,-29.258938,1994,4,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,101424
+152.488712,-29.279246,1994,2,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,101425
+152.503111,-29.28921,1981,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,101426
+153.188992,-29.29314,2022,7,20,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,101432
+152.392212,-29.31278,2015,2,10,HUMAN_OBSERVATION,Eastern Washpool NP Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,101924
+152.400519,-29.344358,1995,5,100,HUMAN_OBSERVATION,JOG Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,101925
+152.666667,-29.333333,1980,10,NA,PRESERVED_SPECIMEN,NA,NE,New South Wales,101927
+153.151495,-29.344765,2025,8,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,101932
+152.340272,-29.470117,2024,10,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,102424
+152.560642,-29.436831,2025,12,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,102426
+152.676142,-29.451057,2024,8,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,102427
+152.756,-29.423734,2024,8,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,102428
+153.166878,-29.434103,2022,5,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,102432
+153.214966,-29.455309,2026,4,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,102433
+152.204239,-29.58831,1991,8,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,102923
+152.362153,-29.507855,2024,5,10,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,102924
+152.410747,-29.568726,2021,7,50,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,102925
+152.549706,-29.501531,1991,12,100,HUMAN_OBSERVATION,CGRAAUS Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,102926
+153.146843,-29.507794,2017,11,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,102932
+152.240287,-29.628050000000002,1991,8,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,103423
+152.312662,-29.686993,1999,11,10,HUMAN_OBSERVATION,Nymboida National Park Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,103424
+152.43894,-29.654196,1999,11,10,HUMAN_OBSERVATION,Nymboida National Park Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,103425
+152.500128,-29.608413,2000,1,10,HUMAN_OBSERVATION,Nymboida National Park Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,103426
+153.16077,-29.632067,2025,8,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,103432
+152.09312,-29.773943,1991,8,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,103921
+152.118927,-29.792509,2024,12,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,103922
+152.505983,-29.770092000000002,2026,6,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,103926
+152.600966,-29.713548,1992,11,100,HUMAN_OBSERVATION,NEFVEG Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,103927
+152.218364,-29.857776,1991,4,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104423
+152.347707,-29.867765,1994,9,100,HUMAN_OBSERVATION,NRAC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104424
+152.733108,-29.833573,2021,8,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104428
+153.133144,-29.871409,2015,12,10,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104432
+152.321384,-29.902565,1991,1,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104924
+152.403998,-29.978129,1993,3,100,HUMAN_OBSERVATION,NEFVEG Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104925
+152.502156,-29.939018,1993,9,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104926
+152.608409,-29.976655,2026,4,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104927
+152.74891,-29.92422,2017,8,10,PRESERVED_SPECIMEN,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104928
+153.13717,-29.936829,2024,7,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104932
+153.206479,-29.99902,2016,12,100,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,104933
+152.363176,-30.040206,1994,9,100,HUMAN_OBSERVATION,NRAC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105424
+152.489585,-30.026507,1991,1,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105425
+152.511664,-30.007459,1993,9,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105426
+152.63705,-30.06342,2025,11,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105427
+152.753589,-30.013754,2024,6,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105428
+152.868162,-30.074347,2019,4,3,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105429
+152.9809,-30.061642,2018,1,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105430
+153.031204,-30.085717,2015,10,5,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105431
+153.177783,-30.090718,2023,3,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105432
+152.432599,-30.107943,1993,10,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105925
+152.588896,-30.136771,1993,12,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105926
+152.672647,-30.102595,2015,7,7,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105927
+152.759907,-30.174376,1993,10,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105928
+152.819034,-30.156725,2025,8,8,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,105929
+152.933572,-30.111366,2022,10,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,105930
+153.0912,-30.166369,2025,10,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,105931
+153.117874,-30.198221,2020,6,8,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,105932
+152.496332,-30.236655,2023,6,NA,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,106425
+152.584633,-30.205134,2023,3,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,106426
+152.616853,-30.295003,2019,12,5,HUMAN_OBSERVATION,MJD Environmental Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,106427
+152.725634,-30.262329,2022,5,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,106428
+152.846938,-30.221728,2022,9,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,106429
+152.937832,-30.222895,2023,1,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,106430
+153.07157,-30.269752,2019,8,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,106431
+153.108394,-30.266545,2024,9,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,106432
+152.5328,-30.33193,2021,6,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,106926
+152.618122,-30.36517,1999,1,100,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,106927
+152.736185,-30.398778,2020,1,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,106928
+152.848957,-30.366389,2021,10,8,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,106929
+152.945453,-30.397402,2025,10,1,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,106930
+153.002677,-30.307834,2026,3,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,106931
+152.48888,-30.46564,2023,4,10,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,107425
+152.533182,-30.462719,2020,7,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,107426
+152.685918,-30.456356,2015,10,5,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,107427
+152.719026,-30.42173,2021,9,8,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,107428
+152.899528,-30.438861,2018,11,3,PRESERVED_SPECIMEN,NA,NSW,New South Wales,107429
+152.93304,-30.414052,2025,12,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,107430
+153.069867,-30.411163,2020,5,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,107431
+152.53397,-30.57134,2021,6,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,107926
+152.656504,-30.540356,2020,2,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,107927
+152.736501,-30.587089,2009,8,10,HUMAN_OBSERVATION,FCNSW Monitoring Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,107928
+152.879582,-30.537487,2023,9,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,107929
+152.989336,-30.574734,2024,9,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,107930
+153.000272,-30.552451,2024,5,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,107931
+152.084805,-30.676262,1991,8,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108421
+152.116466,-30.69136,2024,3,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108422
+152.206837,-30.690249,2023,11,4.71,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108423
+152.402429,-30.665742,1992,1,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108425
+152.557309,-30.694336,1992,1,100,HUMAN_OBSERVATION,SFXTRA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108426
+152.611351,-30.688544,2013,2,10,HUMAN_OBSERVATION,"Biodiversity Assessment Unit, Nambucca LGA flora surveys","Department of Climate Change, Energy, the Environment and Water",New South Wales,108427
+152.704387,-30.695745,2020,12,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108428
+152.878121,-30.668028,2026,1,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108429
+152.954167,-30.650556,2020,8,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108430
+153.004522,-30.643712,2017,NA,20,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108431
+152.080123,-30.717536,2025,3,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108921
+152.19543,-30.701238,2026,7,4,HUMAN_OBSERVATION,iNaturalist observations,iNaturalist,New South Wales,108922
+152.209168,-30.749263,1991,8,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108923
+152.593629,-30.72247,2022,2,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108926
+152.667109,-30.74014,2025,3,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108927
+152.707139,-30.700342,2020,12,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108928
+152.897246,-30.703551,2023,10,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108929
+152.90002,-30.70172,2023,10,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,108930
+152.17558,-30.81181,2024,6,20,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109422
+152.224288,-30.807007,2011,1,10,HUMAN_OBSERVATION,A_VAMP Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109423
+152.314621,-30.842769,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109424
+152.551587,-30.802597,1992,1,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109426
+152.781228,-30.879894,2025,2,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,109428
+152.800472,-30.826013,2020,9,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109429
+152.93512,-30.878305,2025,11,6,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,109430
+152.241171,-30.912819,2003,11,100,HUMAN_OBSERVATION,CARRAINP Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109923
+152.304124,-30.919147,2003,11,100,HUMAN_OBSERVATION,CARRAINP Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109924
+152.700118,-30.945745,2023,1,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109928
+152.810253,-30.902777,2024,1,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109929
+152.900081,-30.90009,2022,5,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,109930
+153.030105,-30.926431,2026,2,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,109931
+152.277721,-31.006034,2025,8,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110423
+152.302101,-31.019301,2022,5,10,HUMAN_OBSERVATION,Ecoplanning Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110424
+152.55573,-31.042682,2009,11,10,HUMAN_OBSERVATION,FCNSW Monitoring Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110426
+152.624907,-31.032922,2000,3,100,HUMAN_OBSERVATION,BOONAN Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110427
+152.723228,-31.096338,2003,NA,1000,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110428
+152.393063,-31.151817,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110924
+152.449896,-31.100634,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110925
+152.571418,-31.185736,2024,2,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110926
+152.66222,-31.148519,1997,9,100,HUMAN_OBSERVATION,CRA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110927
+152.76096,-31.173688,2026,4,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110928
+152.831454,-31.146485,2025,6,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,110929
+152.359058,-31.264925,2011,10,6,HUMAN_OBSERVATION,PMH Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111424
+152.49,-31.282222,2021,4,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111425
+152.588909,-31.229612,2011,10,4,HUMAN_OBSERVATION,PMH Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111426
+152.609473,-31.233673,2011,10,5,HUMAN_OBSERVATION,PMH Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111427
+152.785518,-31.292853,2023,6,2,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111428
+152.806698,-31.288664,2010,12,7,HUMAN_OBSERVATION,PMH Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111429
+152.945383,-31.242741,2002,NA,1000,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111430
+151.89148,-31.355622,2007,10,15,HUMAN_OBSERVATION,HCR_VMP2 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111919
+151.940132,-31.389977,2010,1,10,HUMAN_OBSERVATION,FCNSW Monitoring Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111920
+152.016915,-31.362644,1991,9,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111921
+152.109289,-31.378657,1992,2,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111922
+152.283311,-31.32521,2011,10,8,HUMAN_OBSERVATION,PMH Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111923
+152.324448,-31.331207,2017,5,5,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111924
+152.471695,-31.31489,2011,10,6,HUMAN_OBSERVATION,PMH Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111925
+152.501847,-31.359172,2026,3,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,111926
+152.613947,-31.305761,2015,9,5,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,111927
+152.766232,-31.363703,2025,6,5,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,111928
+151.824042,-31.43887,2007,10,7,HUMAN_OBSERVATION,HCR_VMP2 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112419
+151.901631,-31.417455,2003,1,100,HUMAN_OBSERVATION,MUMMELGULF Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112420
+152.020575,-31.460086,2026,1,3,PRESERVED_SPECIMEN,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112421
+152.17429,-31.413894,2014,5,25,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112422
+152.248971,-31.411322,2010,2,100,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112423
+152.387171,-31.457087,2011,8,11,HUMAN_OBSERVATION,PMH Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112424
+152.42187,-31.448831,2017,5,5,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112425
+152.515801,-31.406444,2025,6,30,HUMAN_OBSERVATION,NSW BCT Land Libraries,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112426
+152.633685,-31.49185,2020,5,1,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112427
+152.709932,-31.464579,2020,7,1,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112428
+152.867195,-31.476088,2020,7,1,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112429
+152.910737,-31.447341,2020,6,1,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112430
+151.621084,-31.582638,2003,4,100,HUMAN_OBSERVATION,NOWENDOC2 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112917
+151.755849,-31.593356,2021,1,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112918
+151.977201,-31.577988,2024,2,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112920
+152.147804,-31.541584,2021,5,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112922
+152.209069,-31.560344,2024,10,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112923
+152.454649,-31.532167,1997,11,100,HUMAN_OBSERVATION,CRA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112925
+152.531824,-31.557652,2023,2,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112926
+152.667363,-31.502076,2020,7,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112927
+152.743404,-31.528727,2024,10,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,112928
+152.834535,-31.586118,2006,2,1000,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,112929
+151.61452,-31.68207,1997,11,100,HUMAN_OBSERVATION,CRA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113417
+151.769267,-31.607704,1992,3,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113418
+151.846447,-31.68315,2025,2,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113419
+151.973098,-31.683003,2019,5,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113420
+152.005864,-31.612466,1991,9,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113421
+152.16823,-31.601847,2009,11,10,HUMAN_OBSERVATION,FCNSW Monitoring Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113422
+152.212323,-31.693221,2010,5,10,HUMAN_OBSERVATION,MER_HCR Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113423
+152.364331,-31.633537,2007,10,8,HUMAN_OBSERVATION,HCR_VMP2 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113424
+152.467392,-31.693113,2025,3,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,113425
+152.59508400000001,-31.647298,2026,10,3,HUMAN_OBSERVATION,iNaturalist observations,iNaturalist,New South Wales,113426
+152.63813,-31.684945,2011,9,6,HUMAN_OBSERVATION,PMH Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113427
+152.70117,-31.61805,2013,1,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113428
+152.820335,-31.61983,2010,10,10,HUMAN_OBSERVATION,A_VAMP Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113429
+151.545461,-31.790549,2011,3,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113916
+151.612325,-31.712628,2004,5,10,HUMAN_OBSERVATION,WAT_NR Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113917
+151.719531,-31.747218,1989,NA,100,HUMAN_OBSERVATION,SGR Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113918
+152.092481,-31.703328,1991,9,100,HUMAN_OBSERVATION,SFDATA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113921
+152.104552,-31.789937,2023,5,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113922
+152.215286,-31.706761,2025,5,5,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,113923
+152.411,-31.7249,2021,5,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113925
+152.511964,-31.716725,2020,2,10,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113926
+152.600746,-31.752767,2008,1,10,HUMAN_OBSERVATION,HCR_VMP2 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113927
+152.705769,-31.715134,2023,10,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,113928
+151.78184,-31.895054,2007,10,15,HUMAN_OBSERVATION,HCR_VMP2 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114418
+151.806503,-31.803642,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114419
+151.991547,-31.881753,2026,1,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114420
+152.135603,-31.800373,2026,4,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114422
+152.245261,-31.89005,2021,4,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114423
+152.384263,-31.879693,2023,5,20,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114424
+152.425301,-31.838706,1997,9,100,HUMAN_OBSERVATION,CRA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114425
+152.602617,-31.801361,2021,10,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114427
+151.555743,-31.92552,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114916
+151.734846,-31.926616,2022,5,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114918
+151.800952,-31.914277,1992,5,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114919
+151.918308,-31.995438,2020,1,10,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114920
+152.182271,-31.922388,2026,9,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,114922
+152.216721,-31.963322,2021,2,20,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114923
+152.385396,-31.972125,2026,1,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114924
+152.455003,-31.937187,2026,7,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,114925
+152.505664,-31.958397,2016,6,6,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,114926
+151.384361,-32.090244,1992,5,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115414
+151.655896,-32.037349,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115417
+151.777061,-32.075777,2021,2,20,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115418
+151.821744,-32.000622,1987,12,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115419
+151.91971,-32.010414,2017,6,5,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115420
+152.01115,-32.036408,2020,1,10,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115421
+152.124847,-32.096672,2024,12,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,115422
+152.234962,-32.033552,2001,1,100,HUMAN_OBSERVATION,WFGRF Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115423
+152.32479,-32.013453,2024,8,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115424
+152.417053,-32.044989,2010,12,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115425
+152.545512,-32.07341,2008,8,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115426
+151.273087,-32.18937,2025,10,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,115913
+151.341452,-32.189629,1990,9,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115914
+151.477199,-32.146418,1992,5,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115915
+151.514632,-32.142483,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115916
+151.626669,-32.122993,1992,3,100,HUMAN_OBSERVATION,ALLFLOYD Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115917
+151.734365,-32.198432,2024,9,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115918
+151.887128,-32.15484,2025,9,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,115919
+151.98361,-32.178412,2026,5,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115920
+152.04913,-32.16509,1992,5,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115921
+152.182785,-32.185595,2005,6,100,HUMAN_OBSERVATION,HCR_PAYNE Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,115922
+150.967821,-32.233372,2025,2,3.79,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116410
+151.206164,-32.254144,2003,6,10,HUMAN_OBSERVATION,HUNTER2003 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116413
+151.325448,-32.223693,1991,3,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116414
+151.420978,-32.228951,2005,5,100,HUMAN_OBSERVATION,HCR_BANGAL Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116415
+151.533333,-32.233333,1973,9,NA,PRESERVED_SPECIMEN,NA,NSW,New South Wales,116416
+151.660082,-32.25345,2018,11,8,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116417
+151.786472,-32.26658,1992,5,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116418
+151.990704,-32.227839,2008,1,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116420
+152.003491,-32.222727,2008,1,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116421
+152.143452,-32.233675,2023,10,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116422
+152.22428,-32.29499,2024,1,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116423
+152.331372,-32.279166,2024,9,8,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,116424
+152.427878,-32.282527,2020,11,10,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116425
+152.532374,-32.251167,1981,NA,1000,HUMAN_OBSERVATION,NA,UQ,New South Wales,116426
+151.022881,-32.304285,2019,10,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116911
+151.361365,-32.306755,2003,5,10,HUMAN_OBSERVATION,HUNTER2003 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116914
+151.421418,-32.385433,2003,5,10,HUMAN_OBSERVATION,HUNTER2003 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116915
+151.816036,-32.34758,2026,6,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,116919
+151.996404,-32.336849,2026,4,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116920
+152.031444,-32.323384,2026,4,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116921
+152.148693,-32.306347,2009,6,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116922
+152.240651,-32.300782,2024,9,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116923
+152.330534,-32.361289,2011,5,100,HUMAN_OBSERVATION,GHM_RAPID Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116924
+152.466646,-32.365127,2026,11,3,HUMAN_OBSERVATION,iNaturalist observations,iNaturalist,New South Wales,116925
+152.510424,-32.315404,2016,6,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,116926
+151.661635,-32.403429,2024,2,10,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117417
+151.897717,-32.469706,2022,5,10,HUMAN_OBSERVATION,DPIE Default Analyses,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117419
+151.900684,-32.476831,2019,10,10,HUMAN_OBSERVATION,DPIE Default Analyses,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117420
+152.019592,-32.418677,2008,1,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117421
+152.121316,-32.431633,2001,1,100,HUMAN_OBSERVATION,WFGRF Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117422
+152.252716,-32.440868,2019,7,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117423
+151.366456,-32.562147,2017,8,10,HUMAN_OBSERVATION,Eastcoast Flora Survey Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117914
+151.410311,-32.574156,2003,6,10,HUMAN_OBSERVATION,HUNTER2003 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117915
+151.620506,-32.5537,2007,1,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117917
+151.79549600000001,-32.562653,2015,2,50,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117918
+151.857833,-32.531311,2020,NA,500,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117919
+151.922634,-32.54895,2024,9,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117920
+152.0087,-32.501822,2019,3,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117921
+152.144298,-32.516279,2000,4,100,HUMAN_OBSERVATION,JTH_MK Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117922
+152.260205,-32.594256,2016,2,2000,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,117923
+151.635645,-32.619028,2020,5,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,118417
+151.767177,-32.61493,1999,6,100,HUMAN_OBSERVATION,REMSPS Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,118418
+151.999036,-32.63089,2001,12,1000,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,118420
+152.008443,-32.629436,2012,8,10,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,118421
+150.870158,-32.752223,2010,9,10,HUMAN_OBSERVATION,WOLLEMI_11 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,118909
+151.194984,-32.788817,2023,9,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,118912
+151.216675,-32.781756,2024,9,4.74,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,118913
+151.659986,-32.75012,2010,7,1000,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,118917
+151.767628,-32.716155,2023,6,3.79,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,118918
+151.027659,-32.822792,2006,5,10,HUMAN_OBSERVATION,YENGO2006 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119411
+151.106866,-32.857795,1994,8,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119412
+151.251075,-32.821864,2024,9,4.7,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119413
+151.577956,-32.860967,2024,4,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119416
+151.624423,-32.889321,2025,8,10,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119417
+151.700615,-32.892274,2021,7,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119418
+150.91082,-32.939683,2012,10,10,HUMAN_OBSERVATION,K482_1123 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119910
+151.082284,-32.950692,2023,8,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119911
+151.199778,-32.918578,2023,5,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119912
+151.205223,-32.940053,1993,5,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119913
+151.3664,-32.986818,1993,5,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119914
+151.402929,-32.972861,1993,5,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119915
+151.52212,-32.944551,2012,10,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,119916
+151.692763,-32.933445,2026,3,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,119917
+151.733003,-32.950753,2026,9,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,119918
+151.040382,-33.061392,2012,5,10,HUMAN_OBSERVATION,FEU_PLOTS Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120411
+151.186945,-33.079567,2024,9,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120412
+151.217284,-33.095435,1993,3,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120413
+151.344806,-33.037129,1993,3,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120414
+151.406798,-33.084925,1993,3,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120415
+151.657202,-33.017339,2013,10,10,HUMAN_OBSERVATION,Eastcoast Flora Survey Vegetation Surveys,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120417
+151.007664,-33.187283,2025,3,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120911
+151.183302,-33.164084,2024,10,6,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120912
+151.22713,-33.165288,1993,8,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120913
+151.327761,-33.145667,1993,3,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120914
+151.40064,-33.113633,2024,10,2,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120915
+151.597285,-33.175497,2021,1,450,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120916
+151.639518,-33.112381,2020,3,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,120917
+151.16384,-33.25383,1993,8,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,121412
+151.23758,-33.207558,2026,8,2,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,121413
+151.379085,-33.280993,1993,4,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,121414
+151.438361,-33.292944,2021,8,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,121415
+150.673134,-33.375254,2012,4,10,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,121907
+151.082537,-33.326042,2024,10,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,121911
+151.297713,-33.33082,2024,10,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,121913
+151.322268,-33.304318,1993,4,1,HUMAN_OBSERVATION,State Forests 2002 Supply,"Department of Climate Change, Energy, the Environment and Water",New South Wales,121914
+151.401851,-33.352004,2026,5,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,121915
+150.630102,-33.46428,2025,8,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,122407
+150.905368,-33.492132,2000,6,100,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,122410
+151.051986,-33.400928,2025,12,5,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,122411
+151.134048,-33.401096,2005,6,100,HUMAN_OBSERVATION,HCR_PAYNE Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,122412
+151.244377,-33.420871,2023,11,2,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,122413
+151.38221,-33.416241,2025,3,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,122414
+151.403124,-33.404298,2026,3,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,122415
+150.652237,-33.562789,2020,11,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,122907
+150.929703,-33.506801,2001,6,10,HUMAN_OBSERVATION,BHSC01 Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,122910
+151.360122,-33.51132,2024,10,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,122914
+151.40531,-33.506997,2020,12,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,122915
+150.63035,-33.608116,2025,7,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,123407
+151.060709,-33.650855,2025,7,9,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,123411
+151.28766100000001,-33.66606,2019,10,4,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,123413
+151.308372,-33.648498,2021,6,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,123414
+150.15,-33.741667,1985,10,NA,PRESERVED_SPECIMEN,NA,NSW,New South Wales,123902
+150.553349,-33.718956,2025,5,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,123906
+150.887808,-33.788737,2023,6,8,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,123909
+151.049232,-33.791315,2021,6,1,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,123911
+151.155247,-33.735974,2003,10,1,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,123912
+150.568138,-33.85231,2025,12,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,124406
+150.61653,-33.815313,2025,12,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,124407
+151.18524,-33.81359,2018,4,50,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,124412
+150.994612,-33.908579,2025,6,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,124910
+151.005084,-33.974393,1996,6,1000,HUMAN_OBSERVATION,Urban Bushland Biodiversity 2,"Department of Climate Change, Energy, the Environment and Water",New South Wales,124911
+151.11691,-33.938012,2024,11,6,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,124912
+150.613979,-34.032839,2012,8,10,HUMAN_OBSERVATION,GC-offsets Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,125407
+150.76597,-34.07161,2023,5,100,PRESERVED_SPECIMEN,NA,NSW,New South Wales,125408
+150.988692,-34.188173,2004,NA,1000,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,125910
+151.021,-34.1722,2025,11,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,125911
+150.98,-34.2255,2026,7,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,126410
+151.008256,-34.215019,2025,12,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,126411
+150.768572,-34.339135,1991,6,1000,PRESERVED_SPECIMEN,NA,WOLL,New South Wales,126908
+150.875056,-34.396056,2018,8,3,PRESERVED_SPECIMEN,NA,NSW,New South Wales,126909
+150.933693,-34.302141,2022,11,8,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,126910
+150.761022,-34.422348,2020,11,5,HUMAN_OBSERVATION,DPIE Default Sightings,"Department of Climate Change, Energy, the Environment and Water",New South Wales,127408
+150.882472,-34.419417,2018,8,3,PRESERVED_SPECIMEN,NA,NSW,New South Wales,127409
+150.69642,-34.543261,2019,10,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,127907
+150.733632,-34.567815,2025,8,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,127908
+150.85405,-34.57313,2024,6,3,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,127909
+150.50537,-34.687065,2024,2,10,HUMAN_OBSERVATION,ELA_BronwynCallaghan,"Department of Climate Change, Energy, the Environment and Water",New South Wales,128406
+150.623613,-34.650816,2001,5,9,HUMAN_OBSERVATION,GAP_EAST Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,128407
+150.724898,-34.66332,2002,10,10,HUMAN_OBSERVATION,P5MA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,128408
+150.806176,-34.673263,1983,9,1000,PRESERVED_SPECIMEN,NA,WOLL,New South Wales,128409
+150.316,-34.781,2025,5,NA,HUMAN_OBSERVATION,NA,NA,New South Wales,128904
+150.413469,-34.77768,2020,3,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,128905
+150.57637,-34.771313,2002,10,10,HUMAN_OBSERVATION,P5MA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,128906
+150.632306,-34.796927,2002,10,10,HUMAN_OBSERVATION,P5MA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,128907
+150.734778,-34.7595,2018,8,3,PRESERVED_SPECIMEN,NA,NSW,New South Wales,128908
+150.2,-34.8,1974,2,1000,PRESERVED_SPECIMEN,NA,CANB,New South Wales,129402
+150.209516,-34.806765,1974,2,2000,PRESERVED_SPECIMEN,NA,BRI,New South Wales,129403
+150.494661,-34.800642,2002,8,10,HUMAN_OBSERVATION,P5MA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,129405
+150.500458,-34.828678,2024,1,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,129406
+150.450458,-34.923566,2020,NA,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,129905
+150.454688,-35.08627,2014,7,5,HUMAN_OBSERVATION,StateForestsEEC Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,130405
+150.551048,-35.078927,2021,4,8,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,130406
+150.602329,-35.048183,2023,5,20,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,130407
+150.32292,-35.194618,1999,7,100,HUMAN_OBSERVATION,NP_SCRA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,130904
+150.4248,-35.129224,1998,2,100,HUMAN_OBSERVATION,NP_SCRA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,130905
+150.676055,-35.147514,2024,9,3,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,Australian Capital Territory,130907
+150.398588,-35.249162,2022,1,4,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,131404
+150.402073,-35.27174,2023,1,5,HUMAN_OBSERVATION,iNaturalist research-grade observations,iNaturalist,New South Wales,131405
+150.514301,-35.216811,2002,12,10,HUMAN_OBSERVATION,P5MA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,131406
+150.195343,-35.329646,2023,NA,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,131902
+150.203343,-35.339986,2002,12,10,HUMAN_OBSERVATION,P5MA Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,131903
+150.382585,-35.301983,2019,8,10,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,131904
+150.443939,-35.357381,2026,6,2,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,131905
+150.171067,-35.480482,2024,1,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,132402
+150.26393,-35.4805,2026,9,1,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,132403
+150.37269,-35.499436,2023,5,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,132404
+150.013885,-35.521113,1983,NA,100,HUMAN_OBSERVATION,CS_CLYDE Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,132901
+150.125134,-35.549237,2023,10,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,132902
+150.291944,-35.5775,2019,6,9,PRESERVED_SPECIMEN,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,132903
+150.310556,-35.534722,2019,6,4,PRESERVED_SPECIMEN,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,132904
+150.08024700000001,-35.606966,2025,7,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,133401
+150.109853,-35.613836,2022,4,10,HUMAN_OBSERVATION,State Forests Biodata,"Department of Climate Change, Energy, the Environment and Water",New South Wales,133402
+150.285833,-35.688333,2019,6,6,PRESERVED_SPECIMEN,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,133403
+150.3219,-35.63073,2024,1,5,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,133404
+150.184156,-35.734486,2005,5,100,HUMAN_OBSERVATION,DPIE Data from Scientific Licences dataset,"Department of Climate Change, Energy, the Environment and Water",New South Wales,133902
+150.213382,-35.70654,2006,2,10,HUMAN_OBSERVATION,V_COAST_1F Vegetation Survey,"Department of Climate Change, Energy, the Environment and Water",New South Wales,133903

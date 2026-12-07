@@ -1675,6 +1675,27 @@ Code: `scripts/targets.R` (`observed_targets()`, `survey_stats()`); tests in `te
   mature plants per *R. psidioides* population, stand-size values scaled to each; Morris screening
   first, then 8–12 parameters fitted by rejection ABC, the rest at prior centres until Phase 6.
 
+**T37. Spatial pipeline for R. rubescens** [done, 2026-12-08]
+For the Phase 5 site pressures (T36, decision 2a).
+- `MNSIM_SPECIES` (environment variable) overrides `config/run_defaults.yaml`'s species, so the
+  spatial scripts run for another species without editing that file
+  (`MNSIM_SPECIES=r_rubescens Rscript spatial/01_...`). The ALA email is read from `ALA_EMAIL`
+  instead of being written in the scripts.
+- Occurrences (ALA, 2026-12-07): 17,176 records, 13,625 after cleaning, 583 occupied 0.1° cells,
+  Batemans Bay to Gympie (the three ACT records are at Jervis Bay).
+- Fire tables: 439 new cells added (814 in total); the existing rows are unchanged (the tables only
+  gained rows). The Queensland fire downloads are an earlier copy whose area (147.9, -29.3, 154.2,
+  -23.9) covers the cells that need them (148.1, -29.2, 153.7, -24.1); they carry no recorded area,
+  hence the warning.
+- Site table (`spatial/data/r_rubescens/site_params.csv`): median fire interval 30 yr (3-59),
+  wildfire in 58% of cells.
+- **Rust pressure is nearly uniform across the range.** The SDM is close to saturated in the
+  species' coastal range (median suitability 0.990, anchor cell 0.993): 381 of 583 cells are
+  within 1% of the anchor pressure (0.70), and 35 (6%) are below 0.65 (minimum 0.33, at the
+  inland and southern edges). Drawing survey-site pressures from occupied cells (T36) therefore
+  puts most sites at about the anchor level; the persistent site effect (`rust_site_sd`, T30)
+  carries most of the between-site spread in the fit.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1733,3 +1754,4 @@ Code: `scripts/targets.R` (`observed_targets()`, `survey_stats()`); tests in `te
 | 2026-12-07 | T34 | Species files written for R. rubescens and R. psidioides; smoke test (50 yr, small stand, rust and forced fire) passes |
 | 2026-12-07 | T35 | Olney runner carries the clone table (clonal species); first Olney validation of R. rubescens at prior centres: untreated, treated and stand mortality close; start too damaged and the partially treated arm early (annual step, no lag). Decided: Olney held out entirely as validation in Phase 5 |
 | 2026-12-07 | T36 | Calibration targets for R. rubescens and R. psidioides (`scripts/targets.R`): per-site mortality (Olney SF 1 held out; tail ≥ 20% for R. rubescens), Table 10 resurveys, transparency, 2018 population status, fruit; survey sampled as in the field (20 stems aged ≥ 3 yr per site); site pressures from occupied SDM cells; Morris then 8-12 parameters |
+| 2026-12-08 | T37 | Spatial pipeline run for R. rubescens: 583 occupied cells, 439 cells added to the shared fire tables, site table written; SDM rust pressure nearly uniform over the range (381/583 cells within 1% of the anchor), so site spread rests mainly on `rust_site_sd`; `MNSIM_SPECIES` and `ALA_EMAIL` environment variables |

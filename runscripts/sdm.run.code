@@ -7,7 +7,7 @@
 # extract(r,ynr)
 
 # library(galah)
-# galah_config(atlas = "Australia", email="jasongbragg@gmail.com")
+# galah_config(atlas = "Australia", email = Sys.getenv("ALA_EMAIL"))
 
 # galah_call() |>
 #   identify("Melaleuca nodosa") |> 

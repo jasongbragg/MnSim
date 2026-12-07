@@ -159,7 +159,7 @@ For each item: design note in `docs/` → [you] approve → implement → add te
 Targets are the `role == calibration_target` rows in the CSV.
 Overlap: ROADMAP Phase 2 already fits M. nodosa to the Pegg plots (`runner/pegg_sites.R`, mixture
 likelihood over simulated sites). Decide whether that stays the M. nodosa route or moves into this ABC code.
-- [ ] [agent] Write `scripts/targets.R`: turns each species' targets into summary statistics with tolerances. *R. rubescens* and *R. psidioides* done 2026-12-07 (`docs/design_calibration_targets.md`, approved; notes T36); next: the site runner that simulates the survey sites (needs the *R. rubescens* spatial pipeline for site pressures), Morris screening, benchmark
+- [ ] [agent] Write `scripts/targets.R`: turns each species' targets into summary statistics with tolerances. *R. rubescens* and *R. psidioides* done 2026-12-07 (`docs/design_calibration_targets.md`, approved; notes T36); next: the site runner that simulates the survey sites (*R. rubescens* site pressures from its site table: spatial pipeline run 2026-12-08, notes T37), Morris screening, benchmark
   - *R. rubescens:* 12% dead at ~3.5 yr after arrival (n=669, 43 sites) and the spread across sites; Table 10 paired resurveys 2014→2016; mean crown transparency ~0.76 (Olney, including its stand's 53% dead, is held out as validation: notes T35)
   - *R. psidioides:* 57% dead at ~3.5 yr (n=297, 18 sites) and the spread across sites; by 2018, 23% of populations extinct and 61% reduced to suckers
   - *U. australis:* post-fire stem mortality by size class (Nightcap and Mt Jerusalem quadrats, 2019–20); reshoot infection 55% (n=39) and 85%; genet impact classes 2020–21 and 2024; no fruiting since 2018

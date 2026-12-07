@@ -30,7 +30,8 @@
 # USAGE
 # -----
 # Run from the project root (MnSim/plant_ibm/) or set .root below.
-# Set your ALA-registered email in galah_config() before running.
+# Set the ALA_EMAIL environment variable to your ALA-registered email
+# (e.g. a line ALA_EMAIL=you@example.org in ~/.Renviron).
 # The download (~few thousand records) takes 10-30 seconds.
 #
 # NOTES ON GRID RESOLUTION
@@ -46,7 +47,7 @@
 source("R/species_config.R")
 source("spatial/cell_ids.R")                     # master grid (notes T13)
 SP          <- load_species_spatial()            # species/<sp>.yaml
-ALA_EMAIL   <- "your.email@institution.edu.au"  # EDIT: your ALA-registered email
+ALA_EMAIL   <- Sys.getenv("ALA_EMAIL")           # your ALA-registered email (environment variable)
 GRID_DEG    <- load_landscape_spatial()$grid_deg # grid cell size in degrees (see note above)
 YEAR_MIN    <- 1970   # exclude very old records (coordinate quality declines)
 MAX_COORD_UNCERTAINTY <- 5000  # metres; NA records are retained (see below)
@@ -79,7 +80,9 @@ library(readr)
 # ============================================================================
 message("Step 1: Downloading from ALA...")
 
-galah_config(email = "jasongbragg@gmail.com", verbose = FALSE)
+if (!nzchar(ALA_EMAIL))
+  stop("Set ALA_EMAIL to your ALA-registered email, e.g. in ~/.Renviron: ALA_EMAIL=you@example.org")
+galah_config(email = ALA_EMAIL, verbose = FALSE)
 
 occ_raw <- tryCatch(
   galah_call() |>

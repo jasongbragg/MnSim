@@ -47,8 +47,12 @@ mnsim_root <- function() {
   normalizePath("..", mustWork = FALSE)   # not found: the old default (fails with a clear message)
 }
 
-# The species used when none is named (config/run_defaults.yaml, 'species').
+# The species used when none is named: the MNSIM_SPECIES environment variable
+# if set (e.g. to run the spatial pipeline for another species), else
+# config/run_defaults.yaml, 'species'.
 default_species <- function(root = mnsim_root()) {
+  env <- Sys.getenv("MNSIM_SPECIES")
+  if (nzchar(env)) return(env)
   s <- read_config_yaml(file.path(root, "config", "run_defaults.yaml"))$species
   if (!is.character(s) || length(s) != 1L || !nzchar(s))
     stop("config/run_defaults.yaml needs 'species: <name of a file in species/>'")

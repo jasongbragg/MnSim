@@ -8,10 +8,13 @@ grids_root <- file.path(proj_root, "spatial/data")
 
 test_that("qld_cell_extent() covers the M. nodosa cells near or in Queensland", {
   set.seed(1)
-  ext <- qld_cell_extent(species_grid_files(grids_root))
+  ext <- qld_cell_extent(file.path(grids_root, "m_nodosa", "grid.csv"))
   expect_equal(ext, c(xmin = 148.10, ymin = -29.20, xmax = 153.60, ymax = -24.10))
-  # Inside the hand-set box the existing downloads were made with, so they still cover the cells.
-  expect_true(bbox_contains(c(xmin = 147.9, ymin = -29.3, xmax = 154.2, ymax = -23.9), ext))
+  # Inside the hand-set box the existing downloads were made with, so they still cover the cells,
+  # also with every species' grid (R. rubescens added 2026-12-08, notes T37).
+  old_box <- c(xmin = 147.9, ymin = -29.3, xmax = 154.2, ymax = -23.9)
+  expect_true(bbox_contains(old_box, ext))
+  expect_true(bbox_contains(old_box, qld_cell_extent(species_grid_files(grids_root))))
 })
 
 test_that("qld_bbox() adds the configured margin", {

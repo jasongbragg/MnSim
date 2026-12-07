@@ -180,7 +180,11 @@ test_that("spatial settings: species range and shared landscape values", {
   land <- load_landscape_spatial(root = repo_root)
   expect_identical(land$grid_deg, 0.1)
   expect_identical(land$qld_border_lat, -28.16)
-  expect_identical(default_species(repo_root), "m_nodosa")
+  withr::with_envvar(c(MNSIM_SPECIES = ""), expect_identical(default_species(repo_root), "m_nodosa"))
+  withr::with_envvar(c(MNSIM_SPECIES = "r_rubescens"), {
+    expect_identical(default_species(repo_root), "r_rubescens")
+    expect_identical(load_species_spatial(root = repo_root)$data_dir, "spatial/data/r_rubescens")
+  })
 })
 
 test_that("validation rejects a setting without a source", {
