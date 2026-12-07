@@ -1696,6 +1696,62 @@ For the Phase 5 site pressures (T36, decision 2a).
   puts most sites at about the anchor level; the persistent site effect (`rust_site_sd`, T30)
   carries most of the between-site spread in the fit.
 
+**T38. Survey-site runner and first benchmark (Phase 5)** [done, 2026-12-08]
+Code: `runner/survey_sites.R` (`simulate_survey()`), tests in `test-survey-sites.R`. It builds the
+inputs of `survey_stats()` (T36) for one parameter set.
+- Each survey site, and each *R. psidioides* status population, is its own stand with its own
+  seed: a 100-yr spin-up before rust, then the survey years (rust from model year 2010).
+- Site pressure and fire: each site draws a cell from the species' site table, weighted by
+  records as in the range ensemble (T37, T39). The cell sets the fire regime for both species.
+  In mode sdm (*R. rubescens*) it also sets the rust pressure; in mode constant (*R. psidioides*,
+  T24: no climate predictor of infection) the species' anchor-level pressure is kept
+  (`cell_rust = FALSE`). Then the persistent site effect. (A first version gave *R. psidioides*
+  the species' default fire values, as it had no site table; changed so both species take fire
+  from real cells.)
+- Surveyable stems: alive at the end of 2009, and aged ≥ 3 yr at the survey (or at death, if they
+  died), so a dead stem counts only if it had reached 0.5 m. Seedlings and suckers that start
+  after rust are not surveyed.
+- [assumption] **Stand sizes** (decision 3):
+  - Survey sites: N0 = 100, which settles at about 130-260 plants before rust (median ~190).
+  - Status populations: N0 = 30, about 30-50 mature plants before rust ("a few dozen").
+  - Stand-size values are scaled to N0, as in the smoke test (`scale_stand()`, moved here from
+    the test).
+- [assumption] **Healthy crown transparency 0.32 for both species**, as in the Olney run (T20,
+  [0.30, 0.35]). No baseline is reported for *R. psidioides*. Its observed mean (0.949) is
+  dominated by dead trees scored 1, so the baseline matters little there.
+- First look at the prior centres (one draw, not a fit):
+  - *R. rubescens*, 42 sites: mean dead per site 0.42 against 0.08 observed; no site without
+    deaths (0.60 observed).
+  - *R. psidioides*, 18 sites and 66 populations: mean dead per site 0.59 against 0.44; no
+    population extinct or reduced to suckers (0.23 and 0.61 observed); fruit success 0.22
+    against 0.
+
+  The *R. rubescens* priors put far more mortality at 3.5 yr than the surveys show (as the T30
+  check runs suggested). The fit has to move the damage terms or the site effect a long way.
+- **Benchmark** (laptop, one core):
+  - One draw takes about 83 s (*R. rubescens*) and about 170 s (*R. psidioides*).
+  - 10,000 draws would take about 230 and 480 core-hours: 1-2.5 days on 8 cores.
+  - The 100-yr spin-up is ~95% of the time (2.7 s per site, 0.13 s without it). Sharing
+    spin-ups across draws (as `runner/pegg_sites.R`) would cut this about twentyfold, at the
+    cost of holding the pre-rust stand at the prior centres.
+  - [decision, 2026-12-08, user] **Every draw runs its own full spin-ups**, to keep the fit
+    clean: no stand is shared between draws, so every drawn parameter acts on the stand before
+    rust too. The ABC is therefore a multi-day job on a multi-core machine.
+
+**T39. Spatial pipeline for R. psidioides** [done, 2026-12-08]
+Run as for *R. rubescens* (T37), so that its survey sites take fire regimes from real cells
+(T38).
+- Occurrences (ALA, 2026-12-08): 3,037 records, 1,975 after cleaning, 279 occupied cells, about
+  Gympie to the Central Coast.
+- [open] A few isolated southern and inland records (near Sydney, Kiama, the upper Hunter) may
+  be plantings. They are kept for now; check before the range runs.
+- Fire tables: 21 new cells (835 in total; the ranges overlap almost entirely). The existing rows
+  are unchanged.
+- Site table: built in mode constant, so the pressure is 0.70 in every cell. Fire is milder than
+  the species' default values (annual probability 0.02, burnt fraction 0.6): median annual
+  probability 0.021 (0.012-0.265), median burnt fraction 0.23, fire interval median 48 yr.
+  Wildfire is recorded in 43% of cells.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1755,3 +1811,5 @@ For the Phase 5 site pressures (T36, decision 2a).
 | 2026-12-07 | T35 | Olney runner carries the clone table (clonal species); first Olney validation of R. rubescens at prior centres: untreated, treated and stand mortality close; start too damaged and the partially treated arm early (annual step, no lag). Decided: Olney held out entirely as validation in Phase 5 |
 | 2026-12-07 | T36 | Calibration targets for R. rubescens and R. psidioides (`scripts/targets.R`): per-site mortality (Olney SF 1 held out; tail ≥ 20% for R. rubescens), Table 10 resurveys, transparency, 2018 population status, fruit; survey sampled as in the field (20 stems aged ≥ 3 yr per site); site pressures from occupied SDM cells; Morris then 8-12 parameters |
 | 2026-12-08 | T37 | Spatial pipeline run for R. rubescens: 583 occupied cells, 439 cells added to the shared fire tables, site table written; SDM rust pressure nearly uniform over the range (381/583 cells within 1% of the anchor), so site spread rests mainly on `rust_site_sd`; `MNSIM_SPECIES` and `ALA_EMAIL` environment variables |
+| 2026-12-08 | T38 | Survey-site runner (`runner/survey_sites.R`): one stand per site and population, stems alive before rust and aged >= 3 yr; N0 100 per site, 30 per status population; transparency baseline 0.32 for both species. At prior centres R. rubescens mortality far above the surveys (0.42 vs 0.08). Benchmark: 83 s and 170 s per draw, spin-up ~95% of the time |
+| 2026-12-08 | T39 | Spatial pipeline run for R. psidioides (279 cells, 21 added to the fire tables); its survey sites take fire from cells and keep constant pressure. Decided (user): every ABC draw runs its own full spin-ups (T38) |
