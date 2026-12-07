@@ -1652,6 +1652,29 @@ used Olney to set the `damage_recovery` range ([0.5, 0.95], from the treated arm
 `damage_gain` (from the untreated level). Olney is therefore not wholly independent of the priors;
 it remains independent of the fit.
 
+**T36. Calibration targets for R. rubescens and R. psidioides** [done, 2026-12-07]
+Design: `docs/design_calibration_targets.md` (approved by the user, all recommended options).
+Code: `scripts/targets.R` (`observed_targets()`, `survey_stats()`); tests in `test-targets.R`.
+- Statistics. *R. rubescens*: per-site % dead in 2014 (mean, share with none, share ≥ 20%),
+  share of 2014 survivors dead by 2016 at the 5 Table 10 sites, mean crown transparency.
+  *R. psidioides*: per-site % dead (mean, share with none, share ≥ 90%), 2018 shares of 66
+  populations extinct or reduced to suckers, mean crown transparency, fruit success after 2012.
+  Observed values are read from the calibration_target rows and
+  `data/validation/carnegie2016_site_mortality.csv`, not typed in.
+- Olney held out (T35) includes Olney SF 1 in Table 2 (the trial stand, 53.3%): S1 uses 42 sites,
+  mean 8.1%. With it gone only one site is ≥ 50%, so the tail statistic is ≥ 20% (6/42).
+- Observation model: one small simulated stand per survey site; 20 stems sampled per site among
+  those alive when rust arrived and aged ≥ 3 yr at the survey; survey = end of model year 2013,
+  resurvey 2015, population status 2017. The simulated statistics are computed from the same
+  numbers of sites, trees and populations as the surveys, so they carry the same sampling error.
+- [prior] **Age 3 yr [2, 5] stands in for "over 0.5 m"**: the surveys sampled trees over 0.5 m and
+  the model has no height. 3 yr is the lower end of the Olney tree-age assumption (T35); the
+  range spans fast and slow early growth of rainforest shrubs. To vary in the sensitivity analysis.
+- Decisions (user): *R. rubescens* site pressures drawn from the SDM pressures of the species'
+  occupied cells (needs its spatial pipeline run); about 200 plants per survey site and a few dozen
+  mature plants per *R. psidioides* population, stand-size values scaled to each; Morris screening
+  first, then 8–12 parameters fitted by rejection ABC, the rest at prior centres until Phase 6.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1709,3 +1732,4 @@ it remains independent of the fit.
 | 2026-12-07 | T33 | Assessment windows: R. psidioides as M. nodosa, R. rubescens longer (1300; 1660-1910) for a T_g up to ~48 yr; range box 148-155 E, 38-23 S for both; loader resolves settings cited by CSV row. No gaps left for either species |
 | 2026-12-07 | T34 | Species files written for R. rubescens and R. psidioides; smoke test (50 yr, small stand, rust and forced fire) passes |
 | 2026-12-07 | T35 | Olney runner carries the clone table (clonal species); first Olney validation of R. rubescens at prior centres: untreated, treated and stand mortality close; start too damaged and the partially treated arm early (annual step, no lag). Decided: Olney held out entirely as validation in Phase 5 |
+| 2026-12-07 | T36 | Calibration targets for R. rubescens and R. psidioides (`scripts/targets.R`): per-site mortality (Olney SF 1 held out; tail ≥ 20% for R. rubescens), Table 10 resurveys, transparency, 2018 population status, fruit; survey sampled as in the field (20 stems aged ≥ 3 yr per site); site pressures from occupied SDM cells; Morris then 8-12 parameters |
