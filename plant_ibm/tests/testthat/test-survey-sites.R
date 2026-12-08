@@ -22,7 +22,7 @@ test_that("R. rubescens survey sites: surveyable stems, fates and site cells", {
     expect_gt(nrow(s), 0L)
     expect_true(all(s$transparency[s$dead_survey] == 1))
     expect_true(all(s$transparency >= 0.32 & s$transparency <= 1))
-    expect_true(all(s$dead_resurvey[s$dead_survey]))            # dead stays dead
+    expect_false(anyDuplicated(s$id) > 0)                        # one row per clump (notes T41)
   }
   expect_true(all(sv$site_info$cell_id %in% rr_sites$cell_id))
   expect_true(all(sv$site_info$n_stems <= sv$site_info$n_pre))
@@ -57,6 +57,22 @@ test_that("R. psidioides: cells set fire, pressure stays constant; status popula
   d <- list(n_sites = 2L, trees_per_site = 20L, tail_cut = 0.9, n_populations = 3L)
   st <- survey_stats("r_psidioides", sv$sites, sv$populations, sv$site_fruit, d)
   expect_true(all(is.finite(st[c("P1_mean_dead", "P2_share_extinct", "P3_mean_transparency")])))
+})
+
+test_that("clump_survey: a clump is dead only when no stem of it is alive and old enough", {
+  set.seed(1)
+  # Survey table: clump 1 has one dead and one living stem; clump 2 only dead
+  # stems, plus a living sucker too young to see; clump 3 a living sucker old enough.
+  sv <- data.frame(id = 1:6, genet_id = c(1, 1, 2, 2, 2, 3), alive = c(FALSE, TRUE, FALSE, FALSE, TRUE, TRUE),
+                   age = c(30, 20, 25, 25, 1, 4))
+  k <- 1:4                                                       # surveyable stems (alive before rust)
+  stems <- data.frame(id = sv$id[k], dead_survey = !sv$alive[k], transparency = c(1, 0.5, 1, 1))
+  rs <- transform(sv, alive = c(FALSE, FALSE, FALSE, FALSE, TRUE, TRUE), age = age + 2)
+  cl <- clump_survey(stems, sv, k, min_age = 3, rs = rs)
+  expect_identical(cl$id, c(1, 2))
+  expect_identical(cl$dead_survey, c(FALSE, TRUE))
+  expect_equal(cl$transparency, c(0.75, 1))
+  expect_identical(cl$dead_resurvey, c(TRUE, FALSE))             # clump 2's sucker reached 3 yr
 })
 
 test_that("scale_stand scales stand-size values to N0", {

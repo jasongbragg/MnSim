@@ -1,6 +1,6 @@
 # species/r_rubescens.yaml
 #
-# Rhodamnia rubescens: generated on 2026-12-07 by scripts/csv_to_yaml.R from data/rust_species_params.csv.
+# Rhodamnia rubescens: generated on 2026-12-08 by scripts/csv_to_yaml.R from data/rust_species_params.csv.
 # Do not edit by hand: change the CSV rows and regenerate (notes T22).
 # Each value cites its CSV row (species + parameter = the path joined with '__')
 # or is a prior whose range and reason come from that row (CLAUDE.md rule 5).
@@ -15,15 +15,17 @@ params:
     value: 1.0
     cite: rust_species_params.csv
   weibull_lambda:
-    value: 40.0
+    value: 150.0
     prior: yes
-    min: 20.0
-    max: 80.0
-    reason: Set by the user 2026-12-04. No longevity data. Annual background death
-      ~1/lambda; with the senescence and flowering priors the central values give
-      a generation length of ~34 yr, within the committee generation length >= 30-40
-      yr (Floyd 2008, inferred from tree height). Applies to stems; genets can outlive
-      stems
+    min: 40.0
+    max: 400.0
+    reason: 'Set by the user 2026-12-04, raised by the user 2026-12-08 (notes T41;
+      was 40 [20, 80]). No longevity data. Annual background death ~1/lambda (0.25-2.5%/yr).
+      The surveys (Carnegie et al. 2016: 60% of sites with no dead tree among 20 in
+      ~4 yr) need about 0.6%/yr from all causes at most sites; at lambda 40 background
+      death alone exceeded the observed mortality. A long-lived shade-tolerant tree;
+      the committee generation length >= 30-40 yr (Floyd 2008) is a lower bound. Applies
+      to stems; genets can outlive stems'
     cite: rust_species_params.csv
   senescence_dose_response:
     max_effect:

@@ -92,7 +92,25 @@ run_survey_stand <- function(p, seed, ends, spinup_years) {
   out
 }
 
+# Clonal species: the surveyed unit is the clump (genet), not the stem (notes
+# T41). A clump is surveyable when it has a surveyable stem (rows k of the
+# survey table, given as 'stems'). It is dead only when it has no living stem of
+# at least min_age (one that has reached 0.5 m), counting stems that started
+# after rust; a bare rootstock is not visible, so counts as dead. Its
+# transparency is the mean over its surveyable stems (dead = 1), standing for
+# the crown of the whole clump. Returns one row per clump, id = genet_id.
+clump_survey <- function(stems, sv, k, min_age, rs = NULL) {
+  g <- sv$genet_id[k]
+  live_clumps <- function(ind) unique(ind$genet_id[ind$alive & ind$age >= min_age])
+  ids <- unique(g)
+  out <- data.frame(id = ids, dead_survey = !ids %in% live_clumps(sv),
+                    transparency = as.numeric(tapply(stems$transparency, factor(g, ids), mean)))
+  if (!is.null(rs)) out$dead_resurvey <- !ids %in% live_clumps(rs)
+  out
+}
+
 # One survey site: its surveyable stems (and their fate at the resurvey), and fruit.
+# For a clonal species the rows are clumps (clump_survey()).
 simulate_survey_site <- function(p, seed, survey = SURVEY$year_survey, resurvey = NULL,
                                  min_age = SURVEY$min_age, baseline = 0.32, spinup_years = 100L,
                                  fruit_from = SURVEY$year_fruit_from) {
@@ -108,6 +126,10 @@ simulate_survey_site <- function(p, seed, survey = SURVEY$year_survey, resurvey 
   if (!is.null(resurvey)) {
     rs <- st[[as.character(resurvey)]]$individuals
     stems$dead_resurvey <- !rs$alive[match(stems$id, rs$id)]
+  }
+  if (!is.null(sv$genet_id)) {
+    stems <- clump_survey(stems, sv, k, min_age,
+                          if (!is.null(resurvey)) st[[as.character(resurvey)]]$individuals)
   }
   cs <- st$census
   fr <- cs$fruit_success[cs$year >= fruit_from]

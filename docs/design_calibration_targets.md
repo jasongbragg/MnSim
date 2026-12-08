@@ -56,6 +56,8 @@ supplies a function that computes the same statistics from simulated sites.
 - **Surveyed trees.** Carnegie et al. took about the 20 nearest trees over 0.5 m. Each simulated
   site samples 20 stems alive when rust arrived that are older than an age standing in for 0.5 m.
   The same age assumption is used in the Olney run (T35).
+  For a clonal species the sampled unit is the clump (genet), dead only when the whole plant is
+  dead (user, 2026-12-08; notes T41).
 - **Timing.** Rust starts in model year 2010 at every site (assessment `year_rust`, T4). The 2014
   survey is the end of model year 2013 (~3.5 yr). The Table 10 resurvey is the end of 2015, and
   the population status is the end of 2017.

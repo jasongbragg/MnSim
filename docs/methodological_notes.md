@@ -1752,7 +1752,7 @@ Run as for *R. rubescens* (T37), so that its survey sites take fire regimes from
   probability 0.021 (0.012-0.265), median burnt fraction 0.23, fire interval median 48 yr.
   Wildfire is recorded in 43% of cells.
 
-**T40. Morris screening of the calibration statistics** [built, 2026-12-08; running]
+**T40. Morris screening of the calibration statistics** [done, 2026-12-08]
 Code: `runner/morris_survey.R`; tests in `test-morris-survey.R`. Design note decision 4 (T36).
 - Each design point is a whole simulated survey (`simulate_survey()`, T38: every site with its own
   full spin-up), scored with `survey_stats()`.
@@ -1773,6 +1773,38 @@ Code: `runner/morris_survey.R`; tests in `test-morris-survey.R`. Design note dec
   - Stage 2: ABC-SMC from those draws on a bigger machine, with regression adjustment.
   - With 5-7 statistics, some fitted parameters will stay near their priors; those, where they
     move the IUCN category, are the fieldwork priorities (PLAN Phases 5-6).
+
+**T41. Survey unit: clumps, whole-plant death; background mortality too high** [decided, 2026-12-08]
+- Morris (T40) result: no draw in the priors reproduces the *R. rubescens* surveys. 60% of sites
+  had no dead tree among 20 (model at most 12%), and the lowest simulated mean dead per site was
+  0.098 against 0.081 observed. *R. psidioides* also has too few sites without deaths (0.17 observed,
+  model at most 0.06).
+- Check: one survey at the prior centres with rust switched off (`rust_arrival_year = Inf`). Mean
+  dead per site, 2009-2013: *R. rubescens* 0.11 (stems aged >= 3 yr) and 0.12 (>= 10 yr);
+  *R. psidioides* 0.28. Background death alone exceeds the observed total for *R. rubescens*. The
+  cause is the constant stem hazard 1/`weibull_lambda` (`weibull_k` = 1): 2.5%/yr at lambda 40,
+  6.7%/yr at lambda 15. Sites with no dead among 20 trees at the observed 60% need about 2.5%
+  dead per tree over the 4 yr, about 0.6%/yr from all causes.
+- [decision, user] **The surveyed unit of a clonal species is the clump (genet), and it is dead
+  only when the whole plant is dead** (`clump_survey()` in `runner/survey_sites.R`): a clump is
+  surveyable if it has a surveyable stem (T38), dead when it has no living stem aged >= 3 yr
+  (stems started after rust count; a bare rootstock is not visible), and its transparency is
+  the mean over its surveyable stems. Applies to both species.
+- Effect: small. After a 100-yr spin-up nearly every genet has one stem (about 170 clumps among
+  about 180 stems per site): seedlings start genets, and suckering is rare at the prior centres.
+  No rust: mean dead 0.11 (*R. rubescens*), 0.24 (*R. psidioides*). So the counting unit does not
+  explain the gap; the background death rate does.
+- [decision, user, 2026-12-08] **Raise the `weibull_lambda` priors** (rather than score only
+  rust-caused deaths): *R. rubescens* 150 yr [40, 400] (was 40 [20, 80]); *R. psidioides* 20 yr
+  [10, 60] (was 15 [8, 30]). Rows in `data/rust_species_params.csv`; species files rebuilt.
+- Check, no rust, 42 *R. rubescens* sites: mean dead per site 0.049 and 0.035 at lambda 150 and
+  400, sites with no dead 0.40 and 0.50 (0.60 observed with rust). The rest of the background
+  death (~3.5% in 4 yr) is senescence, shading and juvenile decline. At lambda 150 the stand
+  settles at ~290 plants before rust (~180 at lambda 40), as R_max was set with the old lambda
+  (T28); it is a prior, left to the fit. With rust at the prior centres, mean dead is still 0.41.
+- [open] Longer lambda lengthens the generation length: *R. rubescens* only has a lower bound
+  (>= 30-40 yr), but *R. psidioides* upper values may exceed the committee's <= 20 yr. Check the
+  posterior's generation lengths.
 
 ## Decision log
 
@@ -1836,3 +1868,4 @@ Code: `runner/morris_survey.R`; tests in `test-morris-survey.R`. Design note dec
 | 2026-12-08 | T38 | Survey-site runner (`runner/survey_sites.R`): one stand per site and population, stems alive before rust and aged >= 3 yr; N0 100 per site, 30 per status population; transparency baseline 0.32 for both species. At prior centres R. rubescens mortality far above the surveys (0.42 vs 0.08). Benchmark: 83 s and 170 s per draw, spin-up ~95% of the time |
 | 2026-12-08 | T39 | Spatial pipeline run for R. psidioides (279 cells, 21 added to the fire tables); its survey sites take fire from cells and keep constant pressure. Decided (user): every ABC draw runs its own full spin-ups (T38) |
 | 2026-12-08 | T40 | Morris screening of the survey statistics (`runner/morris_survey.R`): 44 factors, r = 10, unit-scale design, common random numbers, full spin-ups. Phase 5 to run in stages (1,000 prior draws locally, then ABC-SMC elsewhere); parameters the data leave open feed the fieldwork priorities |
+| 2026-12-08 | T41 | Morris: no prior draw reproduces the R. rubescens surveys (60% of sites without deaths). Background stem death (1/weibull_lambda) alone exceeds the observed mortality. Decided (user): survey clumps (genets), dead only when the whole plant is dead; effect small, as nearly all genets have one stem. Decided (user): weibull_lambda priors raised, R. rubescens 150 [40, 400], R. psidioides 20 [10, 60] |
