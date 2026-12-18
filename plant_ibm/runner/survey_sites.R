@@ -83,6 +83,7 @@ survey_site_params <- function(base, sites_table = NULL, cell_rust = TRUE) {
   p <- apply_rust_site_effect(p, draw_rust_site_effect(p))
   p <- apply_damage_tolerance_effect(p, draw_damage_tolerance_effect(p))   # notes T52; no draw when sd 0
   p <- apply_sparing_series(p, draw_sparing_series(p, SURVEY_TOLERANCE_YEARS))   # notes T61; none at rate 0
+  p <- apply_lag_site_effect(p, draw_lag_site_effect(p))   # notes T64; none when sd 0
   p$fire_years <- integer(0)
   attr(p, "cell_id") <- cell
   p
@@ -131,8 +132,8 @@ clump_survey <- function(stems, sv, k, min_age, rs = NULL) {
 # For a clonal species the rows are clumps (clump_survey()).
 simulate_survey_site <- function(p, seed, survey = SURVEY$year_survey, resurvey = NULL,
                                  min_age = SURVEY$min_age, baseline = 0.32, spinup_years = 100L,
-                                 fruit_from = SURVEY$year_fruit_from) {
-  st  <- run_survey_stand(p, seed, c(survey, resurvey), spinup_years)
+                                 fruit_from = SURVEY$year_fruit_from, stand_fn = run_survey_stand) {
+  st  <- stand_fn(p, seed, c(survey, resurvey), spinup_years)
   pre <- st$pre$individuals
   ids <- pre$id[pre$alive]
   sv  <- st[[as.character(survey)]]$individuals
@@ -140,7 +141,7 @@ simulate_survey_site <- function(p, seed, survey = SURVEY$year_survey, resurvey 
   ok  <- sv$age[k] >= sv$age_first_flower[k]   # past the juvenile stage (notes T46)
   k   <- k[ok]
   stems <- data.frame(id = sv$id[k], dead_survey = !sv$alive[k],
-                      transparency = crown_transparency(sv$alive[k], sv$rust_damage[k], baseline))
+                      transparency = crown_transparency(sv$alive[k], if (is.null(sv$rust_damage)) 0 else sv$rust_damage[k], baseline))
   if (!is.null(resurvey)) {
     rs <- st[[as.character(resurvey)]]$individuals
     stems$dead_resurvey <- !rs$alive[match(stems$id, rs$id)]
@@ -161,8 +162,8 @@ simulate_survey_site <- function(p, seed, survey = SURVEY$year_survey, resurvey 
 # stems at 'year', and the mature count before rust.
 simulate_status_population <- function(p, seed, year = SURVEY$year_status, spinup_years = 100L,
                                        canopy_dead_damage = SURVEY$canopy_dead_damage,
-                                       min_age = SURVEY$min_age) {
-  st  <- run_survey_stand(p, seed, year, spinup_years)
+                                       min_age = SURVEY$min_age, stand_fn = run_survey_stand) {
+  st  <- stand_fn(p, seed, year, spinup_years)
   pre <- st$pre$individuals
   ind <- st[[as.character(year)]]$individuals
   mature <- ind$alive & ind$age >= ind$age_first_flower

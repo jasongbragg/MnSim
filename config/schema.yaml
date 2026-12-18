@@ -154,6 +154,15 @@ params:
   sparing_floor:        {layer: species, type: double, min: 0, max: 1, optional: true, default: 0.1}
   sparing_half_life:    {layer: species, type: double, min: 0, optional: true, default: 3}
   sparing_half_life_sd: {layer: species, type: double, min: 0, optional: true, default: 0.5}
+  # Exposure lag on rust death (docs/design_average_decline_model.md; notes T64): the
+  # rust hazard p_rust is multiplied by L(E) = E^n / (E^n + E50^n), E the years of
+  # exposure since rust arrived at the site (shared by every plant there), E50 =
+  # rust_lag_half, n = rust_lag_hill. rust_lag_site_sd: log-sd of a per-site factor
+  # on E50, drawn by the runner (stage B). Mode none (the default) leaves p_rust as is.
+  rust_lag_mode:    {layer: species, type: character, choices: [none, exposure_hill], optional: true, default: none}
+  rust_lag_half:    {layer: species, type: double, min: 0, optional: true, default: 0}
+  rust_lag_hill:    {layer: species, type: double, min: 0, optional: true, default: 4}
+  rust_lag_site_sd: {layer: species, type: double, min: 0, optional: true, default: 0}
   # Rust timing per species (notes T18): no rust pressure before
   # rust_arrival_year (calendar year; never earlier than the run's
   # rust_start_year), then pressure rising linearly to full over

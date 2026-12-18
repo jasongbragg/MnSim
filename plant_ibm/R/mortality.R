@@ -174,6 +174,24 @@ senescence_hazard <- function(age, params) {
 RUST_HAZARD_MODES <- c("instant", "damage")
 is_damage_mode <- function(params) identical(params$rust_hazard_mode, "damage")
 
+# Exposure lag on rust death (docs/design_average_decline_model.md; notes T64).
+# Mode exposure_hill: p_rust x L(E), L(E) = E^n / (E^n + E50^n), with E the years
+# of exposure since rust arrived at the site, counting year t itself (E = 1 in the
+# first rust year), shared by every plant there (a site clock: plants born after
+# arrival meet the site's current factor). E depends only on t, so runs continued
+# in segments (init_state) need no carried state. E50 = rust_lag_half (0 = no lag),
+# n = rust_lag_hill. A runner may scale E50 per site (rust_lag_site_sd, stage B).
+# Mode none (the default) changes nothing.
+has_rust_lag <- function(params) identical(params$rust_lag_mode, "exposure_hill")
+rust_lag_factor <- function(params, t) {
+  E <- t - params$rust_start_year + 1
+  if (E <= 0) return(0)
+  e50 <- params$rust_lag_half
+  if (is.null(e50) || e50 <= 0) return(1)
+  n <- if (is.null(params$rust_lag_hill)) 4 else params$rust_lag_hill
+  E^n / (E^n + e50^n)
+}
+
 # Damage debt (docs/design_damage_debt.md; notes T49, T58): damage mode with
 # damage_debt "accumulate". Each living plant also carries rust_debt C, damage-years of
 # crown damage above damage_tolerance: after D is updated, C <- max(0, C + D -
@@ -276,6 +294,7 @@ nominate_deaths <- function(pop, t, params, annual_env_t = 0) {
       dose_response(params$rust_pressure, params$rust_dose_response$resprout), 0)
 
     p_rust <- eff_susc * (rust_age_h + rust_resprout_h)
+    if (has_rust_lag(params)) p_rust <- p_rust * rust_lag_factor(params, t)   # notes T64
   }
 
   # --- Probability union ---------------------------------------------------

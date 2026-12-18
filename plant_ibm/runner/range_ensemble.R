@@ -132,6 +132,7 @@ plan_range_run <- function(i, sites, base, param_draws = DEFAULT_PARAM_DRAWS,
   # episodic sparing (notes T61): one series per run, over every year with rust; none at rate 0
   p  <- apply_sparing_series(p, draw_sparing_series(
           p, seq(min(p$rust_start_year, ASSESS$year_rust), ASSESS$year_end)))
+  p  <- apply_lag_site_effect(p, draw_lag_site_effect(p))   # stage B lag (notes T64); none when sd 0
   p$seed <- sd
   row <- data.frame(run = i, cell_row = k, cell_id = sites$cell_id[k],
                     lon = sites$lon_centre[k], lat = sites$lat_centre[k],
@@ -146,6 +147,7 @@ plan_range_run <- function(i, sites, base, param_draws = DEFAULT_PARAM_DRAWS,
   if (identical(mode, "sdm_gradient")) row$rust_gradient <- if (is.null(g)) 0 else g
   if (!is.null(p$damage_tolerance_z)) row$damage_tolerance_z <- p$damage_tolerance_z
   if (!is.null(p$rust_sparing_series)) row$sparing_mean <- mean(p$rust_sparing_series)
+  if (!is.null(p$rust_lag_z)) row$rust_lag_z <- p$rust_lag_z
   for (nm in names(dr$values)) row[[nm]] <- dr$values[[nm]]
   list(params = p, row = row)
 }

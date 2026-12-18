@@ -206,6 +206,21 @@ apply_sparing_series <- function(p, series) {
   p
 }
 
+# Site-varying exposure lag (stage B; docs/design_average_decline_model.md section 3;
+# notes T64): the site's E50 is rust_lag_half x exp(z), z ~ N(0, rust_lag_site_sd).
+# No draw when the sd is 0 or absent, so other runs are unchanged.
+draw_lag_site_effect <- function(p) {
+  sd <- if (is.null(p$rust_lag_site_sd)) 0 else p$rust_lag_site_sd
+  if (sd <= 0) return(NULL)
+  stats::rnorm(1, 0, sd)
+}
+apply_lag_site_effect <- function(p, z) {
+  if (is.null(z)) return(p)
+  p$rust_lag_half <- p$rust_lag_half * exp(z)
+  p$rust_lag_z <- z
+  p
+}
+
 # ---- North-south gradient in rust pressure (rust_anchor mode sdm_gradient) --
 # docs/design_rust_pressure_modes.md section 3.2; notes T18. Shifts the cell's
 # mean annual pressure on the logit scale by

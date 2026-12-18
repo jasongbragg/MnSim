@@ -74,6 +74,7 @@ fit_olney_stats <- function(p, sites_table, master_seed, n_stand = 3L, n_reps = 
   q <- apply_rust_site_effect(q, draw_rust_site_effect(q))
   q <- apply_damage_tolerance_effect(q, draw_damage_tolerance_effect(q))
   q <- apply_sparing_series(q, draw_sparing_series(q, SURVEY_TOLERANCE_YEARS))   # notes T61; none at rate 0
+  q <- apply_lag_site_effect(q, draw_lag_site_effect(q))   # notes T64; none when sd 0
   q$fire_years <- integer(0); attr(q, "cell_id") <- OLNEY_CELL
   stand <- mean(vapply(seq_len(n_stand), function(j) {
     s <- simulate_survey_site(scale_stand(q, 100L), master_seed + 600L + j)

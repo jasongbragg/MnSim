@@ -1,6 +1,6 @@
 # species/r_rubescens.yaml
 #
-# Rhodamnia rubescens: generated on 2026-12-17 by scripts/csv_to_yaml.R from data/rust_species_params.csv.
+# Rhodamnia rubescens: generated on 2026-12-19 by scripts/csv_to_yaml.R from data/rust_species_params.csv.
 # Do not edit by hand: change the CSV rows and regenerate (notes T22).
 # Each value cites its CSV row (species + parameter = the path joined with '__')
 # or is a prior whose range and reason come from that row (CLAUDE.md rule 5).
@@ -412,6 +412,40 @@ params:
   sparing_half_life_sd:
     value: 0.5
     cite: rust_species_params.csv
+  rust_lag_mode:
+    value: none
+    cite: rust_species_params.csv
+  rust_lag_half:
+    value: 4.0
+    prior: yes
+    min: 0.0
+    max: 10.0
+    reason: 'Agreed with the user 2026-12-19 (T64). Years of exposure since rust arrival
+      at which rust death reaches half its full level. R. rubescens: 8% of surveyed
+      trees dead 4 yr after arrival, 42% by 6 yr (Carnegie et al. 2016; NSW TSSC 2018);
+      Olney trees died after about 3 yr of heavy damage (Carnegie et al. 2016). Fitted
+      in the average-decline fit; unused when rust_lag_mode is none'
+    cite: rust_species_params.csv
+  rust_lag_hill:
+    value: 4.0
+    prior: yes
+    min: 2.0
+    max: 8.0
+    reason: 'Agreed with the user 2026-12-19 (T64). Steepness of the rise of rust
+      death with exposure time; 4 = a clear lag then a rise within a few years. Fixed
+      (not fitted): the mean statistics cannot identify it with the level and the
+      lag'
+    cite: rust_species_params.csv
+  rust_lag_site_sd:
+    value: 0.0
+    prior: yes
+    min: 0.0
+    max: 1.5
+    reason: 'Agreed with the user 2026-12-19 (T64, stage B). Log-sd of a per-site
+      factor on the lag: sites collapse at different times but every site is hit eventually
+      (no lasting refuge); the user notes that few sites with healthy trees remain.
+      0 = same lag everywhere (stage A)'
+    cite: rust_species_params.csv
   rust_dose_response:
     age_peak:
       value: 0.9
@@ -427,11 +461,14 @@ params:
       value: 0.01
       prior: yes
       min: 0.0
-      max: 0.05
-      reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
-        to each species'' own data in Phase 5. Damage mode: adults die mainly through
-        crown damage, so the memoryless adult hazard is low (notes T19, decision 2).
-        M. nodosa 0.025 [0, 0.1]'
+      max: 0.5
+      reason: 'Widened 2026-12-19 (notes T64, user-agreed design): in the average-decline
+        model (instant mode with an exposure lag) adults die through this hazard,
+        and 42% loss of R. rubescens trees in 6 yr needs about 0.1 a year or more
+        after the lag. Was [0, 0.05], set by the user 2026-12-07; same prior for both
+        Rhodo- species, fitted to each species'' own data in Phase 5. Damage mode:
+        adults die mainly through crown damage, so the memoryless adult hazard is
+        low (notes T19, decision 2). M. nodosa 0.025 [0, 0.1]'
       cite: rust_species_params.csv
     age_half_sat:
       value: 2.0
