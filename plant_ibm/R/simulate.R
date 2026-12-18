@@ -42,12 +42,17 @@
 #                      the Beta draw (no rbeta), so runs can share their years
 #   rust_protection    protected periods c(start1, end1, ...), in model years;
 #                      the year's pressure is multiplied by the unprotected share
+#   rust_sparing_series  episodic sparing (design_episodic_sparing.md; notes
+#                      T61): a multiplier named by model year, drawn by the
+#                      runner (runner/site_params.R); years without a value are
+#                      not spared (multiplier 1)
 draw_annual_env <- function(params, t) {
   if (t >= params$rust_start_year) {
     x <- if (is.null(params$annual_env_series)) rbeta(1L, params$annual_env_alpha, params$annual_env_beta)
          else annual_env_from_series(params, t)
     if (!is.null(params$rust_ramp_years)) x <- x * rust_ramp_factor(params, t)
     if (!is.null(params$rust_protection)) x <- x * (1 - rust_protected_share(params, t))
+    if (!is.null(params$rust_sparing_series)) x <- x * rust_sparing_multiplier(params, t)
     x
   } else {
     0
@@ -58,6 +63,12 @@ annual_env_from_series <- function(params, t) {
   x <- params$annual_env_series[as.character(t)]
   if (length(x) != 1L || is.na(x)) stop("annual_env_series has no value for year ", t)
   unname(x)
+}
+
+# Episodic sparing multiplier for model year t (1 outside the series).
+rust_sparing_multiplier <- function(params, t) {
+  m <- params$rust_sparing_series[as.character(t)]
+  if (length(m) != 1L || is.na(m)) 1 else unname(m)
 }
 
 # Share of model year t (the interval [t, t + 1)) covered by the protected
@@ -165,6 +176,8 @@ run_simulation <- function(params, init_state = NULL, year0 = 1L, verbose = FALS
   # (also for a state saved by a run without it).
   damage <- is_damage_mode(params)
   if (damage && is.null(pop$rust_damage)) pop$rust_damage <- 0
+  if (identical(params$damage_debt, "accumulate") && !damage) stop("damage_debt 'accumulate' needs rust_hazard_mode: damage")
+  if (has_damage_debt(params) && is.null(pop$rust_debt)) pop$rust_debt <- 0   # notes T49
   repro  <- rust_repro_on(params)   # rust reproductive hooks on: census columns (notes T21)
   # States saved before death_cause existed: add it (causes unknown).
   if (is.null(pop$death_cause)) pop$death_cause <- NA_character_
@@ -279,7 +292,7 @@ run_simulation <- function(params, init_state = NULL, year0 = 1L, verbose = FALS
                                      fire_in_cell   = fire_this_year,
                                      n_dead_fire    = n_dead_fire)
     if (repro) census_list[[i]] <- cbind(census_list[[i]],
-                                         repro_census(flower_stats, rec$fruit_success))
+                                         repro_census(flower_stats, rec$fruit_success, rec$fruit_score))
     if (clonal) {
       census_list[[i]] <- cbind(census_list[[i]], clonal_census(pop, genets, n_suckers))
       killed <- which(c(alive_start, logical(nrow(pop) - length(alive_start))) & !pop$alive)

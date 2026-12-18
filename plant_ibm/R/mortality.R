@@ -86,6 +86,7 @@ rust_resprout_delay <- function(pop, idx, params, t) {
   mu  <- params$annual_env_alpha / (params$annual_env_alpha + params$annual_env_beta)
   if (!is.null(params$rust_ramp_years)) mu <- mu * rust_ramp_factor(params, t)   # notes T18
   if (!is.null(params$rust_protection)) mu <- mu * (1 - rust_protected_share(params, t))   # notes T20
+  if (!is.null(params$rust_sparing_series)) mu <- mu * rust_sparing_multiplier(params, t)   # notes T61
   eff <- (1 - pop$resist_score[idx]) * pop$env_susceptibility[idx] * mu
   dose_response(params$rust_pressure * eff, params$rust_dose_response$delay)
 }
@@ -173,6 +174,18 @@ senescence_hazard <- function(age, params) {
 RUST_HAZARD_MODES <- c("instant", "damage")
 is_damage_mode <- function(params) identical(params$rust_hazard_mode, "damage")
 
+# Damage debt (docs/design_damage_debt.md; notes T49, T58): damage mode with
+# damage_debt "accumulate". Each living plant also carries rust_debt C, damage-years of
+# crown damage above damage_tolerance: after D is updated, C <- max(0, C + D -
+# tolerance), so damage below the tolerance pays the debt back at the same rate.
+# Death risk min(1, C / damage_reserve) joins the union in nominate_deaths(). C
+# stands for depleted reserves: kept through fire; new plants start at 0. With
+# "none" (the default) nothing here runs and pop has no rust_debt column.
+# The site tolerance effect (damage_tolerance_site_sd) shifts damage_tolerance when
+# the debt is on (runner/site_params.R; design_damage_debt.md section 10).
+has_damage_debt <- function(params) is_damage_mode(params) && identical(params$damage_debt, "accumulate")
+rust_debt_hazard <- function(C, params) pmin(1, C / params$damage_reserve)
+
 update_rust_damage <- function(pop, t, params, annual_env_t) {
   a <- which(pop$alive)
   if (!length(a)) return(pop)
@@ -183,11 +196,31 @@ update_rust_damage <- function(pop, t, params, annual_env_t) {
     D    <- D + (1 - D) * gain
   }
   pop$rust_damage[a] <- pmin(1, pmax(0, D))
+  if (has_damage_debt(params))                      # notes T49
+    pop$rust_debt[a] <- pmax(0, pop$rust_debt[a] + pop$rust_damage[a] - params$damage_tolerance)
   pop
 }
 
-rust_damage_hazard <- function(D, params)
-  pmin(1, dose_response(D, params$damage_mortality_dose_response))
+# Stage 2 of site tolerance (docs/design_site_tolerance.md section 3.2; notes
+# T53): a yearly shift v_t in the logit of the damage-to-death half_sat (v_t < 0:
+# a stressful year, when the same damage is more lethal). Read from
+# params$damage_tolerance_year_series, named by model year and drawn by the
+# runner so that sites in one run share their years. Absent (the default), or
+# before rust: no shift.
+damage_tolerance_year_shift <- function(params, t) {
+  s <- params$damage_tolerance_year_series
+  if (is.null(s) || is.null(t) || t < params$rust_start_year) return(0)
+  v <- s[as.character(t)]
+  if (length(v) != 1L || is.na(v)) stop("damage_tolerance_year_series has no value for year ", t)
+  unname(v)
+}
+
+rust_damage_hazard <- function(D, params, t = NULL) {
+  dr <- params$damage_mortality_dose_response
+  v  <- damage_tolerance_year_shift(params, t)
+  if (v != 0) dr$half_sat <- stats::plogis(stats::qlogis(dr$half_sat) + v)
+  pmin(1, dose_response(D, dr))
+}
 
 nominate_deaths <- function(pop, t, params, annual_env_t = 0) {
   alive_idx <- which(pop$alive)
@@ -248,7 +281,9 @@ nominate_deaths <- function(pop, t, params, annual_env_t = 0) {
   # --- Probability union ---------------------------------------------------
   p_death <- 1 - (1 - p_age) * (1 - p_sen) * (1 - p_jd) * (1 - p_rust)
   if (is_damage_mode(params))                       # notes T19
-    p_death <- 1 - (1 - p_death) * (1 - rust_damage_hazard(pop$rust_damage[alive_idx], params))
+    p_death <- 1 - (1 - p_death) * (1 - rust_damage_hazard(pop$rust_damage[alive_idx], params, t))
+  if (has_damage_debt(params))                      # notes T49, T58
+    p_death <- 1 - (1 - p_death) * (1 - rust_debt_hazard(pop$rust_debt[alive_idx], params))
   p_death <- pmin(p_death, 1)   # defensive -- union formula should not need this
 
   dead_draw <- rbinom(n_alive, 1, p_death) == 1

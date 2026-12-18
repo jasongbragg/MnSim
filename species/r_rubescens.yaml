@@ -1,6 +1,6 @@
 # species/r_rubescens.yaml
 #
-# Rhodamnia rubescens: generated on 2026-12-08 by scripts/csv_to_yaml.R from data/rust_species_params.csv.
+# Rhodamnia rubescens: generated on 2026-12-17 by scripts/csv_to_yaml.R from data/rust_species_params.csv.
 # Do not edit by hand: change the CSV rows and regenerate (notes T22).
 # Each value cites its CSV row (species + parameter = the path joined with '__')
 # or is a prior whose range and reason come from that row (CLAUDE.md rule 5).
@@ -15,17 +15,19 @@ params:
     value: 1.0
     cite: rust_species_params.csv
   weibull_lambda:
-    value: 150.0
+    value: 300.0
     prior: yes
-    min: 40.0
-    max: 400.0
-    reason: 'Set by the user 2026-12-04, raised by the user 2026-12-08 (notes T41;
-      was 40 [20, 80]). No longevity data. Annual background death ~1/lambda (0.25-2.5%/yr).
+    min: 150.0
+    max: 600.0
+    reason: 'Set by the user 2026-12-10 (notes T46; was [40, 400], 2026-12-08; [20,
+      80] before). No longevity data. Annual background death ~1/lambda (0.17-0.67%/yr).
       The surveys (Carnegie et al. 2016: 60% of sites with no dead tree among 20 in
-      ~4 yr) need about 0.6%/yr from all causes at most sites; at lambda 40 background
-      death alone exceeded the observed mortality. A long-lived shade-tolerant tree;
-      the committee generation length >= 30-40 yr (Floyd 2008) is a lower bound. Applies
-      to stems; genets can outlive stems'
+      ~4 yr, rust included) allow about 0.6%/yr from all causes; with rust off, the
+      earlier prior gave 5.5% of surveyed stems dead in 4 yr (median), against 2.0%
+      with this one (182 of 300 draws within the limit). The limit comes from a fit
+      target, so the prior borrows from it (stated in T46). Long-lived shade-tolerant
+      tree; committee generation length >= 30-40 yr (Floyd 2008) is a lower bound.
+      Applies to stems; genets can outlive stems'
     cite: rust_species_params.csv
   senescence_dose_response:
     max_effect:
@@ -43,12 +45,14 @@ params:
       reason: The only bounded rising form in dose_response(); kept fixed (T6)
       cite: rust_species_params.csv
     half_sat:
-      value: 100.0
+      value: 150.0
       prior: yes
-      min: 40.0
-      max: 200.0
-      reason: Set by the user 2026-12-04. Tree to 25 m and 75 cm DBH; senescence later
-        than M. nodosa (40 [15, 60]). No data
+      min: 100.0
+      max: 300.0
+      reason: Set by the user 2026-12-10 (notes T46; was [40, 200], 2026-12-04). Senescence
+        was the main source of background deaths among surveyed adults; draws within
+        the survey limit had a median half-age of 163 yr. Tree to 25 m and 75 cm DBH.
+        No data
       cite: rust_species_params.csv
     hill:
       value: 8.0
@@ -98,22 +102,24 @@ params:
         M. nodosa (T7)'
       cite: rust_species_params.csv
   juv_decline_age_half_sat:
-    value: 2.0
+    value: 0.6
     prior: yes
-    min: 1.0
-    max: 8.0
-    reason: 'Set by the user 2026-12-04: same prior as M. nodosa (T6). No data on
-      canopy suppression of juveniles; the seedling rust evidence belongs to rust_dose_response,
-      not here. Juvenile hazard halves by age 1 to still declining at age 8'
+    min: 0.5
+    max: 1.0
+    reason: 'Set by the user 2026-12-10 (notes T46; was [1, 8] from M. nodosa, 2026-12-04).
+      Juvenile decline is a first-year process: steep, centred on 0.5 yr or a little
+      more, so it has almost gone by age 1. Survey sites show too many background
+      sapling deaths with a long decline (T46). No data on canopy suppression of juveniles;
+      the seedling rust evidence belongs to rust_dose_response, not here'
     cite: rust_species_params.csv
   juv_decline_age_hill:
-    value: 2.0
+    value: 4.0
     prior: yes
-    min: 1.0
-    max: 4.0
-    reason: 'Set by the user 2026-12-04: same prior as M. nodosa (T6). No data on
-      canopy suppression of juveniles; the seedling rust evidence belongs to rust_dose_response,
-      not here. 1 = near-exponential decay with age, 4 = gate-like'
+    min: 4.0
+    max: 8.0
+    reason: 'Set by the user 2026-12-10 (notes T46; was [1, 4] from M. nodosa, 2026-12-04):
+      a steep decline with age (Hill >= 4). No data on canopy suppression of juveniles.
+      4 = gate-like, 8 = near step'
     cite: rust_species_params.csv
   R_max:
     value: 1000.0
@@ -367,6 +373,45 @@ params:
       site_mortality_by_site). M. nodosa: 0, interim fit ~2 (V6). Fitted to the per-site
       tables'
     cite: rust_species_params.csv
+  damage_tolerance_site_sd:
+    value: 1.0
+    prior: yes
+    min: 0.0
+    max: 2.0
+    reason: 'Set by the user 2026-12-11 (design_site_tolerance.md stage 1, approved);
+      same prior for both Rhodo- species, fitted to each species'' own data in Phase
+      5. Sites differ in how lethal a given crown damage is (site stress, idealised):
+      logit shift, u ~ N(0, sd), of damage_tolerance (the damage debt''s sustainable
+      damage; from 2026-12-14, notes T58, design_damage_debt.md section 10; was the
+      half_sat of damage_mortality_dose_response, T52). Uniform high damage (mean_crown_transparency
+      0.763, 79% of trees >60%) with site mortality 0-73% (site_mortality_distribution,
+      site_mortality_by_site); both species ''susceptible to drought and frost'' (Carnegie
+      et al. 2016). 0 = no site variation in tolerance. Fitted to the per-site tables
+      and Olney (notes T50-T52)'
+    cite: rust_species_params.csv
+  damage_tolerance_year_sd:
+    value: 0.0
+    cite: rust_species_params.csv
+  sparing_rate:
+    value: 0.0
+    prior: yes
+    min: 0.0
+    max: 0.5
+    reason: Approved by the user 2026-12-17 (design_episodic_sparing.md). Yearly chance
+      that a site starts a spell of sparing from rust; the same for every site, so
+      no site is a lasting refuge. Replaces the persistent site effects (rust_site_sd,
+      damage_tolerance_site_sd set to 0 in the fit). Fitted to the per-site survey
+      statistics in Phase 5; 0 = no sparing
+    cite: rust_species_params.csv
+  sparing_floor:
+    value: 0.1
+    cite: rust_species_params.csv
+  sparing_half_life:
+    value: 3.0
+    cite: rust_species_params.csv
+  sparing_half_life_sd:
+    value: 0.5
+    cite: rust_species_params.csv
   rust_dose_response:
     age_peak:
       value: 0.9
@@ -518,15 +563,7 @@ params:
     cite: rust_species_params.csv
   damage_mortality_dose_response:
     max_effect:
-      value: 0.6
-      prior: yes
-      min: 0.2
-      max: 0.95
-      reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
-        to each species'' own data in Phase 5. Olney: fully defoliated trees stopped
-        flushing and were dead within ~8 months (olney_untreated_trajectory); stand
-        53% dead in < 4 yr (exclusion_trial_stand_mortality); R. psidioides 57% in
-        3.5 yr (tree_mortality_2014)'
+      value: 0.0
       cite: rust_species_params.csv
     form:
       value: sigmoid
@@ -539,22 +576,36 @@ params:
       cite: rust_species_params.csv
     half_sat:
       value: 0.8
-      prior: yes
-      min: 0.6
-      max: 0.95
-      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
-        to each species' own data in Phase 5. Death risk halfway to its maximum at
-        80% crown loss; trees near full defoliation die
       cite: rust_species_params.csv
     hill:
       value: 8.0
-      prior: yes
-      min: 2.0
-      max: 16.0
-      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
-        to each species' own data in Phase 5. No data; 2 = gradual, 16 = near step
-        at half_sat
       cite: rust_species_params.csv
+  damage_debt:
+    value: accumulate
+    cite: rust_species_params.csv
+  damage_tolerance:
+    value: 0.6
+    prior: yes
+    min: 0.2
+    max: 0.9
+    reason: 'Set by the user 2026-12-11 as [0.2, 0.8] (T50), upper end raised to 0.9
+      by the user 2026-12-14 (T58: living R. psidioides crowns averaged damage ~0.83
+      in 2014, T57); same prior for both Rhodo- species. Crown damage a plant can
+      sustain indefinitely; varies between sites through damage_tolerance_site_sd
+      (logit shift). Olney and the surveys together separate it from damage_reserve
+      (T50)'
+    cite: rust_species_params.csv
+  damage_reserve:
+    value: 2.0
+    prior: yes
+    min: 0.5
+    max: 6.0
+    reason: Set by the user 2026-12-11 (T50), kept 2026-12-14 (T58); same prior for
+      both Rhodo- species. Damage-years above the tolerance at which the rust death
+      risk reaches 1. R. psidioides lost over half its trees within 2-3 yr of rust
+      at damage ~0.9 (tree_mortality_2014), needing ~1-3 if tolerance is 0.3-0.6;
+      upper end allows a slower species
+    cite: rust_species_params.csv
   rust_flower_dose_response:
     max_effect:
       value: 0.95

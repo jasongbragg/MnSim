@@ -69,6 +69,20 @@ test_that("recruitment selects for resistance through fruit success", {
   m <- match(new$mother_id, pop$id)
   expect_gt(mean(m > 100), 0.85)                        # resistant mothers (weight 0.9 vs 0)
   expect_equal(r$fruit_success, mean(c(rep(0, 100), rep(0.9, 100))))
+  expect_equal(r$fruit_score, r$fruit_success)            # plants flowered: the same mean (notes T44)
+})
+
+test_that("fruit_score: mean fruit success of flowering plants; 0 when none flowered", {
+  set.seed(1)
+  p <- make_toy_params(rust_start_year = 1, R_max = 0, rust_recruit_dose_response = dr(1, "linear", 0, 1))
+  p$rust_pressure <- 1
+  pop <- flowering_pop(3, p); pop$env_susceptibility <- 1; pop$resist_score <- c(0, 0.5, 0.8)
+  gt <- make_toy_gt(3, p)
+  expect_equal(recruit(pop, gt, 1, p, annual_env_t = 1)$fruit_score, mean(c(0, 0.5, 0.8)))
+  expect_equal(recruit(pop, gt, 0, p, annual_env_t = 1)$fruit_score, 1)      # before rust: flowering = fruit
+  pop$flowering <- FALSE
+  expect_identical(recruit(pop, gt, 1, p, annual_env_t = 1)$fruit_score, 0)
+  expect_true(is.na(recruit(pop, gt, 1, p, annual_env_t = 1)$fruit_success))  # the reported mean stays NA
 })
 
 test_that("damage-driven flowering follows crown damage and persists in light years", {
@@ -95,7 +109,8 @@ test_that("census columns appear only with a reproductive hook on; runs otherwis
                           rust_recruit_dose_response = dr(0.9, "linear", 0, 1)))
   r1 <- run_simulation(q)
   cs <- r1$census
-  expect_true(all(c("share_flowering_suppressed", "fruit_success") %in% names(cs)))
+  expect_true(all(c("share_flowering_suppressed", "fruit_success", "fruit_score") %in% names(cs)))
+  expect_false(anyNA(cs$fruit_score))
   expect_true(all(cs$share_flowering_suppressed[cs$year < 3] == 0))
   expect_gt(mean(cs$share_flowering_suppressed[cs$year >= 3]), 0.1)
   expect_true(all(cs$fruit_success[cs$year >= 3] < 1, na.rm = TRUE))

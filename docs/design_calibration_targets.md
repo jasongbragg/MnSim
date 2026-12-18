@@ -33,7 +33,7 @@ supplies a function that computes the same statistics from simulated sites.
 | P1. Per-site % dead, 2014: mean over sites, share with no deaths, share ≥ 90% | 43.5% (57% pooled over trees); 3/18 none; 4/18 ≥ 90% | `site_mortality_by_site` (Carnegie et al. 2016, Table 4) |
 | P2. Population status 2018: share extinct or not found; share reduced to suckers | 0.23; 0.61 (66 populations) | `populations_extinct_or_not_found_2018`, `populations_reduced_to_suckers_2018` (Fensham et al. 2020) |
 | P3. Mean crown transparency, 2014 | 0.949 | `mean_crown_transparency` |
-| P4. Fruit: mean fruit success of flowering plants after 2012 | ≈ 0 | `fruit_production_post_rust` |
+| P4. Fruit: mean fruit success of flowering plants after 2012, a year without flowering counted as 0 (T44) | ≈ 0 | `fruit_production_post_rust` |
 
 ### Left out, with the reason
 
@@ -62,7 +62,8 @@ supplies a function that computes the same statistics from simulated sites.
   survey is the end of model year 2013 (~3.5 yr). The Table 10 resurvey is the end of 2015, and
   the population status is the end of 2017.
 - **Population status (P2).** A *R. psidioides* site counts as extinct or not found when it has no
-  living stem. It counts as reduced to suckers when it has living stems but none of them mature.
+  living stem. It counts as reduced to suckers when it has living stems but none of them mature
+  with a living canopy (crown damage below 0.9; T44: "canopy dead; persisting as root suckers").
   The answer depends on stand size, so P2 needs a realistic population size (decision 3).
 - **Site rust pressure.**
   - *R. psidioides* is in constant mode: every site has the anchor level.

@@ -150,21 +150,24 @@ expected_recruits <- function(pop, t, params, annual_env_t = 0,
 #'
 #' next_id: id for the first recruit (run_simulation keeps a running
 #' counter because dead rows may have been archived); NULL = max(pop$id) + 1.
-#' Returns list(pop, resist_gt, n_rec).
+#' Returns list(pop, resist_gt, n_rec, fruit_success, fruit_score).
 recruit <- function(pop, resist_gt, t, params, annual_env_t = 0, next_id = NULL) {
   n_flowering  <- sum(pop$alive & pop$flowering)
   fruit_w      <- fruit_success(pop, t, params, annual_env_t)
   fs           <- if (is.null(fruit_w) || !length(fruit_w)) NA_real_ else mean(fruit_w)
+  # Fruit score for the year (notes T44): mean fruit success of the flowering
+  # plants, 0 when none flowered, 1 when some flowered and rust's fruit hook is inactive.
+  fy           <- if (n_flowering == 0) 0 else if (is.null(fruit_w)) 1 else mean(fruit_w)
   expected_rec <- expected_recruits(pop, t, params, annual_env_t, fruit_w = fruit_w)
   n_rec <- rpois(1, expected_rec)
 
   if (n_rec == 0 || n_flowering == 0) {
-    return(list(pop = pop, resist_gt = resist_gt, n_rec = 0L, fruit_success = fs))
+    return(list(pop = pop, resist_gt = resist_gt, n_rec = 0L, fruit_success = fs, fruit_score = fy))
   }
 
   parents <- sample_parents(pop, n_rec, params, mother_w = fruit_w)
   if (is.null(parents)) {
-    return(list(pop = pop, resist_gt = resist_gt, n_rec = 0L, fruit_success = fs))
+    return(list(pop = pop, resist_gt = resist_gt, n_rec = 0L, fruit_success = fs, fruit_score = fy))
   }
 
   rec_gt    <- inherit_alleles(resist_gt, parents$mother_idx, parents$father_idx)
@@ -179,9 +182,10 @@ recruit <- function(pop, resist_gt, t, params, annual_env_t = 0, next_id = NULL)
     new_rows$origin   <- "seed"
   }
   if (!is.null(pop$rust_damage)) new_rows$rust_damage <- 0   # damage mode (notes T19)
+  if (!is.null(pop$rust_debt))   new_rows$rust_debt   <- 0   # damage debt (notes T49)
 
   pop       <- append_rows(pop, new_rows)
   resist_gt <- rbind(resist_gt, rec_gt)
 
-  list(pop = pop, resist_gt = resist_gt, n_rec = n_rec, fruit_success = fs)
+  list(pop = pop, resist_gt = resist_gt, n_rec = n_rec, fruit_success = fs, fruit_score = fy)
 }

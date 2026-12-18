@@ -19,27 +19,35 @@
 # SIMULATED INPUT (built by the site runner, one simulated stand per site)
 #   sites        list, one data.frame per simulated survey site, holding the
 #                stems a surveyor could sample: alive when rust arrived and
-#                older than SURVEY$min_age (standing in for "over 0.5 m") at
-#                the survey. Columns:
+#                past the juvenile stage (age >= age_first_flower) at the
+#                survey or at death (notes T46). Columns:
 #                  dead_survey    logical, dead at the 2014 survey (end of model year 2013)
 #                  transparency   crown transparency at the survey, b + (1 - b) D, dead = 1
 #                  dead_resurvey  logical, dead at the 2016 resurvey (R. rubescens only)
 #   populations  R. psidioides only: data.frame, one row per simulated
 #                population at the end of model year 2017, columns n_alive
-#                (living stems) and n_mature (living stems of reproductive age).
-#   site_fruit   R. psidioides only: numeric, per site, mean fruit success of
-#                flowering plants from model year 2012 on (NA if none flowered).
+#                (living stems), n_visible (living stems of age >= SURVEY$min_age,
+#                standing for 0.5 m), n_mature (living stems of reproductive age)
+#                and n_canopy (of those, stems with crown damage below
+#                SURVEY$canopy_dead_damage). "Extinct or not found" = no visible
+#                stem (seedlings and new sprouts under 0.5 m are not seen; notes
+#                T60). "Reduced to suckers" = visible stems but none with a canopy
+#                (notes T44).
+#   site_fruit   R. psidioides only: numeric, per site, mean over model years
+#                2012 on of the yearly mean fruit success of flowering plants,
+#                0 in a year no plant flowered (notes T44).
 #
 # USAGE (from the repository root, with R 4.3.1)
 #   Rscript scripts/targets.R r_rubescens     # print the observed statistics
 
 SURVEY <- list(
   trees_per_site = 20L,   # "the 20 nearest trees >0.5 m" (Carnegie et al. 2016)
-  min_age        = 3,     # yr; prior [2, 5] standing in for 0.5 m (notes T36, decision 6)
+  min_age        = 3,     # yr, standing in for 0.5 m (notes T36, decision 6); since T46 only for a clump's visible living stem
   year_survey    = 2013L, # end of model year 2013 = 2014 survey, ~3.5 yr after rust
   year_resurvey  = 2015L, # Table 10 resurvey, 2016
   year_status    = 2017L, # Fensham et al. 2020 population status, 2018
   year_fruit_from = 2012L,
+  canopy_dead_damage = 0.9, # crown damage D at which a stem counts as canopy dead (transparency ~0.93; notes T44)
   held_out_sites = "Olney SF 1"
 )
 
@@ -96,7 +104,8 @@ observed_targets <- function(slug, root = targets_root()) {
     design$n_resurvey <- length(rs)
     stats <- c(site_stats(dead, design$tail_cut, "S1"),
                S2_dead_among_survivors = mean(among),
-               S3_mean_transparency = as.numeric(row_value(rows, "mean_crown_transparency")))
+               S3_mean_transparency = as.numeric(row_value(rows, "mean_crown_transparency")),
+               S3_share_over_60 = as.numeric(row_value(rows, "share_trees_transparency_over_60")))   # notes T56
   } else {
     u <- rows$units[rows$parameter == "populations_extinct_or_not_found_2018"]
     design$n_populations <- as.integer(numbers_in(u)[1])
@@ -104,6 +113,7 @@ observed_targets <- function(slug, root = targets_root()) {
                P2_share_extinct = as.numeric(row_value(rows, "populations_extinct_or_not_found_2018")),
                P2_share_suckers = as.numeric(row_value(rows, "populations_reduced_to_suckers_2018")),
                P3_mean_transparency = as.numeric(row_value(rows, "mean_crown_transparency")),
+               P3_share_over_90 = as.numeric(row_value(rows, "share_trees_transparency_over_90")),   # notes T56
                P4_fruit_success = as.numeric(row_value(rows, "fruit_production_post_rust")))
   }
   list(stats = stats, design = design)
@@ -128,15 +138,17 @@ survey_stats <- function(slug, sites, populations = NULL, site_fruit = NULL, des
     among <- vapply(sampled[pick], function(s) mean(s$dead_resurvey[!s$dead_survey]), numeric(1))
     c(site_stats(dead, design$tail_cut, "S1"),
       S2_dead_among_survivors = if (length(among)) mean(among) else NA_real_,
-      S3_mean_transparency = transp)
+      S3_mean_transparency = transp,
+      S3_share_over_60 = mean(unlist(lapply(sampled, `[[`, "transparency")) > 0.6))   # dead = 1 (notes T56)
   } else {
     if (is.null(populations) || nrow(populations) < design$n_populations)
       stop("need ", design$n_populations, " simulated populations")
     pp <- populations[sample.int(nrow(populations), design$n_populations), ]
     c(site_stats(dead, design$tail_cut, "P1"),
-      P2_share_extinct = mean(pp$n_alive == 0),
-      P2_share_suckers = mean(pp$n_alive > 0 & pp$n_mature == 0),
+      P2_share_extinct = mean(pp$n_visible == 0),                      # notes T60
+      P2_share_suckers = mean(pp$n_visible > 0 & pp$n_canopy == 0),
       P3_mean_transparency = transp,
+      P3_share_over_90 = mean(unlist(lapply(sampled, `[[`, "transparency")) > 0.9),   # dead = 1 (notes T56)
       P4_fruit_success = if (all(is.na(site_fruit))) NA_real_ else mean(site_fruit, na.rm = TRUE))
   }
 }

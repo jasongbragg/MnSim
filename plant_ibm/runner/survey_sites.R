@@ -21,14 +21,22 @@
 #   - Stand size: N0 plants, with R_max, K_half, canopy half_sat values and
 #     founder genets scaled to it (notes T1; decision 3).
 #   - Surveyable stems: alive at the end of model year 2009 (before rust), and
-#     at least min_age old at the survey, or at death if they died: a dead stem
-#     was counted only if it had reached 0.5 m (decision 6). Stems that start
-#     after rust (seedlings, suckers) are not surveyed.
+#     past the juvenile stage (age >= the stem's age_first_flower) at the
+#     survey, or at death if they died (user, 2026-12-10; notes T46: saplings
+#     still in juvenile decline gave background deaths the surveys rule out).
+#     Was: at least min_age old (decision 6). min_age (0.5 m) still decides
+#     whether a clump has a visible living stem. Stems that start after rust
+#     (seedlings, suckers) are not surveyed.
 #   - Crown transparency T = b + (1 - b) D, dead = 1 (as the Olney run, T35).
-#   - Fruit: per site, mean over model years >= 2012 of the census fruit success
-#     (mean over flowering plants; NA when none flowered).
-#   - Population status: living stems, and living stems of reproductive age
-#     (the IUCN mature count, notes A4), at the end of model year 2017.
+#   - Fruit: per site, mean over model years >= 2012 of the census fruit_score,
+#     the mean fruit success of flowering plants, with a year in which no plant
+#     flowered counted as 0 (notes T44).
+#   - Population status: living stems, living stems of reproductive age (the
+#     IUCN mature count, notes A4), and of those the ones with a living canopy
+#     (crown damage below SURVEY$canopy_dead_damage), at the end of model year
+#     2017. A population whose living stems all lack a canopy counts as
+#     "reduced to suckers", as recorded ("canopy dead; persisting as root
+#     suckers"; notes T44).
 #
 # USAGE (from plant_ibm/, with the model code loaded)
 #   source("runner/survey_sites.R"); source("../scripts/targets.R")
@@ -39,6 +47,14 @@
 #   survey_stats("r_rubescens", sv$sites, sv$populations, sv$site_fruit, design)
 
 SURVEY_YEAR_RUST <- 2010L
+# Stressful years (notes T53): one series per simulated survey, shared by all its
+# sites and populations, over the post-rust years any survey runner uses.
+SURVEY_TOLERANCE_YEARS <- SURVEY_YEAR_RUST:2030L
+survey_tolerance_years <- function(base, master_seed) {
+  if (is.null(base$damage_tolerance_year_sd) || base$damage_tolerance_year_sd <= 0) return(NULL)
+  set.seed(master_seed + 77777L)
+  draw_damage_tolerance_years(base, SURVEY_TOLERANCE_YEARS)
+}
 SURVEY_STATE     <- c("individuals", "resist_gt", "genets")   # carried between segments (as T35)
 
 # Stand-size values in species files are scaled to N0 = 10000 (notes T1).
@@ -65,6 +81,8 @@ survey_site_params <- function(base, sites_table = NULL, cell_rust = TRUE) {
     cell <- sites_table$cell_id[k]
   }
   p <- apply_rust_site_effect(p, draw_rust_site_effect(p))
+  p <- apply_damage_tolerance_effect(p, draw_damage_tolerance_effect(p))   # notes T52; no draw when sd 0
+  p <- apply_sparing_series(p, draw_sparing_series(p, SURVEY_TOLERANCE_YEARS))   # notes T61; none at rate 0
   p$fire_years <- integer(0)
   attr(p, "cell_id") <- cell
   p
@@ -119,7 +137,7 @@ simulate_survey_site <- function(p, seed, survey = SURVEY$year_survey, resurvey 
   ids <- pre$id[pre$alive]
   sv  <- st[[as.character(survey)]]$individuals
   k   <- match(ids, sv$id)
-  ok  <- sv$age[k] >= min_age
+  ok  <- sv$age[k] >= sv$age_first_flower[k]   # past the juvenile stage (notes T46)
   k   <- k[ok]
   stems <- data.frame(id = sv$id[k], dead_survey = !sv$alive[k],
                       transparency = crown_transparency(sv$alive[k], sv$rust_damage[k], baseline))
@@ -132,18 +150,25 @@ simulate_survey_site <- function(p, seed, survey = SURVEY$year_survey, resurvey 
                           if (!is.null(resurvey)) st[[as.character(resurvey)]]$individuals)
   }
   cs <- st$census
-  fr <- cs$fruit_success[cs$year >= fruit_from]
+  fr <- cs$fruit_score[cs$year >= fruit_from]
   list(stems = stems, fruit = if (is.null(fr) || all(is.na(fr))) NA_real_ else mean(fr, na.rm = TRUE),
-       n_pre = length(ids), cell_id = attr(p, "cell_id"), rust_site_z = p$rust_site_z)
+       n_pre = length(ids), cell_id = attr(p, "cell_id"), rust_site_z = p$rust_site_z,
+       damage_tolerance_z = if (is.null(p$damage_tolerance_z)) 0 else p$damage_tolerance_z)
 }
 
-# One population for the status survey: living and mature stems at 'year',
-# and the mature count before rust.
-simulate_status_population <- function(p, seed, year = SURVEY$year_status, spinup_years = 100L) {
+# One population for the status survey: living, visible (age >= min_age, standing
+# for 0.5 m, as the site survey; notes T36, T46, T60), mature and mature-with-canopy
+# stems at 'year', and the mature count before rust.
+simulate_status_population <- function(p, seed, year = SURVEY$year_status, spinup_years = 100L,
+                                       canopy_dead_damage = SURVEY$canopy_dead_damage,
+                                       min_age = SURVEY$min_age) {
   st  <- run_survey_stand(p, seed, year, spinup_years)
   pre <- st$pre$individuals
   ind <- st[[as.character(year)]]$individuals
-  data.frame(n_alive = sum(ind$alive), n_mature = sum(ind$alive & ind$age >= ind$age_first_flower),
+  mature <- ind$alive & ind$age >= ind$age_first_flower
+  canopy <- if (is.null(ind$rust_damage)) mature else mature & ind$rust_damage < canopy_dead_damage
+  data.frame(n_alive = sum(ind$alive), n_visible = sum(ind$alive & ind$age >= min_age),
+             n_mature = sum(mature), n_canopy = sum(canopy),
              n_mature_pre = sum(pre$alive & pre$age >= pre$age_first_flower),
              cell_id = attr(p, "cell_id"), rust_site_z = p$rust_site_z)
 }
@@ -159,6 +184,8 @@ simulate_survey <- function(slug, base, sites_table = NULL, n_sites, n_populatio
   resurvey <- if (slug == "r_rubescens") SURVEY$year_resurvey else NULL
   # Each site sets its own seeds, so results do not depend on 'cores'.
   apply_fn <- function(X, FUN) if (cores > 1L) parallel::mclapply(X, FUN, mc.cores = cores) else lapply(X, FUN)
+  yrs  <- survey_tolerance_years(base, master_seed)      # NULL (no draw) when off
+  base <- apply_damage_tolerance_years(base, yrs)
   ps <- scale_stand(base, N0_site)
   sites <- apply_fn(seq_len(n_sites), function(k) {
     set.seed(master_seed + k)
@@ -172,7 +199,8 @@ simulate_survey <- function(slug, base, sites_table = NULL, n_sites, n_populatio
     pops <- do.call(rbind, apply_fn(seq_len(n_populations), function(k) {
       set.seed(master_seed + 100000L + k)
       p <- survey_site_params(pp, sites_table, cell_rust)
-      simulate_status_population(p, master_seed + 100000L + k, spinup_years = spinup_years)
+      simulate_status_population(p, master_seed + 100000L + k, spinup_years = spinup_years,
+                                 min_age = min_age)
     }))
   }
   list(sites = lapply(sites, `[[`, "stems"),
@@ -180,7 +208,8 @@ simulate_survey <- function(slug, base, sites_table = NULL, n_sites, n_populatio
                               n_pre = vapply(sites, `[[`, numeric(1), "n_pre"),
                               n_stems = vapply(sites, function(s) nrow(s$stems), numeric(1)),
                               cell_id = vapply(sites, function(s) as.numeric(s$cell_id), numeric(1)),
-                              rust_site_z = vapply(sites, `[[`, numeric(1), "rust_site_z")),
+                              rust_site_z = vapply(sites, `[[`, numeric(1), "rust_site_z"),
+                              damage_tolerance_z = vapply(sites, `[[`, numeric(1), "damage_tolerance_z")),
        site_fruit = vapply(sites, `[[`, numeric(1), "fruit"),
-       populations = pops)
+       populations = pops, tolerance_years = yrs)
 }

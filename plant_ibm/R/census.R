@@ -44,6 +44,10 @@ census_year <- function(pop, resist_gt, t, n_rec, n_dead, params,
 
   row <- cbind(row, as.data.frame(t(freqs)))
   if (is_damage_mode(params)) row <- cbind(row, damage_census(pop))
+  if (has_damage_debt(params)) {                    # notes T49
+    m <- pop$alive & pop$age >= pop$age_first_flower
+    row$mean_debt <- if (any(m)) mean(pop$rust_debt[m]) else NA_real_
+  }
   row
 }
 
@@ -61,11 +65,14 @@ damage_census <- function(pop) {
 # Rust's reproductive hooks on (notes T21): the share of eligible plants rust
 # kept from flowering this year (counted at flowering, before mortality), and
 # the mean fruit success of flowering plants (NA when no plant flowered or the
-# fruit hook is off). Reported only; the mature count is unchanged (notes A4).
-repro_census <- function(flower_stats, fruit_success) {
+# fruit hook is off), and the year's fruit score (fruit_score: the same mean,
+# but 0 when no plant flowered and 1 when plants flowered with the hook
+# inactive; notes T44). Reported only; the mature count is unchanged (notes A4).
+repro_census <- function(flower_stats, fruit_success, fruit_score = NA_real_) {
   data.frame(share_flowering_suppressed =
                if (flower_stats[["eligible"]] > 0) flower_stats[["suppressed"]] / flower_stats[["eligible"]] else NA_real_,
-             fruit_success = if (is.null(fruit_success)) NA_real_ else fruit_success)
+             fruit_success = if (is.null(fruit_success)) NA_real_ else fruit_success,
+             fruit_score = if (is.null(fruit_score)) NA_real_ else fruit_score)
 }
 
 #' Simple IUCN Criterion A style percent-decline calculator on the

@@ -40,11 +40,15 @@ for (sp in c("r_rubescens", "r_psidioides")) {
     expect_false(anyNA(cs1$N_IUCN))
     expect_true(all(c("share_flowering_suppressed", "fruit_success") %in% names(cs1)))
     expect_gt(max(cs1$mean_damage[cs1$year >= 20]), 0.3)
-    expect_gt(mean(cs1$share_flowering_suppressed[cs1$year >= 22]), 0.2)
+    # NA in a year with no plant eligible to flower (late in a heavy decline)
+    expect_gt(mean(cs1$share_flowering_suppressed[cs1$year >= 22], na.rm = TRUE), 0.2)
     expect_lt(tail(cs1$N_IUCN, 1), 0.7 * cs1$N_IUCN[cs1$year == 19])  # rust removes mature plants
 
-    # A fire that reaches the stand: fire kill, resprouting and rootstock paths run
-    q <- modifyList(p, list(fire_prob_annual = 0, fire_years = 30L, fire_p_fimp = 0.95, fire_size_sd = 0.01))
+    # A fire that reaches the stand: fire kill, resprouting and rootstock paths run.
+    # Plant-level extent, so the fire is certain to reach the stand (a stand-level
+    # fire reaches it with P = its size, which made this test depend on the stream)
+    q <- modifyList(p, list(fire_prob_annual = 0, fire_years = 30L, fire_p_fimp = 0.95, fire_size_sd = 0.01,
+                            fire_extent_mode = "plant"))
     cs2 <- run_simulation(q)$census
     expect_false(anyNA(cs2$N_IUCN))
     expect_true(cs2$fire_event[cs2$year == 30])

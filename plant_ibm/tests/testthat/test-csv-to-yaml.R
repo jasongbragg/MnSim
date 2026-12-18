@@ -56,7 +56,8 @@ test_that("the Rhodo- species files build from the CSV and load, settings cited 
   set.seed(1)
   root <- tempfile("mnsim_c2y_"); dir.create(root); on.exit(unlink(root, recursive = TRUE))
   for (d in c("config", "species", "data")) file.copy(file.path(repo_root, d), root, recursive = TRUE)
-  win <- list(r_rubescens = c(1300L, 1660L, 1910L), r_psidioides = c(1600L, 1810L, 1910L))
+  # R. psidioides windows moved to those of R. rubescens 2026-12-17 (notes T61: posterior T_g 35-38 yr)
+  win <- list(r_rubescens = c(1300L, 1660L, 1910L), r_psidioides = c(1300L, 1660L, 1910L))
   for (s in names(win)) {
     r <- c2y$build_species_yaml(s, repo_root)
     expect_true(r$ok)

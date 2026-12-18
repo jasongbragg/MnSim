@@ -1806,6 +1806,1217 @@ Code: `runner/morris_survey.R`; tests in `test-morris-survey.R`. Design note dec
   (>= 30-40 yr), but *R. psidioides* upper values may exceed the committee's <= 20 yr. Check the
   posterior's generation lengths.
 
+**T42. Stage 1 of the fit: prior-predictive survey draws** [run, 2026-12-09; misfit found]
+Code: `runner/prior_survey.R`; tests in `test-prior-survey.R`. Decided with the user after the
+Morris re-run (T40, T41; summary page shared with the user 2026-12-08).
+- Morris re-run (clumps, raised lambda): the rust-damage terms still lead both species (damage
+  gain half-saturation first); fire and resprout terms are last. *R. psidioides* fruit success is
+  driven by rust on recruitment, extinct and sucker-only populations by `sucker_rate_rootstock`.
+  Every observed statistic is now inside the simulated range except *R. psidioides* fruit success
+  (0 observed, lowest 0.04). Failed runs: 0 of 450 (*R. rubescens*), 6 of 450 (*R. psidioides*).
+- [open] Tension in both species: the observed crowns are heavily damaged while only part of the
+  plants have died (deaths lag damage). The Morris runs with the right mortality have healthier
+  crowns. The prior draws test whether any parameter set gives both; if none does, the damage-
+  to-death structure is revisited with the user before fitting.
+- Fit set (Morris): both species damage gain (half_sat, max_effect), damage-to-death (half_sat,
+  hill, max_effect), `rust_site_sd`, senescence max_effect, `damage_recovery`; plus
+  `age_first_flower_mean` and `R_max` (*R. rubescens*), rust on recruitment (half_sat,
+  max_effect) and `sucker_rate_rootstock` (*R. psidioides*).
+- Draws: all 44 ranged priors, uniform on their ranges (the parameters outside the fit set are
+  drawn too, so their uncertainty is carried into the reference table rather than fixed at the
+  centres). Each draw has its own RNG stream and survey seed, so draws are independent and the
+  table can be extended. Draws that cannot be scored (stands lost before rust) are kept with
+  their message and rejected.
+- 1,000 draws per species on 8 cores (about 2.5 h and 5 h). The `abc` package is installed
+  (Matrix 1.6-5 from the CRAN archive, as current Matrix needs a newer R).
+- **Result (2026-12-09): no draw reproduces the surveys.** 999 of 1,000 draws scored per species;
+  none is within 0.2 of the observed value on every statistic.
+  - *R. rubescens*: the observed share of sites with no dead (0.595) is above every draw (max
+    0.548), and the observed 2014-2016 deaths among survivors (0.371) are in the top 10%. Among
+    the 146 draws with mean dead < 0.12, deaths among survivors reach at most 0.157.
+  - *R. psidioides*: fruit success 0 is below every draw (min 0.07); extinct populations (0.23)
+    and sucker-only populations (0.61) are above 98-99% of draws; sites with no dead (0.167)
+    above all.
+  - Common pattern: the field shows mortality accelerating over the years after arrival (*R.
+    rubescens* 8% dead by 2014, then 37% of survivors in two years at the resurvey sites; *R.
+    psidioides* 44% dead by 2014, then 84% of populations without a mature plant by 2018). In
+    the model, damage reaches its balance of gain and recovery within ~2 yr (recovery >= 0.5/yr,
+    from the Olney fungicide arm), so the death rate plateaus instead of rising.
+  - Checked and not enough: a rust ramp (`rust_ramp_years` 3 or 6, existing T18 setting) lowers
+    early deaths but also later ones; choosing the simulated resurvey sites to match the observed
+    2014 mortality of the five Table 10 sites (mean 0.26, against 0.08 over all 42 sites, so they
+    were not typical) raises deaths among survivors only from ~0.05 to ~0.12.
+  - [open] Options for the user: a structural change so death risk builds with the duration of
+    damage (hazard accumulation; needs a design note, CLAUDE.md rule 7), and changes to the
+    observation model (resurvey sites matched on 2014 mortality; *R. psidioides* fruit as "any
+    mature fruit" rather than mean success of flowering plants).
+
+**T43. Damage memory: death risk that builds with the duration of damage** [built 2026-12-09; removed 2026-12-11, see T48]
+Design note `docs/design_damage_memory.md`, approved by the user 2026-12-09 with its section 4
+choices (prior [0.15, 1] for both Rhodo- species; M survives fire; new plants start at 0; M. nodosa
+unchanged in instant mode; census mean_memory). Code: `R/mortality.R` (`has_damage_memory()`,
+`update_rust_damage()`, `nominate_deaths()`), new rows in `R/recruitment.R` and `R/clonal.R`,
+census in `R/census.R`; schema default 1 (left out of the list). Tests: `test-damage-memory.R`. Chosen by the user from the T42
+options (option 1). Each plant carries a running average M of its crown damage
+(`damage_memory`, the share of the gap closed each year); rust death risk is taken from M
+instead of D. At `damage_memory = 1` it is today's damage mode exactly; *M. nodosa* (instant
+mode) unchanged.
+- [parked, user 2026-12-09] T42 option 2 (observation-model refinements: resurvey sites matched
+  on 2014 mortality; *R. psidioides* fruit as "any mature fruit seen") is noted in the design
+  note's section 6 for a later tidy-up; expected to make little difference.
+- First check on earlier draws: memory lowers early deaths, as intended. In draws whose damage-
+  to-death threshold sits above the damage plants reach (e.g. *R. rubescens* draw 708: half_sat
+  0.87, mean D 0.56), there are few rust-damage deaths and memory changes little. The joint fit
+  is left to the repeated prior run: 1,000 draws per species with `damage_memory` drawn
+  (`results/prior_survey_t43/`), started 2026-12-09.
+- Result (2026-12-09): memory changes the fit very little. Still no draw within 0.2 of every
+  statistic. *R. rubescens*: among draws with 2014 mortality < 0.12, the resurvey deaths among
+  survivors (S2) reach 0.29 at most (90th percentile 0.09; observed 0.371). *R. psidioides*:
+  populations lost by 2018 at most ~0.5, 0 in most draws (observed 0.84); fruit success at least
+  0.09 (observed 0). Reason: M converges to D, so memory delays deaths but cannot raise the risk
+  above what the settled damage gives; surviving mature plants sit at settled D of 0.2-0.5.
+- Feasibility check (diagnostic, no values taken): 300 draws per species over the fit set plus
+  `damage_memory` only, all else at species-file values (`results/focused_t43/`). Same result:
+  *R. rubescens* share of sites without deaths at most 0.38 (observed 0.595) and S2 90th
+  percentile 0.11 among low-mortality draws; *R. psidioides* populations lost at most 0.36. The
+  misfit is structural, not a sampling gap.
+- Matched resurvey sites (parked option above), checked on the 12 *R. rubescens* draws closest on
+  the other statistics: S2 rises from ~0.04 to ~0.11 on average. Helps, does not close the gap.
+
+**T44. Observation scoring: canopy-dead populations and "any mature fruit seen"** [built, 2026-12-09]
+Agreed with the user 2026-12-09 after T43 ("proceed with this plan"). Two scoring changes for
+*R. psidioides*, to match how the field records were taken:
+- Population status 2018: a population counts as "reduced to suckers" when it has living stems
+  but none of reproductive age with a living canopy. A stem's canopy counts as dead at crown
+  damage D >= `SURVEY$canopy_dead_damage` = 0.9 (transparency ~0.93 at baseline 0.32). Before, a
+  mature stem with a 90% defoliated crown still counted as a mature plant. Field definition:
+  "canopy dead; persisting as root suckers" (populations_reduced_to_suckers_2018, Fensham et al.
+  2020). The 0.9 is an assumption (no measure of when a surveyor records a canopy as dead); a
+  candidate for a sensitivity check. `n_canopy` in `simulate_status_population()`.
+- Fruit: the site statistic is the mean over years >= 2012 of `fruit_score`, the yearly mean
+  fruit success of flowering plants, with a year in which no plant flowered counted as 0 (1 in a
+  year with flowering and the fruit hook inactive). Before, years without flowering were left
+  out, so near-total flowering failure still scored the success of the few plants that flowered.
+  New census column `fruit_score` (reproduction hooks on only; *M. nodosa* has them off, so its
+  outputs are unchanged).
+  - First tried (2026-12-09) as `fruit_any`, the chance that at least one flowering plant matured
+    fruit (1 - product of (1 - fruit success)). On 727 prior draws it gave a median of 1.0: with
+    many flowering plants, even 5% success each makes some fruit near certain, and it assumes
+    every fruit on every plant in every year was seen. Replaced (user, 2026-12-09: "choose 1 ...
+    more analogous to the way it would be recorded for other species ... important to have some
+    equivalence in the parameters, even if they push to boundaries ... count years with no
+    flowering as 0").
+- *R. rubescens* statistics are unaffected. The 1,000 *R. psidioides* prior draws are repeated
+  with this scoring (`results/prior_survey_t44/`; the first attempt, with `fruit_any`, stopped
+  at 727 draws). On those 727 draws the canopy rule changed little: share reduced to suckers
+  95th percentile 0.07 (observed 0.61), as settled damage reaches 0.9 only at yearly gain above
+  ~0.8.
+- Result of the repeated run (`results/prior_survey_t44/`, 999 draws, 2026-12-10): still no draw
+  within 0.2 of every statistic (closest 0.23). Fruit score median 0.53, minimum 0.09 (observed
+  0): years without any flowering are rare, so fruit stays near the fruit-loss curve's floor
+  (1 - max_effect) and can reach 0 only with both rust flower and fruit max_effect near 1. Sites
+  without deaths: share > 0 in 60 of 999 draws (observed 0.167). Populations extinct >= 0.15 in
+  12 draws (observed 0.23).
+- Canopy-dead threshold check (`canopy_threshold_check.csv`), 10 closest draws, 66 status
+  populations re-simulated: 0.9 reproduces the saved shares exactly; 0.95 gives the same shares
+  in all 10; 0.85 raises the share in 3 of 10 (e.g. 0.26 to 0.73). In most draws, sucker-only
+  populations come from mature stems dying, not from crowns counted dead. The threshold matters
+  little at 0.9-0.95.
+- Rejection step on the nearest 2% (20 draws, statistics scaled by their prior-draw sd): little
+  narrowing (best 90% intervals span ~55% of the prior: damage gain max_effect, median toward
+  the top). The accepted draws do not match the data (fruit 0.47, suckers 0.35, no sites
+  without deaths), so this is not a posterior.
+
+**T45. Test: more variable rust years (chance runs of good and bad years)** [done, 2026-12-10]
+User, 2026-12-10: populations "appear healthy for a while, and then a few years later are
+completely wiped ... one way I could make sense of this is if it is the effect of a couple or
+three chance good years or bad years". In the model, yearly pressure is Beta with concentration
+20 (anchor, from *M. nodosa*, notes C3): sd ~0.1 around 0.7, so nearly every year is middling and
+damage memory (T43) has no runs of bad years to turn into a delayed collapse. Diagnostic, no new
+model code and no values taken: the focused check (fit set + `damage_memory`, 300 draws, same
+parameter draws as `results/focused_t43/`) with concentration 5 (sd ~0.19), in two versions
+(user: "run the test with both versions"):
+- **site**: each site draws its own years (more spread between sites);
+- **shared**: one series of year quantiles per draw (2010-2020), mapped through each site's own
+  Beta (regional weather: shared timing, site-level means kept).
+Runner overrides only, in a scratch script; output `results/years_test/`. The anchor
+concentration is a shared landscape value calibrated on *M. nodosa*; any change from this test
+would apply to the *Rhodo-* survey fits only, and needs the user's decision. *R. psidioides*
+caveat: the focused_t43 baseline was scored before T44 (fruit, suckers).
+
+*R. rubescens* result (300 draws each, no failures; same parameter draws in all three runs):
+
+| Run | Share no deaths: median / 90% / max | S2 when S1 < 0.15: median / 90% / max | Draws with share none >= 0.45 and S2 >= 0.25 | Closest draw (Euclidean, 5 stats) |
+|---|---|---|---|---|
+| Baseline (conc 20) | 0.12 / 0.24 / 0.38 | 0.05 / 0.11 / 0.37 | 0 | 0.39 |
+| Site years (conc 5) | 0.12 / 0.24 / 0.40 | 0.05 / 0.11 / 0.26 | 0 | 0.40 |
+| Shared years (conc 5) | 0.12 / 0.24 / 0.45 | 0.05 / 0.11 / 0.28 | 0 | 0.41 |
+
+Observed: share none 0.595, S2 0.371. More variable years, per site or shared, leave the
+distributions unchanged. Shared years move a single draw's statistics by about +/-0.1
+(paired sd: S2 0.06, share none 0.07), but the two shifts are unrelated (correlation 0.02;
+both up by more than 0.05 in 10 of 300 draws), so a lucky series does not give quiet sites
+in 2014 and heavy deaths after. No draw gets near both observed values.
+Chance runs of years, at this level of variability, do not explain the *R. rubescens* pattern.
+
+*R. psidioides* result (300 draws each, no failures). The focused_t43 baseline was scored before
+T44, so the extinct-plus-suckers share is also compared with the 999-draw T44 prior run (all
+priors drawn):
+
+| Run | Share no deaths: median / 90% / max | Extinct + suckers: median / 90% / max | Fruit: min / median | Closest draw (7 stats) |
+|---|---|---|---|---|
+| Baseline focused_t43 (conc 20, pre-T44 scoring) | 0 / 0 / 0.06 | 0 / 0 / 0.36 | 0.05 / 0.54 | - |
+| T44 prior run (conc 20, 999 draws) | 0 / 0 / 0.17 | 0 / 0.03 / 0.89 | 0.09 / 0.53 | 0.46 |
+| Site years (conc 5) | 0 / 0 / 0.11 | 0 / 0 / 0.52 | 0.06 / 0.55 | 0.53 |
+| Shared years (conc 5) | 0 / 0 / 0.06 | 0 / 0 / 0.38 | 0.05 / 0.55 | 0.49 |
+
+Observed: share none 0.167, extinct + suckers 0.84 (0.23 + 0.61), fruit 0. The status
+populations hardly respond to the year series (paired sd shared - site: suckers 0.03,
+extinct 0.001): by 2018 they have had eight years of rust, and the year-to-year noise averages
+out. No draw comes within 0.3 of the observed values.
+
+**Conclusion (both species).** More variable rust years, whether they are drawn per site or
+shared, do not produce the field pattern of healthy-looking populations that collapse a few
+years later, or the spread between sites. Together with T43 (memory) and T44 (scoring), the
+remaining misfit is not in the timing of rust pressure. Recommendation, for the user's decision:
+- stop adding structure for this;
+- fit to the statistics the model can reach;
+- report the unexplained variation between sites as a finding.
+The anchor concentration stays at 20 (no change proposed).
+- Rust arrival spread between survey sites (`docs/design_rust_arrival_spread.md`): **declined
+  by the user 2026-12-09**. Rust arrives at every site in 2010: "probably not correct, but also
+  not far from correct ... not worth the complexity of more parameters". Carnegie et al. (2016)
+  put all sites at ~3-3.5 yr after establishment, consistent with this.
+- Canopy-dead threshold: discussed with the user 2026-12-09. Crown damage approaches its settled
+  level g / (g + r - r g) (gain g, recovery r) and reaches 1 only at gain 1, so a threshold of
+  exactly 1 would almost never be met and would undo the change. 0.9 stands in for "damage near
+  its ceiling"; it is reached when the gain is above ~0.8 (recovery 0.5) to ~0.9 (recovery 0.95).
+
+**T46. Background mortality among surveyed stems is too high (diagnostic)** [2026-12-10]
+Found while explaining T45: with rust off, the model's survey sites already show deaths that the
+field rules out. Method: 300 draws per species from the 1,000-draw prior runs (T43
+*R. rubescens*, T44 *R. psidioides*), 3 sites each, all rust hazards off (damage gain, direct
+rust hazard, resprout term). Deaths among surveyable stems (alive in 2009, age >= `min_age` at
+the 2014 survey) were tallied by recorded cause. Deaths from the "mortality" step were split by
+each stem's yearly hazards at its 2009 age. Scratch script; output `results/bgcause_<sp>.csv`.
+
+| | *R. rubescens* | *R. psidioides* |
+|---|---|---|
+| Stems dead by 2014, no rust: 10% / median / 90% | 0.03 / 0.075 / 0.16 | 0.15 / 0.23 / 0.38 |
+| Fire / rootstock deaths | ~0 / ~0 | ~0 / ~0 |
+| Yearly hazard share: juvenile decline / baseline (Weibull) / senescence | 0.66 / 0.15 / 0.19 | 0.57 / 0.30 / 0.14 |
+| Surveyed stems that are juveniles (median) | 8% | 25% |
+| Chance a 20-tree site has no background death (median / 90%) | 0.19 / 0.50 | 0 / 0.03 |
+| Field limit implied by the share of sites with no deaths (rust included) | <= ~0.6%/yr (0.595 of sites) | <= ~2.2%/yr (0.167 of sites) |
+
+Causes:
+1. **Juvenile decline** among surveyed saplings (older than `min_age`, not yet flowering).
+   This is most of the background hazard. It is larger when flowering starts later and when
+   juvenile decline lasts longer (Spearman with background deaths: `age_first_flower_mean`
+   0.32-0.35, `juv_decline_age_half_sat` 0.24-0.29).
+2. **Adult background death** from the priors:
+   - *R. psidioides*: `weibull_lambda` [10, 60], about 1.7-10%/yr;
+   - both species: senescence (`senescence_dose_response__half_sat` is the strongest single
+     correlate, -0.45 to -0.56).
+
+Consequences:
+- Sites with no deaths are nearly impossible, whatever the rust parameters.
+- For *R. psidioides*, background deaths take up about half of the observed 2014 mortality, so
+  a fit to 2014 leaves too little room for rust and no 2018 collapse (T45).
+- Rust variation between sites is drowned. One draw with `rust_site_sd` 2.6 had site pressures
+  0.08-0.97 but 2014 deaths of only 0.20-0.58.
+
+The earlier rust-off figures in the T45 discussion (13-44% dead) left the direct rust hazard on
+and are superseded by this table. Not yet decided (user): the observation model (which stems
+count as surveyed "trees > 0.5 m") and the priors on juvenile decline and adult lifespan. The
+*R. psidioides* tension: low adult death conflicts with the committee's generation length
+<= 20 yr, unless genets outlive stems.
+
+Decisions (user, 2026-12-10):
+1. **Survey rule**: a stem counts as a surveyed tree when it is past the juvenile stage
+   (age >= its own `age_first_flower`) at the survey, or at death if it died. That can be as
+   little as two years. Replaces `min_age` for stem selection (`runner/survey_sites.R`).
+   `min_age` (0.5 m) still decides whether a clump has a visible living stem.
+2. **Juvenile decline is a first-year process**: steep (Hill >= 4) and centred on 0.5 yr or a
+   little more. New priors, both *Rhodo-* species (CSV rows, YAMLs regenerated):
+   - `juv_decline_age_half_sat` [0.5, 1], was [1, 8];
+   - `juv_decline_age_hill` [4, 8], was [1, 4].
+   Recruits enter at age 0, so the canopy-density brake still acts in their first year. Side
+   effect: juvenile decline had been doing much of the density regulation. In the
+   *R. psidioides* smoke stand without rust (N0 400), plants alive at year 50 rose from 914
+   to 1,643. Recruitment's own saturation (`K_half`) still bounds the stand.
+3. **Adult mortality** may be lowered "a bit". The user rates monitoring data (under
+   fungicide) as more reliable than the lifespan guesses. The Olney rows give only crown
+   transparency (the number of trees dead in the trial is not reported), so those counts are
+   still to come from the user. Prior values are not changed yet.
+
+Check after 1 and 2 (same 300 draws, juvenile parameters redrawn from the new priors, rust off;
+`results/bgcause_t46_<sp>.csv`):
+
+| | *R. rubescens* before / after | *R. psidioides* before / after |
+|---|---|---|
+| Stems dead by 2014, no rust (median) | 0.081 / 0.055 | 0.237 / 0.191 |
+| Juvenile-decline yearly hazard (median) | 0.020 / 0.003 | 0.049 / 0.009 |
+| Chance a 20-tree site has no deaths (median / 90%) | 0.19 / 0.50 -> 0.32 / 0.67 | 0.00 / 0.03 -> 0.01 / 0.06 |
+| Draws within the field limit (4-yr dead <= 0.025 / 0.086) | 44 of 300 | 1 of 300 |
+
+What remains is adult death:
+- *R. rubescens*: baseline about 0.4%/yr and senescence about 0.7%/yr. Senescence half-age is
+  the strongest correlate (Spearman -0.66); the draws within the limit have a median of 163 yr
+  (prior [40, 200]).
+- *R. psidioides*: baseline about 2.7%/yr (`weibull_lambda` [10, 60]) and senescence about
+  1.5%/yr. The one draw within the limit has lambda 59 and no senescence.
+
+Candidate adult priors (rust-off check, same 300 draws, other priors as drawn; diagnostic only,
+CSV unchanged; `results/bgcause_cand<X>_<sp>.csv`). The user agrees mortality without rust is
+still likely too high. The field limits include rust deaths, so the true background must be
+below them. "Within limit" = draws with 4-yr background deaths at or below the limit.
+
+| Candidate | *R. rubescens* lifespan / senescence half-age (yr) | 4-yr dead median | Within limit (<= 0.025) | *R. psidioides* lifespan / senescence half-age (yr) | 4-yr dead median | Within limit (<= 0.086) |
+|---|---|---|---|---|---|---|
+| Current (after T46 1-2) | [40, 400] / [40, 200] | 0.055 | 44 / 300 | [10, 60] / [15, 60] | 0.19 | 1 / 300 |
+| A (widen) | [40, 400] / [60, 300] | 0.035 | 110 | [20, 150] / [30, 120] | 0.10 | 107 |
+| B (shift) | [150, 600] / [100, 300] | 0.020 | 182 | [50, 200] / [40, 120] | 0.080 | 170 |
+| C (*R. psidioides* only) | - | - | - | [50, 200] / [60, 150] | 0.069 | 233 |
+
+Under C, *R. psidioides* background is about 0.75%/yr baseline and 0.75%/yr senescence
+(the senescence curve with a low Hill exponent still acts on young stems). Proposed to the
+user: B for *R. rubescens*, C for *R. psidioides*. **Approved by the user 2026-12-10** and
+applied to the CSV (rows `weibull_lambda`, `senescence_dose_response__half_sat`; YAMLs
+regenerated):
+- *R. rubescens*: lifespan [150, 600], senescence half-age [100, 300];
+- *R. psidioides*: lifespan [50, 200], senescence half-age [60, 150].
+
+**Generation length: the expert view conflicts with the survey data (user, 2026-12-10).**
+1. *What we tried.* The first *R. psidioides* priors (2026-12-04, raised a little 2026-12-08)
+   followed the committee's view of a short-lived, fast-growing pioneer. That view gives a
+   generation length of up to 20 yr ("suspected to be up to 20 years", NSW TSSC 2018,
+   B. Makinson in litt.; row `generation_length`), and with it a short IUCN window. So the
+   priors set high adult death:
+   - lifespan 10-60 yr;
+   - senescence half-age 15-60 yr.
+   For *R. rubescens*, the earlier priors also allowed adult death that the surveys rule out,
+   although its committee generation length (>= 30-40 yr) was only a lower bound.
+2. *What the data say.* Surveyed adults barely die without rust: 17% of *R. psidioides* sites
+   and 60% of *R. rubescens* sites had no dead stem among 20 about four years after rust
+   arrived. That bounds background death at about 2.2%/yr and 0.6%/yr from all causes. With the
+   pioneer priors, *R. psidioides* lost 19% of surveyed stems in 4 yr without rust (median).
+   Only 1 of 300 draws met the bound. **The model could not satisfy the expert view of
+   generation length and the survey data together**, so the priors now follow the data.
+3. *A possible reconciliation (user's interpretation, not tested).* The pioneer view may come
+   from deaths with a different cause: **habitat change**. As the vegetation around a pioneer
+   develops (canopy closure, less disturbance), the plant is shaded out or outcompeted. Without
+   that change it could live much longer. If so:
+   - lower senescence is appropriate for stems in a stable habitat;
+   - the short lives seen in the field need an extrinsic driver acting on the wider vegetation
+     community.
+   Modelling community succession or habitat change is beyond the scope of this model. The
+   model's sites have a fixed habitat, so they carry intrinsic death only.
+4. *Consequences to report with the results.*
+   - The model's generation length for *R. psidioides* will likely exceed the committee's 20
+     yr, which lengthens the three-generation window. The fit reports it; where it differs from
+     20 yr, the IUCN results should state both, and why.
+   - Clonal persistence (genets outliving stems through root suckers) may partly reconcile the
+     two views. Still to check: how generation length is computed for a clonal species.
+   - The bound on background death comes from a fit target (sites with no deaths), so the
+     priors borrow from the data the fit uses. This only rules out impossible values; the fit
+     still places the value within the range.
+
+*Results: 1,000-draw prior runs with the T46 priors* (2026-12-10; `plant_ibm/results/prior_survey_t46/`,
+no draw failed). Compared with the T44 prior run:
+
+| Statistic | Observed | T44: median / max | T46: median / max | T46: draws > 0 |
+|---|---|---|---|---|
+| *R. rubescens* S1 share of sites with no deaths | 0.595 | - / ~0.40 | 0.167 / 0.81 | 60 draws >= 0.5 |
+| *R. rubescens* S2 deaths among survivors, draws with share none >= 0.45 | 0.371 | 90th pct 0.11 | max 0.11 (87 draws) | |
+| *R. psidioides* P1 mean dead 2014 | 0.435 | 0.331 / 0.99 | 0.153 / 0.97 | |
+| *R. psidioides* P1 share of sites with no deaths | 0.167 | 0 / 0.17 | 0.056 / 0.56 | 609 |
+| *R. psidioides* P1 share of heavy-loss sites | 0.222 | 0 / 0.94 | 0 / 0.94 | 36 (T44: 53) |
+| *R. psidioides* P2 populations reduced to suckers | 0.61 | 0 / 0.85 | 0 / 0.65 | 24 (T44: 148) |
+| *R. psidioides* P2 populations extinct | 0.23 | 0 / 0.49 | 0 / 0.29 | 3 (T44: 66) |
+| *R. psidioides* P4 fruit success | 0 | 0.53 | 0.53 (min ~0.15) | |
+
+- *R. rubescens*: lower background death removed the ceiling on sites without deaths, but the
+  conflict remains in another form. Draws reproduce few early deaths or the 2014-16 surge among
+  survivors, not both. The resurvey sites averaged 0.26 dead in 2014 (0.08 over all 42), so the
+  parked observation-model refinement (score S2 on simulated sites matched to that 2014 mortality;
+  docs/design_damage_memory.md section 6) is the next thing to test.
+- *R. psidioides*: the 2014 mortality is now more patchy (sites with no deaths are reachable), but
+  the 2018 collapse has nearly gone. In T44 part of the collapse came from background death, which
+  the surveys do not support. Every draw with a collapse (suckers > 0.2) has 2014 mortality of
+  0.41-0.97 and no site without deaths. Fruit success stays far above the observed 0 in every
+  draw, as in T44: a separate misfit.
+- **Generation length** (100 draws per species, no rust, 600 yr at N0 400, `compute_gen_time()`
+  over years 240-360: mean age of dead, simulation-born mothers at offspring birth):
+
+  | | All offspring (as A4 runs compute it) | Seedlings only |
+  |---|---|---|
+  | *R. rubescens* (10th / 50th / 90th pct) | 37 / 59 / 84 yr | 41 / 64 / 90 yr |
+  | *R. psidioides* | 21 / 32 / 46 yr | 26 / 38 / 50 yr |
+
+  *R. psidioides* exceeds the committee's 20 yr in about 90% of draws, as expected from the
+  conflict logged above. For clonal species `compute_gen_time()` counts suckers as offspring and
+  uses ramet age, not genet age; suckers come from younger mothers, so it gives the shorter value.
+  Which definition the A4 window should use for a clonal species is still open (IUCN uses the
+  age of parents of the current cohort; ramet versus genet age is not settled there).
+
+**T47. Flush escape years (diagnostic)** [2026-12-11]
+Carnegie et al. (2016, Olney trial) report that "occasionally, a new flush of leaves did not
+coincide with conditions optimal for disease, resulting in little infection and a cohort of
+leaves surviving to maturity". They found no effect of region (Köppen class, seasonal rainfall)
+on disease across survey sites. The user suggested that such escapes (an incomplete disease
+triangle from misaligned timing) could give the variation between sites. Quick test with existing
+settings, no model change: the yearly pressure Beta made U-shaped (concentration 1 instead of 20,
+same mean; 15% of years below 0.25 against none), each site drawing its own years. *R. rubescens*,
+200 draws over the T45 fit set, same seeds, T46 priors, against a paired baseline at 20
+(`plant_ibm/results/escape_test/`).
+
+| | Baseline (conc 20) | Escape years (conc 1) |
+|---|---|---|
+| Share none: median / max | 0.38 / 0.69 | 0.38 / 0.69 |
+| S2 among draws with share none >= 0.45: median / max | 0.021 / 0.12 | 0.021 / 0.11 |
+| Draws with share none >= 0.35 and S2 >= 0.2 | 1 | 0 |
+| Correlation of 2014 mortality and S2 across draws | 0.84 | 0.86 |
+
+No effect (paired median differences <= 0.02 on every statistic). Death risk follows the damage
+memory M, a running average over several years, so independent yearly luck averages out before it
+can separate sites; and the gain is saturating, so an escape year still gives some damage. Across
+draws the 2014 mortality and the later rise are set by the same parameters (r ~0.85): the model
+has no way to hold crowns heavily damaged for years before death. Matched resurvey scoring
+(T43) raised S2 from ~0.04 to ~0.11 only. Not pursued as a parameter.
+
+**T48. Consolidation of the Phase 5 calibration attempts; damage debt proposed** [2026-12-11]
+Asked by the user (2026-12-11): record every route tried since the first prior run, take the
+ones that did not help out of the working model, and make the case for cumulative damage.
+
+*What was tried, and where it stands* (both *Rhodo-* species unless stated):
+
+| Entry | What | Why | Result | In the model now |
+|---|---|---|---|---|
+| T40 | Morris screening of the survey statistics | Find the informative parameters | Rust-damage terms lead; fit set chosen | Runner kept |
+| T41 | Survey unit = clump, dead only when the whole plant is dead | Clonal species are surveyed as plants | Small effect; kept as the correct unit | Kept |
+| T41 | Lifespan priors raised (lambda) | Background death too high | Partly; superseded by T46 | Superseded by T46 |
+| T42 | 1,000 prior draws per species | Prior-predictive check | No draw fits; field mortality accelerates, model plateaus | Runner kept |
+| T42 | Rust ramp (`rust_ramp_years` 3, 6; existing T18 setting) | Slower start | Lowers early and late deaths alike | Not used (setting predates Phase 5) |
+| T42-T43 | Resurvey scored on simulated sites matched to the 2014 mortality of the five Table 10 sites | They were hard-hit sites (0.26 dead vs 0.08) | S2 from ~0.04 to ~0.11; does not close the gap | Not built (scratch only) |
+| T43 | Damage memory: death risk from a running average M of damage | Death risk building with the duration of damage | Delays deaths but cannot raise risk above the settled level; little change | **Removed 2026-12-11** (code, schema, CSV rows, tests) |
+| T44 | Fruit as "any mature fruit seen" (`fruit_any`) | Field record | Median 1.0; unrealistic | Replaced the same day by `fruit_score` |
+| T44 | `fruit_score` (years without flowering = 0); canopy-dead rule for "reduced to suckers" (D >= 0.9) | Match the field definitions | Little change to the fit; correct scoring | Kept |
+| T44 | Rust arrival spread between sites (design note) | Sites not yet affected in 2014 | Declined by the user (rust reached the range within about a year) | Never built |
+| T45 | More variable rust years (concentration 5, per site or shared) | Runs of good and bad years | No improvement | Scratch only |
+| T46 | Survey counts stems past the juvenile stage; juvenile decline a first-year process; lower adult background death (lifespan and senescence priors) | Background death alone exceeded the field limits | Fixed: sites without deaths now reachable | Kept |
+| T46 | Generation-length conflict (*R. psidioides* > 20 yr in ~90% of draws) | Consequence of T46 | Logged; habitat-change interpretation, outside scope | Open (for reporting) |
+| T47 | Flush escape years (U-shaped yearly pressure, concentration 1) | Carnegie et al.: flushes that miss conducive weather | No effect | Scratch only |
+
+*What has been learned*
+- Background death was a real error (T46) and is fixed.
+- The remaining misfit is one conflict, the same in both species: the field shows crowns heavily
+  damaged for years with few deaths, most sites without deaths early, and then decline nearly
+  everywhere. The model cannot give both the low early and the high later mortality; across draws
+  they are correlated at 0.85 (T47).
+- Changes to pressure (ramp, variance, escapes) and to scoring do not break this, because the
+  death risk depends on the settled damage level, which decides whether a plant dies. Spared
+  sites stay spared.
+
+*Proposal* (`docs/design_damage_debt.md`; built as an optional switch, T49): death risk from
+accumulated damage above a tolerance, C <- max(0, C + D - theta), risk min(1, C / K). Settled damage
+then decides when a plant dies, not whether. Two parameters replace four (the damage-to-death curve
+and memory). A toy model (not the IBM) fits the 2014 mortality, the share of sites without deaths
+and the later deaths at hard-hit sites together at a moderate site spread, where the level-based
+risk falls short even at extreme spreads.
+
+*Housekeeping:* memory's design note is kept as a record (status updated). The full test suite
+passes after the removal (`plant_ibm/results/tests_t48.log`). `lit/` (published papers, local
+reading copies) is git-ignored.
+
+**T49. Damage debt built as an optional switch, off by default** [built, 2026-12-11]
+Approved by the user 2026-12-11, with conditions (design note section 0):
+- "In a way I am tempted not to add complexity": the current form already comes fairly close in
+  the toy check, so the debt must not become part of every species' model. **The important thing
+  is a ready parameterisation that gives exactly the model we have now**: `damage_debt` unset or
+  `none` (the default) runs nothing, adds no column and draws no random numbers; tested identical
+  death for death. *M. nodosa* and all species files stay off.
+- Tolerance and reserve can be fitted only where exclusion data exist (for *R. rubescens*, the
+  Olney fungicide trial); "we will rarely have that luxury", so for most species it stays off.
+- Purpose: to illustrate, where the data exist, what understanding cumulative impact adds (runs
+  with and without the debt).
+- Recorded alongside: the toy values the user cited for the current form (sites without deaths
+  0.52, later deaths 0.25-0.30) needed very large site differences (sd 2-3), and in the full IBM
+  the current form reached later deaths of at most 0.12 among draws with many sites without
+  deaths (T43, T47).
+
+Built: schema `damage_debt` (`none` | `accumulate`; not off/on, which YAML reads as booleans),
+`damage_tolerance` [0, 1] and `damage_reserve` (required only when on); `R/mortality.R`
+(`has_damage_debt()`, `rust_debt_hazard()`, debt updated after damage in
+`update_rust_damage()`, risk min(1, C / reserve) added to the union in `nominate_deaths()`);
+plant column `rust_debt` (new plants 0, kept through fire); census `mean_debt`; refused outside
+damage mode. The existing damage-level risk stays in the union; to use the debt alone its
+`max_effect` is set to 0. Tests: `test-damage-debt.R`.
+
+[superseded by T50] Olney is held out as validation (T35). Fitting tolerance and reserve to it, as the
+user's point implies, would reverse that decision for *R. rubescens*. Priors for the two
+parameters (suggested [0.2, 0.8] and [0.5, 6] damage-years) are not yet set.
+
+**T50. Olney fitted for the damage debt; priors; paired check with and without debt** [done, 2026-12-11: stop rule met]
+[decision, 2026-12-11, user] Fit to Olney if it identifies tolerance and reserve better than the
+surveys do; otherwise keep it as validation. If Olney is fitted, the range-wide decline in the
+HAVPlot data becomes the validation. Priors as suggested, "as a start": `damage_tolerance`
+uniform [0.2, 0.8], `damage_reserve` uniform [0.5, 6] damage-years.
+
+Check of identifiability (rough toy, not the IBM; `scratchpad ident.R`, not kept): the debt risk
+with the plant-level spread of damage, a grid over the two priors, Olney's untreated damage path
+(D 0.50, 0.75, 0.82, 0.90 at the ends of model years 2010-13, from the transparency series at
+baseline 0.32) against stand mortality 0.53, and the surveys' mean path (D rising to ~0.65) with a
+site spread against 2014 mortality 0.08.
+- Olney alone fits along a ridge: theta 0.2 with K ~6, theta 0.5 with K 2.4-3.6, theta 0.7 with K
+  0.75-1.1. It fixes the rate (D - theta) / K at one damage level, not theta and K apart.
+- The surveys' 2014 mortality alone fits along another ridge (theta 0.55 with K 4.5-6 to theta 0.75
+  with K 0.5-1.4), at a lower damage level.
+- The two ridges cross (theta ~0.68-0.75, K ~0.5-1.25): only the two damage levels together
+  separate tolerance from reserve. Olney adds what the surveys cannot: damage measured on the same
+  trees whose deaths are counted, at a known start of rust, and at a higher damage than the
+  survey mean.
+Conclusion: Olney is fitted for *R. rubescens* (reverses T35's hold-out for this species; T35's
+caveat that the priors already drew on Olney stands). Fitted: the untreated arm (transparency Aug
+2014, 0.93), the treated arm (Aug 2013, 0.30-0.34) and the stand's mortality (Table 2 Olney SF 1,
+0.533, scored as a survey site). Not fitted: the partially treated arm, whose six-month lag an
+annual step cannot show (T35); it stays a check. Validation moves to the range-wide decline
+(HAVPlot), not yet in the repo.
+Toy caveats: the crossing lies near the top of the tolerance prior, close to typical damage, as
+design note section 7 warned; and the toy's resurvey deaths stay low (S2 <= 0.17), because it has
+no hard-hit resurvey sites. Only the IBM check below decides.
+
+Paired focused check (diagnostic; `scratchpad debt_check.R`; `results/focused_t50/{debt,level}`):
+300 draws each over the fit set (damage gain max and half-saturation, recovery, site sd,
+senescence max, age at first flowering, R_max) plus either tolerance and reserve (debt alone,
+level curve max_effect 0) or the three level-curve terms (the current model). Each draw adds the
+Olney statistics: one Olney site effect at the nearest site-table cell (120913), stand mortality
+over 3 seeds, trial arms over 2 replicates (trees aged 3-15 yr, as T35). Stop rule as in the
+design note, section 8.
+
+Result (2026-12-11, 300 draws each, none failed). **Stop rule met**: the debt does not improve the
+fit, and no priors were widened.
+
+| | Current model | With debt | Observed |
+|---|---|---|---|
+| Draws with 2014 dead < 0.12 and share without deaths > 0.45 | 63 | 84 | |
+| Their S2, max (90th percentile) | 0.17 (0.05) | 0.17 (0.05) | 0.371 |
+| Correlation of S1 mean dead and S2 over draws | 0.92 | 0.92 (interim) | |
+| Draws within 50% (relative) of every statistic | 0 | 0 | |
+| Draws matching Olney (stand dead > 0.35, untreated transparency > 0.85) | 49 | 52 | |
+| Highest share of sites without deaths among those | 0.19 | 0.31 | 0.595 |
+
+Tolerance and reserve among the 30 closest debt draws (interim, 269 draws): 0.62 (10-90%
+0.41-0.75) and 2.6 damage-years (1.1-5.0).
+
+Why (diagnostics, no values taken; `scratchpad trace50.R`, `rescore50.R`, `cause50.R`):
+- No bug found. Damage, then debt, then death run in that order; the debt alone gives a rising
+  death rate among survivors (an average site: 4, 7, 12, 14, 17, 19, 22, 25% a year).
+- Not the scoring. Re-scoring the 6 closest debt draws per site: resurvey sites matched to the
+  Table 10 sites' 2014 mortality give S2 <= 0.15; stems instead of clumps change little.
+- The cause: **in the model, sites hardly differ in crown damage.** The site effect shifts the
+  logit of a pressure bounded by 1, and damage gain saturates, so site effects of -1, 0 and +1
+  give settled damage of 0.60, 0.70 and 0.73, with an sd of 0.02 between plants within a site.
+  Any death rule driven by damage (level or debt) then treats all sites alike: when damage is
+  high enough for the observed crowns, every site dies; when many sites are spared, damage is low
+  everywhere (one traced draw: D ~0.3, tolerance 0.64, debt 0) and the few hard-hit sites are
+  fire or chance, which do not continue. Matching Olney (heavy damage, half dead at a site of
+  ordinary modelled pressure) therefore means few spared sites (table).
+- The toy (above, and design note section 4) put the site spread directly on damage (D ~0.4-0.85
+  across sites), three to four times wider than the IBM produces. That made the case for the debt
+  look stronger than it is (an error in the toy, not in the model).
+- The field data show the same uniform damage (mean transparency 0.763, SE 0.008; 79% of trees
+  above 0.60) with site mortality from 0 to 73%. The variation between sites is in how plants
+  respond to damage, not in how much damage they get, and the model puts all site variation into
+  rust pressure.
+[open, user] Proposal, not built: let the tolerance vary between sites (one parameter, its spread),
+in place of or beside the pressure site effect. Needs a design note and approval (rule 7).
+
+**T51. Damage debt removed; site tolerance proposed** [done / proposed, 2026-12-11]
+[decision, 2026-12-11, user] "For simplicity": document the debt and its result, and remove it from
+the working code. Removed: the `damage_debt`, `damage_tolerance` and `damage_reserve` schema fields;
+`has_damage_debt()`, `rust_debt_hazard()` and the debt lines in `R/mortality.R`, `R/simulate.R`,
+`R/census.R`, `R/clonal.R` and `R/recruitment.R`; `test-damage-debt.R`. No species file had
+used it. Code, tests and the T50 diagnostic scripts are archived locally, outside the tracked tree;
+the record is `docs/design_damage_debt.md` (sections 0-9) and T49-T50. `required_when` in the
+loader predates the debt and stays. Full test suite passes after removal (exit 0; with the
+*M. nodosa* regression references).
+Kept from the debt work: the diagnosis (T50) that modelled sites hardly differ in crown damage,
+while field sites differ greatly in deaths at uniformly high damage; and the decision to fit Olney
+for *R. rubescens*, with the HAVPlot range-wide decline as validation.
+
+[proposed] `docs/design_site_tolerance.md`. Sites differ in how lethal a given damage is: a
+persistent site effect u ~ N(0, `damage_tolerance_site_sd`) shifts the logit of the damage-to-death
+curve's half-saturation point. It is idealised rather than mechanistic, standing for site stress
+(water, soil, exposure; the user's analogy is Phytophthora, and both species are "susceptible to
+drought and frost", Carnegie et al. 2016). One parameter, prior [0, 2], and runner-only. Stage 2,
+only if the resurvey still fails: a yearly stress shift shared by all sites (one parameter).
+Waiting for approval (rule 7).
+
+**T52. Site tolerance, stage 1, built; focused check** [built, checked, 2026-12-11]
+[decision, 2026-12-11, user] "approved, please build stage 1 and run the check"
+(`docs/design_site_tolerance.md`). The user's framing: sites differ in the probability of death at
+a given rust damage. As for Phytophthora, plants can carry heavy infection through benign
+conditions but not through stressful ones. Idealised, not mechanistic.
+Built:
+- schema `damage_tolerance_site_sd` (species layer, optional, default 0);
+- `runner/site_params.R` `draw_damage_tolerance_effect()` and `apply_damage_tolerance_effect()`:
+  u ~ N(0, sd) shifts the logit of `damage_mortality_dose_response$half_sat`. It is drawn after
+  the rust site effect, so existing streams are unchanged; with sd 0 there is no draw; refused
+  outside damage mode;
+- called in `survey_site_params()` and `range_ensemble.R`. Recorded as `damage_tolerance_z` (site
+  info; a range-ensemble column only when drawn). `pegg_sites.R` (*M. nodosa*, instant mode) is
+  untouched;
+- CSV rows for both *Rhodo-* species: prior [0, 2], value 1 (centre), with evidence-map links; YAML
+  regenerated. *M. nodosa* does not set it, so its runs are unchanged;
+- tests `test-site-tolerance.R`.
+Check (diagnostic; `scratchpad tol_check.R`; `results/focused_t52/tol`): 300 draws over the T50 fit
+set (current damage curve) plus `damage_tolerance_site_sd`, with the same draw seed as T50. Fitted
+to the surveys plus Olney (one rust and one tolerance draw shared by the trial and the stand). S2 is
+scored both on random open sites and on sites matched to the Table 10 sites' 2014 mortality. The
+baseline is the T50 "current model" arm.
+
+Result (2026-12-11, 300 draws, none failed; full test suite passes, exit 0). Stop rule **not** met:
+draws now combine spared sites, hard-hit sites and Olney.
+
+| | Current model (T50) | Site tolerance | Observed |
+|---|---|---|---|
+| Draws matching Olney (stand dead > 0.35, untreated transparency > 0.85) | 49 | 52 | |
+| Highest share of sites without deaths among those | 0.19 | **0.52** | 0.595 |
+| Draws within 50% (relative) of every statistic except S2 | 0 | 4 | |
+| Draws with 2014 dead < 0.12 and share without deaths > 0.45 | 63 | 35 | |
+| Their S2, max (90th percentile) | 0.17 (0.05) | 0.12 (0.05) | 0.371 |
+| Their S2 on matched sites, max | - | 0.23 | 0.371 |
+| Correlation of S1 mean dead and S2 over draws | 0.92 | 0.83 | |
+
+Examples of draws matching Olney: share without deaths 0.52, at least 20% dead at 0.19 of sites,
+Olney stand 0.75, S2 0.09 (matched 0.30), mean transparency 0.59 (draw 188); 0.52 / 0.10 / 0.90 /
+0.03 (matched 0.19) / 0.62 (draw 197).
+Among the 30 closest draws, `damage_tolerance_site_sd` has a median of 1.43 (10-90%: 0.20-1.89),
+in the upper part of its [0, 2] prior, and `rust_site_sd` a median of 2.24 (0.21-2.80).
+Remaining misfits:
+1. **S2.** The resurvey deaths stay low on random sites (at most about 0.14 in the close draws)
+   and reach 0.2-0.3 on matched sites. As the design note predicted, a constant rate per site
+   cannot give Bongil Bongil or Tallebudgera 2. This is what stage 2 (stressful years) is for.
+2. **Mean transparency.** The close draws give 0.58-0.73 against 0.763. Draws reach many spared
+   sites partly through lower damage.
+3. The site tolerance sd leans to the top of its prior. Not widened (stop rule); for the user.
+
+**T53. Site tolerance, stage 2 (stressful years), built, switchable** [built, checked, turned off 2026-12-12]
+Before deciding, the user asked whether stage 1 alone was close enough, and was wary of adding a
+parameter "just to hit one data point". Checks on the T52 draws (`scratchpad ppc52.R`):
+- the observed S2 (0.371, the mean of 5 sites x 20 trees) is uncertain: resampling sites and trees
+  gives a 90% range of 0.20-0.56;
+- the 30 draws closest on every other statistic give S2 medians of 0.05 (random sites) and 0.12
+  (matched), at most 0.30 and 0.33. None reaches 0.371, so the gap is systematic, about half the
+  observed rate;
+- matched S2 levels off at about 0.16-0.17 once the tolerance sd is above 0.5, so widening the
+  tolerance prior would not close it. At sd 2 the site thresholds already span about 0.07-0.99;
+- S2 and the transparency misfit are unrelated over the close draws (correlation 0.04).
+S2 is the only target on the ongoing death rate, which the projections extrapolate. Without stage 2
+spared sites stay spared, which biases projections towards less decline.
+[decision, 2026-12-11, user] "ok, go ahead an add stage 2... leave the capacity to turn it off...
+we will see if it is necessary or not necessary to hit the marks in the havplot 2 data later". So
+stage 2 is built and fitted, with `damage_tolerance_year_sd = 0` turning it off. Whether it is
+needed is to be judged against the HAVPlot decline. The tolerance site prior stays [0, 2].
+Built (`docs/design_site_tolerance.md` section 3.2):
+- schema `damage_tolerance_year_sd` (species layer, optional, default 0);
+- model core, `R/mortality.R`: `rust_damage_hazard(D, params, t)` shifts the logit of
+  `damage_mortality_dose_response$half_sat` by v_t from `params$damage_tolerance_year_series`
+  (named by model year), through `damage_tolerance_year_shift()`. There is no shift when the series
+  is absent or before rust, and an error for a missing post-rust year. `nominate_deaths()` passes
+  t. Without a series the hazard is unchanged, so *M. nodosa* and the references are unchanged;
+- `runner/site_params.R` `draw_damage_tolerance_years(p, years)` (v_t ~ N(0, sd); no draw, NULL,
+  when sd is 0; refused outside damage mode) and `apply_damage_tolerance_years()`;
+- survey runner: `survey_tolerance_years()` draws one series per simulated survey (seed
+  master_seed + 77777, years 2010-2030) and gives it to every site and status population.
+  `simulate_survey()` returns it as `tolerance_years`;
+- range ensemble: each run is a single population, so each run draws its own series from rust
+  arrival to `year_end`. Assumption: the weather correlation between populations is not
+  represented (the runs are independent replicates);
+- CSV rows for both *Rhodo-* species: prior [0, 1.5], value 0.75 (midpoint), with evidence-map
+  links to the per-site and other-site mortality tables. YAML and gaps regenerated;
+- tests in `test-site-tolerance.R`: off means no draw and the same hazard; the shift applies in
+  its year only and not before rust; a missing year is an error; a stressful year kills more that
+  year; one series per survey. Full suite passes (exit 0).
+Check (`scratchpad tolyr_check.R`; `results/focused_t53/tolyr`): as T52 plus
+`damage_tolerance_year_sd` [0, 1.5]. Same draw seed, so the first 11 parameters of each draw match
+T52 and the arms are paired. The survey sites and Olney share the draw's series. The output adds the
+mean v over 2010-13 and over 2014-15.
+
+Result (2026-12-12, 300 draws, none failed; `scratchpad tolyr_an.R`). "Closest 30" means the 30
+draws nearest on every statistic except S2.
+
+| | Stage 1 (T52) | Stage 2 | Observed |
+|---|---|---|---|
+| Draws matching Olney | 52 | 66 | |
+| Highest share of sites without deaths among those | 0.52 | 0.43 | 0.595 |
+| Draws within 50% of every statistic except S2 / of all | 4 / 0 | 1 / 0 | |
+| Draws within 30% of all | 0 | 0 | |
+| Closest 30: S2 random, median (max) | 0.05 (0.30) | 0.05 (0.76) | 0.371 |
+| Closest 30: S2 matched, median (max) | 0.12 (0.33) | 0.12 (0.88) | 0.371 |
+| Closest 30: share with S2 matched >= observed | 0 | 0.10 | |
+| Closest 30: mean transparency, median | 0.64 | 0.67 | 0.763 |
+| Correlation of S1 mean dead and S2 | 0.83 | 0.60 | |
+
+Reading:
+- Stage 2 can produce the resurvey deaths, but only in draws whose 2014-15 years happen to be
+  stressful. Over the closest 30, matched S2 correlates -0.61 with the mean v over 2014-15. The
+  typical draw (median) is unchanged.
+- `damage_tolerance_year_sd` is not identified: in the closest 30 its median is 0.70 (10-90%:
+  0.19-1.39), almost the prior. The data constrain the particular years, not the spread.
+- It costs some of the stage 1 gain: bad years before 2014 also kill at spared sites, so the
+  highest share without deaths among the draws matching Olney falls from 0.52 to 0.43.
+- The site sd is unchanged (median 1.33, 10-90% 0.22-1.89).
+- Correction (2026-12-12): the first version of this table gave 3 / 1 for stage 2 and 1 draw within
+  50% of all statistics for stage 1. The analysis script divided the errors by the observed values
+  recycled along rows instead of columns. Recomputed (`scratchpad within_fix.R`); the T50 and T52
+  counts were unaffected.
+So the fit explains the resurvey by inferring that 2014-15 were stressful years. That is
+testable against observed weather. Kept switchable (user's decision); the HAVPlot decline is still
+to judge it.
+The 2015-16 El Nino (one of the strongest on record) fell in the resurvey interval, but its effect
+on coastal NSW and SE Queensland was mixed. Only local weather records could test the link.
+[decision, 2026-12-12, user] "still a bit concerned about fitting statistical distributions, etc,
+around one event... feels about as useful to ascribe it to unexplained variation as to some
+anomalous weather years... I think our working version of the model should be Stage 1, with Stage 2
+turned off... Lets move to Rhodomyrtus psidioides... we can revisit stage 2 if both species require
+it to explain results". So the working model is stage 1 only. `damage_tolerance_year_sd` is 0 for
+both *Rhodo-* species: a fixed value (model_choice) citing this entry, not a prior. The code and
+tests stay, and the prior for any later test is [0, 1.5]. The S2 misfit of *R. rubescens* is
+carried as unexplained variation (a known bias towards less decline, see above).
+
+**T54. Site tolerance, stage 1, for *R. psidioides*: focused check** [checked, 2026-12-12]
+Following T53 (working model is stage 1 only) and `docs/design_site_tolerance.md` section 6. The
+*R. psidioides* problem mirrors that of *R. rubescens*. In 2014 mortality was high on average but
+uneven (mean 0.435; no deaths at 0.17 of the 18 sites; at least 90% dead at 0.22). By 2018, 61% of
+66 populations had been reduced to suckers and 23% were extinct or not found. In the T46 prior run
+every draw with a collapse (suckers > 0.2) had 2014 mortality of 0.41-0.97 and no site without
+deaths. The question is whether site tolerance lets spared sites and collapsing populations occur
+together.
+Check (`scratchpad rp_tol_check.R`; `results/focused_t54/{level,tol}`): two paired arms of 300
+draws, seed 20261212. Fit set as in T52: damage gain half_sat and max_effect, `rust_site_sd`,
+senescence max_effect, `damage_recovery`, `age_first_flower_mean`, `R_max`, and the damage-to-death
+half_sat, hill and max_effect. Arm "level" has `damage_tolerance_site_sd` fixed at 0; arm "tol"
+adds it with prior [0, 2]. Stage 2 is off in both. Scored with `survey_stats()` (P1-P4). There is no
+Olney trial for this species. The fruit misfit (P4, observed 0) is a separate, known issue (T46).
+
+Result (2026-12-12, 300 + 300 draws, none failed; `scratchpad rp_an*.R`):
+
+| | Observed | No tolerance: median / max | Tolerance: median / max |
+|---|---|---|---|
+| P1 mean dead 2014 | 0.435 | 0.14 / 0.87 | 0.23 / 0.79 |
+| P1 share of sites without deaths | 0.167 | 0.06 / 0.50 | 0.06 / 0.50 |
+| P1 share of sites at least 90% dead | 0.222 | 0 / 0.61 | 0 / 0.56 |
+| P2 populations reduced to suckers 2018 | 0.61 | 0 / 0.24 | 0 / 0.45 |
+| P2 populations extinct or not found 2018 | 0.23 | 0 in every draw | 0 in every draw |
+| P3 mean transparency | 0.949 | 0.68 / 0.98 | 0.70 / 0.97 |
+| P4 fruit success | 0 | 0.23 / 0.42 | 0.23 / 0.41 |
+| Draws within 50% of P1 and P3 (within 30%) | | 1 (0) | 13 (1) |
+| Their P2 suckers, max | | 0.02 | 0.29 |
+
+- Tolerance helps the 2014 pattern. It adds heavy-loss sites (paired mean +0.05 in the tail share)
+  without losing spared ones, and 13 draws against 1 come within 50% of every 2014 statistic and
+  transparency. Among the 30 closest, the tolerance sd has median 1.01 (10-90%: 0.20-1.69), inside
+  the prior.
+- Neither arm reaches the 2018 collapse. No draw loses a population (observed 0.23), and suckers
+  stay at most 0.45 (observed 0.61). The five draws with suckers > 0.3 all have high 2014 mortality
+  (0.56-0.72), and only one has spared sites.
+- So site tolerance is consistent with both species, but the *R. psidioides* collapse is a
+  separate gap. Extinction needs rootstock death, and no clonal or rootstock parameter was in this
+  fit set (copied from *R. rubescens*). The field category "extinct or not found" may also include
+  populations that were not relocated.
+- Correction to the interim report: its worst-error ranking used the faulty division noted in T53.
+  The counts here are recomputed.
+
+**T55. *R. psidioides*: rootstock and sucker parameters added to the fit set** [checked, 2026-12-13]
+[decision, 2026-12-13, user] "yes, go ahead with the rootstock check". T54 reached no extinction
+in any draw. Extinction of a clonal population needs its rootstocks to die, and none of the
+clonal parameters were fitted in T54. This check changes only the fit set, not the model
+structure.
+Check (`scratchpad rp_root_check.R`; `results/focused_t55/root`): 300 draws, the T54 "tol" set (site
+tolerance on, stage 2 off) plus `rootstock_hazard_no_canopy` [0.05, 0.5], `sucker_rate` [0, 0.1],
+`sucker_rate_rootstock` [0.1, 2] and `sucker_pulse` [0, 2] (YAML priors, T29). Same seed as T54, so
+the first 11 parameters of each draw match T54 "tol" and the two are paired.
+
+Result (2026-12-13, 300 draws, none failed; pairing confirmed; `scratchpad rp_root_an*.R`):
+
+| | Observed | T54 tol | T55 (plus rootstock and suckers) |
+|---|---|---|---|
+| Draws with any population extinct | | 0 | 5 (max 0.045) |
+| Populations extinct or not found, max | 0.23 | 0 | 0.045 |
+| Populations reduced to suckers, max | 0.61 | 0.45 | 0.42 |
+| Draws with suckers + extinct > 0.5 | | 0 | 0 |
+| Draws within 50% of P1 and P3 | | 13 | 11 |
+| Their suckers + extinct, max | | 0.29 | 0.15 |
+
+- The four clonal parameters do not move the collapse. Their correlations with suckers plus extinct
+  are -0.09 to 0.04, and with extinct alone 0.13 for the rootstock hazard. The damage terms matter
+  more (site tolerance sd 0.29, damage-death half_sat -0.22, gain max_effect 0.14).
+- The binding constraint is the canopy status, not rootstock death. Even in draws with mean
+  transparency above 0.94 (6 draws), the median share reduced to suckers is 0.08 (max 0.30). A
+  population counts as reduced to suckers only when no mature stem has crown damage below 0.9
+  (T44). In the model, settled damage stays below 0.9 unless the yearly gain is about 0.9 nearly
+  every year (fixed point D = g / (1 - (1 - r)(1 - g))). Candidate reason, not yet checked: sucker
+  stems mature quickly (age at first flowering, prior [2, 8]) and carry lower damage than the old
+  crowns, so a population keeps "mature stems with canopy".
+Diagnostic (2026-12-13, user: "yes, run the diagnostic"; `scratchpad rp_canopy_diag*.R`). It
+re-ran the 66 status populations of 8 T55 draws with their exact seeds, and the reproduced shares
+match the stored ones. Findings:
+- The candidate reason is wrong. 86-98% of the stems that keep a population out of "reduced to
+  suckers" are stems from before rust, not new suckers.
+- In 3 of the 4 draws examined closely (19, 49, 161), nearly every surviving mature stem keeps its
+  canopy in 2017 (share with damage < 0.9: median 1.00; mean damage 0.47-0.87). This includes
+  draws whose 2014 mean transparency is 0.97. That high transparency comes from dead stems (scored
+  1); the survivors are not stripped. Survivors have slightly lower microsite susceptibility
+  (0.78 against 0.82).
+- Only in draw 291 does damage sit at the threshold (mean 0.89). There the any-stem rule matters:
+  it gives 0.30 reduced to suckers, while a rule of "fewer than half of the mature stems with a
+  canopy" would give 0.61.
+- In the field, about 82% of trees surveyed in 2014 had transparency above 90%, counting dead
+  trees as 100% (`mean_crown_transparency` row). With about 44% dead, about two thirds of the
+  living trees were above 90%. In the model the survivors settle below 0.9, at a fixed point set
+  by the yearly gain and recovery, and stems in low-susceptibility microsites escape.
+So the main gap is that living crowns are not stripped enough. The any-stem scoring rule adds to it
+only where damage is near the threshold. The share of trees above 90% transparency (0.82) is
+recorded but not yet used as a target.
+
+**T56. Share of bare crowns as a target; the species kept parallel** [checked, 2026-12-13]
+[decision, 2026-12-13, user] "run option 1... any detailed fiddling with suckers feels a bit
+trivial... it would be gaining a model fit, but to a biological phenomenon that counts little
+towards conservation, as we suspect these suckers will not last... so I am not too concerned with
+fitting the model to sucker numbers (save for confusion about what is a dead versus live
+individual, etc)". Then, after an outline of the differences between the two species, the user
+said to go ahead on that basis: "the diffs mainly reflect slightly different available data, which
+seems highly appropriate". The model should stay as general and simple as possible.
+The differences, for the record:
+- structure: the same, except the rust anchor mode (*R. rubescens* sdm, the default; *R.
+  psidioides* constant, because there is no climate predictor of infection, Fensham et al. 2020);
+- priors: the same 64 keys. Six ranges differ, all set by the user: background lifespan, senescence
+  half_sat, R_max, founder genets, sucker rates and rootstock hazard;
+- targets: whatever each species has. *R. rubescens* has 42 sites in 2014, the 2014-16 resurvey
+  and Olney. *R. psidioides* has 18 sites in 2014, the 2018 status of 66 populations and fruit. The
+  heavy-loss cuts differ (20% and 90%).
+Changes:
+- New calibration-target rows: `share_trees_transparency_over_90` 0.82 (*R. psidioides*) and
+  `share_trees_transparency_over_60` 0.79 (*R. rubescens*), both from Carnegie et al. (2016), dead
+  trees scored 100%, approximate. `survey_stats()` adds `P3_share_over_90` and `S3_share_over_60`
+  over the sampled clumps (dead = 1). Tests added. For *R. rubescens* the statistic is scored from
+  now on, and parallel scoring is the reason for adding it.
+- The *R. psidioides* fit set is the same as for *R. rubescens* (the 11 parameters of T52/T54).
+  Sucker and rootstock parameters stay at their prior values (T55: no effect). The suckers and
+  extinct shares are kept only as a loose check on what counts as alive, not as fit targets.
+Check (`scratchpad rp_t56_check.R`; `results/focused_t56/tol`): the T54 "tol" arm with the same
+seed, so the same draws, re-run to score the new statistic.
+Result (300 draws, none failed; the P1 statistics reproduce T54 exactly):
+
+| | observed | simulated median | 90% | max |
+|---|---|---|---|---|
+| share of trees above 90% transparency (dead = 1) | 0.82 | 0.23 | 0.57 | 0.99 |
+
+- Draws within 50% of all five fit statistics (P1 x3, mean transparency, share above 90%): 1
+  (13 without the new statistic); within 30%: 0. The best draw has 0.43 above 90%, against 0.82.
+- **The share above 90% is the share dead.** Correlation with P1 mean dead 0.993; the two are equal
+  in most draws. Living plants almost never reach 90% transparency: the damage-to-death curve kills
+  a plant before its crown gets that bare. In the field, with 0.435 dead in 2014, mean transparency
+  0.949 means living trees average about 91%, and the share above 90% means about two thirds of
+  living trees are above 90%.
+- Only 13 draws have more than 5% of living trees above 90%. All have a very low gain half_sat
+  (0.06-0.18, so damage saturates fast) and most a high death threshold (half_sat 0.85-0.89).
+  The same draws kill at every site: share of sites without deaths 0 (observed 0.167). Across the 46
+  draws with gain half_sat < 0.2: mean dead 0.45, share none 0.04, mean transparency 0.85.
+- Reading: in the current model a plant can be alive or bare, rarely both. The field shows many
+  plants that are both. The fit set cannot supply it within the priors. Stop rule: reported, priors
+  not widened. Suckers + extinct in the 30 closest: median 0.02, max 0.41 (loose check only).
+
+**T57. Bare living crowns: field definitions checked; misfit accepted** [decision, 2026-12-13]
+[decision, 2026-12-13, user] Check the field definitions behind the T56 misfit (option 3), make
+careful notes, then accept the misfit for now (option 2): no new structure.
+What Carnegie et al. (2016) measured (Methods and Results, re-read 2026-12-13):
+- At each site, the 20 trees nearest a central point, excluding individuals under about 0.5 m;
+  surveyed January-October 2014, about 3-3.5 years after rust established.
+- Crown transparency after Schomaker et al. (2007). "Dead trees were classed as 100 % crown
+  transparency"; such trees "might produce epicormic growth or re-shoot, but ... this foliage
+  subsequently became infected and died". So a dead stem with epicormic or basal shoots was scored
+  dead and 100%, not alive.
+- *R. psidioides*: mean transparency 94.88% (SE 0.53), 82% of trees above 90%, normal transparency
+  about 25-35%. Overall 57% of the 297 trees were dead (pooled over trees), while the mean of the 18
+  site percentages (Table 4) is 0.435. Per-site n is not reported: the heavily killed sites had more
+  trees. Transparency was not correlated with any other variable for this species.
+- *R. rubescens*: 76.29% (SE 0.81), 79% above 60%, 12% of 669 trees dead.
+What this means for the scoring:
+1. **The transparency statistics are pooled over trees; the model pools over sites with equal n.**
+   The field pool contains 57% dead trees, the model's about P1 mean dead (target 0.435). Removing
+   the dead from both sides, the field's *living* trees have mean transparency about 0.88 and about
+   58% of them are above 90% (not two thirds, as estimated in T55-T56 from the site mean).
+2. **Recomputed on living trees only (T56 draws):** the model's living mean transparency has median
+   0.61 (90% 0.74); the share of living trees above 90% has median 0 (95% 0.04). Among the 13 draws
+   within 50% of all three P1 statistics: living mean 0.48-0.66, living share above 90% at most
+   0.004. So the misfit survives the weighting correction: smaller than T56 suggested, but large.
+3. **The model's sucker scoring is, if anything, generous.** A clump counts as alive if any stem of
+   at least 0.5 m is alive, including suckers started after rust, and its transparency is the mean
+   of its surveyed (pre-rust, mature) stems, dead = 1. The field would score a dead stem with live
+   epicormic shoots as dead. The model can therefore put a living clump above 90%, but rarely does:
+   the bare-crowned stems themselves die first.
+4. Baseline transparency 0.32 is inside the reported healthy range for both species (25-35%).
+Conclusion: the definitions do not explain the misfit. Living *R. psidioides* in 2014 carried crowns
+that the model's damage-to-death curve kills: plants persisted for a while with almost no crown.
+**Accepted as a known misfit (user, 2026-12-13):** the share above 90% stays recorded as a
+calibration target, but is not used in the fit; the fit statistics for *R. psidioides* are P1
+(x3) and P3 mean transparency, with P2 as a loose check. Option 1 of T56 (death depending on how
+long a crown has been bare) stays on the list, for both species, if a later check needs it. If the
+transparency statistics are used again, score them on living trees only, or reweight the model's
+sites to the field's tree-pooled dead share (0.57), so that site weighting does not enter.
+
+**T58. Taking stock: lagged pulse and site spread; the debt reopened with site tolerance** [built, 2026-12-14; checked]
+[decision, 2026-12-14, user] "the model is underpredicting canopy thinning in both species. It is
+also underpredicting death. There are two reasons. first, death comes in a bigger pulse than we
+expected, following a lag. And second, there is heterogeneity across space in death." An
+independent range-wide data source (private; not described here) corroborates the decline that the
+survey targets S2 and the 2018 status describe, which the current model under-predicts. "previously
+i felt like we were overfitting to one episodic pulse of deaths... but [these data] change this...
+we have been influenced by this. it is no longer a 'validation'... it is helpful corroboration,
+though I still think it might be best not to fit to it explicitly... I am happy to proceed with
+damage debt." The user asked whether site variation could be put into the debt parameters, drawn
+from a distribution, rather than kept as a separate mechanism.
+Consequences:
+- The range-wide data are no longer a validation for these two species. They were seen before any
+  parameters were frozen, and they shaped this structural choice. They are kept as corroboration:
+  not fitted, compared after the fit, and reported as seen beforehand.
+- The T50 objection to the debt (fitting one episodic pulse) is withdrawn.
+Proposal (`docs/design_damage_debt.md` section 10; awaiting approval): the debt with its tolerance
+varying between sites (logit-normal, the stage 1 site draw routed to the debt's threshold), the
+level curve off; one mechanism with 10 fitted parameters instead of 11. Stage 1 alone (T52) gives a
+constant death rate per site; the debt alone (T50) gives the lag but not the site spread.
+[decision, 2026-12-14, user] "approved, both species, theta up to 0.9, fit extinct share".
+Built:
+- The debt code restored from `internal/archive/debt_2026-12-11` (schema, `R/mortality.R`,
+  `simulate.R`, `census.R`, `clonal.R`, `recruitment.R`; unchanged from T49).
+- `apply_damage_tolerance_effect()`: with `damage_debt: accumulate` the site draw u shifts the
+  logit of `damage_tolerance`; otherwise the level curve's half_sat, as in T52. Stage 2 refuses
+  to run with the debt on (defined on the level curve only; it is off anyway, T53).
+- CSV rows for both species: `damage_debt` accumulate (model_choice), `damage_tolerance` PRIOR
+  [0.2, 0.9], `damage_reserve` PRIOR [0.5, 6]; `damage_mortality_dose_response` max_effect 0
+  (model_choice), half_sat and hill kept but inactive; the site sd row re-described. Evidence-map
+  links for the two new fields. YAML and gaps regenerated.
+- Tests: `test-damage-debt.R` restored (the "no species file switches it on" test now checks that
+  both *Rhodo-* species do and *M. nodosa* does not), plus routing tests and a stressed-site test.
+  Full suite passes.
+- Fit statistics: *R. rubescens* S1 x3, S2, S3 mean, Olney x3 (as T52); *R. psidioides* P1 x3,
+  P3 mean and P2 extinct share (now fitted); suckers and the share above 90% (living trees only,
+  T57) as checks.
+Check (`scratchpad debt_rr_check.R`, `debt_rp_check.R`; `results/focused_t58/{rr,rp}`): 300
+draws each over the 10-parameter fit set, the same seeds as T52 and T56, so the unchanged keys
+match those runs draw for draw only where the key order agrees (not relied on). Compared with the
+stage-1 runs T52 (*R. rubescens*) and T56 (*R. psidioides*). Stop rule as in the design note.
+Results, *R. rubescens* (300 draws, none failed):
+- Draws within 50% of all 8 statistics: 1 (T52: 0); within 30%: 0 (T52: 0).
+- Draws with few 2014 deaths (mean dead < 0.12 and share of sites without deaths > 0.45): 61 (T52:
+  35). Their S2 maximum is 0.32 and 90% quantile 0.13 (T52: 0.12 and 0.05); observed 0.37. The debt
+  makes a later pulse possible, but too rarely and too small. S1 dead and S2 still correlate at 0.80
+  across draws (T52: 0.83).
+- Among draws within 0.2 of the Olney stand mortality, the share of sites without deaths reaches
+  0.55 (T52: 0.45); observed 0.60.
+- Best draw (worst relative error 0.37): S1 dead 0.07, share none 0.43, share tail 0.10, S2 0.24,
+  transparency 0.60, Olney stand 0.34, untreated 0.82, treated 0.38.
+- 30 closest draws, 10/50/90%: tolerance 0.44/0.61/0.85, reserve 1.9/3.2/5.7, tolerance site sd
+  0.46/1.17/1.90; none crowd a prior edge. Mean transparency stays low (best draws 0.53-0.75;
+  observed 0.76), as in every check since T52.
+Stop rule: a better fit than T52, not a full one, and no prior edge reached. Go on to the waves
+(T59), with no prior widened.
+Results, *R. psidioides*: see T60 (the extinct share as first computed was 0 in every draw, a
+definition error).
+
+**T59. Calibration in waves: history matching, then one rejection ABC** [built, 2026-12-14; wave 2 running]
+[decision, 2026-12-14, user] "plan a wave 2... iterate towards the best space with successive
+ABCs... in general, I dislike SMC... it is potentially the perfect method, but in application, I
+have always found it incredibly clunky". Interim T58 (*R. rubescens*, 239 draws): the pairs of
+observed features occur together in some draws, the triples rarely (4 loose matches); mean
+transparency and the share of sites without deaths correlate at -0.7 across draws; the near-misses
+lie inside the priors. Prior rejection at 100,000 draws would take about 100 days on 7 cores.
+Plan (`docs/design_calibration_waves.md`): per wave, GAM emulators of each fitted statistic,
+implausibility cut at 3, uniform sampling of the kept region, 1,000 simulations; stop when the
+region stops shrinking; final rejection ABC with regression adjustment in the kept region
+(valid because the priors are uniform), with boundary, coverage and posterior predictive checks.
+Wave 1 is the T58 check. No priors changed.
+[decision, 2026-12-14, user] "yes, defaults are fine, build it" (cut-off 3, discrepancy 0.1 logit,
+waves of 1,000, final 5,000).
+Built:
+- `runner/fit_survey.R`: the fit set (`FIT_KEYS`, the 10 parameters of T58), the fitted statistics
+  with their observed values and field sd (`fit_targets()`), and the simulator `fit_survey_run()`
+  (the survey; for *R. rubescens* also S2 on matched sites and the Olney trial, moved from the T58
+  scratch script unchanged). Field sd: site means, sd of the per-site values over sqrt(sites);
+  site shares and the 2018 status, binomial over sites or populations; mean transparency, binomial
+  over sites; Olney stand, binomial over 20 trees; Olney arms, assumed 0.03 (untreated) and 0.02
+  (treated). The simulated statistics already carry the survey's sampling noise, so adding the
+  field sd counts it twice: conservative, on purpose.
+- `runner/abc_waves.R`: GAM emulators (`mgcv`, REML; a smooth per parameter plus three tensor
+  interactions), implausibility, the cut (rank 2 in wave 2, 1 after), the region rebuilt from
+  saved cuts, uniform sampling (200,000 candidates), a 90/10 hold-out check of the emulators, the
+  final `abc::abc` (loclinear, parameters on the logit of their prior range) and a coverage check.
+- `run_prior_survey()` takes `units`, `offset`, `seed_step` and `run_fn`; the defaults leave
+  earlier runs unchanged (tested). Waves use draw numbers after those of earlier waves and survey
+  seeds base + 250000 + i x 2e5, which never equal a wave-1 seed (base + i x 1e6).
+- Tests (`test-abc-waves.R`): the formula, the region rebuilt exactly from a saved cut, a toy where
+  two waves shrink the region and keep the truth, the units option, the fit set-up. Full suite
+  passes.
+Wave 1 = the T58 draws (*R. psidioides*: T60 rescore), in `results/abc_waves/<slug>/wave1/`.
+Wave 2 cut (emulators on the 300 wave-1 draws):
+- *R. rubescens*: emulator R^2 0.87 (S1 dead), 0.70 (share none), 0.81 (tail), 0.59 (S2), 0.87
+  (transparency), 0.29 / 0.39 / 0.25 (Olney stand / untreated / treated). Residual sd on the logit
+  scale (the model's own noise per draw) 0.2-1.7, larger than the field tau (0.14-0.47) for most
+  statistics. Hold-out standardised errors have sd 0.6-0.9 (the emulators' error bars are, if
+  anything, too wide) and almost none beyond 3. Kept share of the prior: 0.81 (rank 2).
+- *R. psidioides*: kept share 0.63 (rank 2).
+- Probe (not used; scratchpad `wave_probe.R`): with rank 1 the kept shares would be 0.63 (*R.
+  rubescens*) and 0.14 (*R. psidioides*). The emulators' residuals are strongly correlated across
+  statistics (the three Olney statistics 0.6-0.9; S1 dead with transparency 0.73; *R. psidioides*
+  P1 dead with transparency 0.86), so one-at-a-time cuts waste information. A multivariate
+  implausibility (the residual correlation applied to the summed variances, chi-squared cut-off at
+  99.5%) would keep 0.23 and 0.17. Not adopted: a change to the approved rule; put to the user.
+[decision, 2026-12-14, user] "yes, use the joint score from wave 3". Built: `wave_cut_joint()`,
+`wave_resid_cor()`, `wave_implausibility_joint()`. Score e' V^-1 e, e the emulators' predictions
+minus the observed values (logit), V = D C D + diag(se^2 + tau^2), with C the correlation of the
+emulators' residuals over the training draws (draws with every statistic; forced positive
+definite) and D = diag(sigma). The model's own noise is taken as correlated between statistics;
+the emulator and field terms as independent. Cut at the chi-squared 99.5% quantile (8 statistics:
+21.95; 5: 16.75). Wave 2 keeps its rule (second-largest I at most 3); a region intersects every
+wave's cut. Tests: the formula, and that with no correlation the score equals the sum of the
+squared one-at-a-time scores.
+Wave 2 done for *R. rubescens* (1,000 draws, none failed): within 50% of all 8 statistics 0
+(wave 1: 1 of 300); within 75%, 21 (wave 1: 6); best worst relative error 0.51 (wave 1: 0.37).
+Wave 3 cut (*R. rubescens*, joint, emulators on 1,300 draws): kept share 0.56 (wave 2: 0.81; the
+probe on 300 draws had suggested 0.23, with the correlation applied to every variance term). 827
+of the 1,300 earlier draws lie inside. Emulator R^2 0.83 / 0.57 / 0.74 (S1), 0.50 (S2), 0.89
+(transparency), 0.25 / 0.35 / 0.23 (Olney); hold-out standardised errors now have sd about 1.0-1.1
+(well calibrated). Only the tolerance narrows (unit-scale 10% quantile 0.30). Reading: the
+model's own noise per draw (sigma up to 1.5 on the logit scale; S2 1.17, Olney stand 1.55)
+dominates both the emulator error and the field tau, so the observed statistics are plausible
+over much of the prior. This is the design note's stop signal (section 3: model noise, not
+samples, limits what the data say), reached early.
+*R. psidioides* wave 2 cut: kept share 0.64; emulator R^2 0.78 (P1 dead), 0.32 (share none), 0.63
+(tail), 0.82 (transparency), 0.59 (extinct).
+*R. psidioides* wave 2 done (1,000 draws, none failed): within 50% of all 5 statistics 12 (wave
+1: 1 of 300); within 75%, 57 (wave 1: 10); best worst relative error 0.33. The extinct share is
+above 0 in 37% of draws (90% quantile 0.14; observed 0.23).
+*R. psidioides* wave 3 cut (joint, 1,300 draws): kept share 0.24 (wave 2: 0.64); 428 of the 1,300
+earlier draws inside. Emulator R^2 0.80 (P1 dead), 0.31 (share none), 0.70 (tail), 0.83
+(transparency), 0.68 (extinct); hold-out standardised errors sd 0.9-1.15. Kept region on the unit
+scale, 10/50/90%: reserve 0.03/0.16/0.52 (values about 0.67/1.4/3.4; prior [0.5, 6]), tolerance
+0.07/0.36/0.77, site sd 0.22/0.66/0.94, gain half-sat 0.06/0.32/0.79. The reserve presses on the
+lower edge of its prior (T58 had flagged it); to be checked at the final step (boundary check),
+not widened now (stop rule).
+*R. rubescens* wave 3 done (1,000 draws, none failed): within 50% of all 8 statistics 1; within
+75%, 22; best worst relative error 0.46. Across the wave-3 draws the kept region still misses three
+statistics systematically: S2 median 0.10 (90% quantile 0.34; observed 0.37), Olney stand median
+0.04 (90% 0.44; observed 0.53), Olney untreated 90% 0.85 (observed 0.93). They pass the cut only
+because the model's noise in them is large (sigma 1.17, 1.47, 0.78 on the logit scale).
+Wave 4 cut (dry run, 2,300 draws): kept share 0.49 against 0.56 at wave 3, a 12% shrink. Stop rule
+(design note section 3, under 20%): no wave 4 simulated; the final 5,000 draws sampled uniformly
+in the wave-4 region (`results/abc_waves/r_rubescens/final/`; 4 cores while *R. psidioides* wave 3
+runs). The posterior predictive check must show whether the accepted draws reach S2 and the Olney
+stand, or only approach them.
+
+**T60. The 2018 extinct share counts only visible stems** [fixed, 2026-12-14]
+The T58 *R. psidioides* check gave a simulated extinct share (P2) of 0 in all 300 draws, even in
+draws where every surveyed tree died. Cause: `survey_stats()` called a population extinct when it
+had no living plant (`n_alive == 0`), counting seedlings and new sprouts of any size. A diagnostic
+(the 8 highest-mortality T58 draws, 20 status populations each) found tens to hundreds of
+living plants under 3 years old in every population, so none was ever extinct. Counted as visible
+stems (age >= `SURVEY$min_age`, standing for 0.5 m, as for the site survey: T36, T46), 31% of
+those populations had none; observed 23%. A field survey in 2018 would not find a population
+of seedlings only.
+Fix: `simulate_status_population()` adds `n_visible`; P2 extinct = no visible stem; suckers =
+visible stems but none with a canopy (T44, otherwise unchanged). Tests updated (a population
+of seedlings only counts as extinct). This is a correction of the statistic's definition, not a
+change to the model. The T58 draws are rescored by re-running only their status populations with
+the same seeds (`results/focused_t58/rp/p2_rescored_T60.csv`; the old sucker share is reproduced
+as a check).
+Rescored (82 min on 7 cores; the old sucker share reproduced exactly in all 300 draws;
+`results/focused_t58/rp/prior_draws_T60.csv`): the extinct share now has median 0 and mean 0.02,
+with a maximum of 0.98, and correlates with P1 dead at 0.56.
+Results, *R. psidioides* T58 (rescored):
+- Within 50% of all 5 fitted statistics: 1 draw (T56, 4 statistics: 0). Within 50% of P1 alone:
+  6 (T56: 13).
+- Best draw (worst relative error 0.28): P1 dead 0.53, share none 0.17, share tail 0.22,
+  transparency 0.80 (observed 0.95), extinct 0.17 (observed 0.23); suckers 0.18 (check; observed 0.61).
+- 30 closest, 10/50/90%: tolerance 0.27/0.40/0.70, reserve 0.65/1.44/2.46, tolerance site sd
+  0.59/1.43/1.87. The best 10 draws have site sd 0.6-1.9 (7 of them above 1.5; prior [0, 2]) and
+  reserve 0.5-2.3 (prior [0.5, 6]): both lean towards a prior edge. Not widened (stop rule); to be
+  watched in the waves' boundary check.
+- Mean transparency stays low (best draws 0.65-0.88), as in T56; the suckers share stays far
+  below the field (T44 check).
+
+**T61. Wrap-up: a mortality-only fit for the projections; gaps reported, not modelled** [decided, 2026-12-17]
+Stock-take (`results/abc_waves/`; the user paused both runs on 2026-12-15): after three waves the
+fit still misses, for both species, the same pattern. In the field, plants carry nearly bare crowns
+for years with few deaths, then die in a later pulse that is uneven between sites. In the model,
+damage settles within about two years, and the same high damage that thins crowns fills the debt,
+so thin-crowned plants and dying plants are the same plants. Independent range-wide data (private)
+are used as corroboration only (not fitted).
+Diagnostic: a steeper death risk from the debt [scratch only; not model code]. Death risk
+max * C^n / (C^n + C50^n) (Hill) in place of min(1, C / reserve), with the other fitted parameters
+frozen at the 10 best wave draws of *R. rubescens*, and the 100-year pre-rust spin-up cached
+(the debt is 0 before rust, so the spin-up does not depend on the rule; the control reproduced the
+original draw exactly). On the draws' own seeds the best Hill settings looked much better than the
+current rule (best rms relative error over 6 mortality and crown statistics 0.19 against 0.29). On
+fresh seeds (7 draws x 25 settings, n 2-8, C50 0.05-0.5, max 0.5-1) the gain vanished: no setting
+reached S2 >= 0.3 on average (best 0.25), lower C50 raised 2014 deaths without raising S2, and the
+same draws under the current rule fitted far worse than on their own seeds (2014 dead 0.14, S2
+0.07, Olney stand 0.07). So (1) the best wave draws were partly the luckiest seeds; (2) the shape of
+the per-plant curve does not make the pulse: the debt grows at very different rates between sites
+(site tolerance, site rust effect), so a sharp threshold kills fast sites before 2014 and slow sites
+after 2016, and the pulse is smeared out. A pulse that is synchronous across sites needs something
+shared between sites (hypotheses: a shared environmental trigger such as the 2015-16 drought; the
+timing of rust arrival). Not built.
+Decisions (user, 2026-12-17):
+- The aim is the best projection of mature individuals for IUCN Criterion A (as *M. nodosa*), plus
+  a report of the knowledge gaps the model has exposed, with hypotheses and a research programme.
+- Fit only the statistics about numbers of plants: *R. rubescens* S1 x 3, S2, Olney stand;
+  *R. psidioides* P1 x 3, P2 extinct. Crown statistics (S3, P3, Olney transparency arms) and the
+  sucker share are dropped from the fit and kept as checks. This removes the crown-versus-death
+  conflict; damage becomes a hidden driver of death, and the damage parameters are weakly identified.
+- No new simulation for the fit: ABC on the draws the waves already ran (`runner/fit_mortality.R`).
+  The paused runs (*R. rubescens* final 76/5,000, *R. psidioides* wave 3 174/1,000) are abandoned;
+  their finished draws are used.
+- The range-wide data stay corroboration only and stay out of the repo.
+- The model cannot make the lagged pulse, so the fitted projections are expected to understate the
+  decline; they will be reported as a lower bound, beside a precautionary pulse scenario (design
+  note first).
+Method (`runner/fit_mortality.R`): waves 2 on sampled uniformly inside regions cut with all
+statistics, crowns included, so the pooled draws are not a prior sample. Each draw gets the
+importance weight 1/q(x), q the mixture of the sampling stages, q(x) = sum_s (n_s/N) 1[x in R_s]/v_s,
+regions rebuilt from the saved cuts and v_s the recorded kept shares. Then rejection (nearest 10%,
+statistics on the logit scale scaled by their MAD, Epanechnikov kernel x importance weight) and a
+weighted local-linear adjustment of logit-transformed parameters within the prior bounds. Tests:
+`tests/testthat/test-fit-mortality.R`.
+Results (`results/abc_mortality/<slug>/summary.txt`):
+- *R. rubescens*: 2,375 draws (300/1,000/1,000/76 by stage), importance ESS 1,079; 238 accepted,
+  posterior ESS 160. Accepted draws' own statistics, weighted median (10-90%) against the field:
+  S1 dead 0.14 (0.07-0.23; 0.08), share none 0.36 (0.29-0.50; 0.60), tail 0.24 (0.12-0.38; 0.14),
+  S2 0.15 (0.03-0.35; 0.37), Olney stand 0.43 (0.27-0.67; 0.53). Share none and S2 are still missed:
+  the lag-then-pulse, as above.
+- *R. psidioides*: 1,474 draws (300/1,000/174), importance ESS 659; 148 accepted, posterior ESS 115.
+  P1 dead 0.43 (0.30-0.61; 0.435), share none 0.11 (0.06-0.17; 0.17), tail 0.28 (0.17-0.44; 0.22),
+  extinct 0.17 (0.08-0.32; 0.23): a fair fit. The reserve sits at the lower edge of its prior
+  (unit-scale median 0.06; posterior 0.56-1.41 against prior [0.5, 6]), as flagged in T58 and T59;
+  not widened (stop rule); reported.
+- Posterior predictive check with fresh seeds (50 draws resampled by weight, one new seed each,
+  seed 20261217; `results/abc_mortality/<slug>/check.txt`), median (10-90%) against the field:
+  - *R. rubescens*: S1 dead 0.08 (0.04-0.16; 0.08), share none 0.45 (0.31-0.57; 0.60), tail 0.12
+    (0.02-0.24; 0.14) fit; S2 0.03 (0.01-0.23; 0.37) and Olney stand 0.04 (0.02-0.18; 0.53) do not.
+    The accepted draws' S2 and Olney values were largely the luck of their seeds. The posterior
+    reproduces 2014 and almost none of the later deaths, so projections from it will understate
+    decline badly for this species.
+  - *R. psidioides*: P1 dead 0.54 (0.36-0.66; 0.435), share none 0.06 (0-0.17; 0.17), tail 0.42
+    (0.22-0.56; 0.22), extinct 0.24 (0.11-0.35; 0.23). Usable: mortality slightly high and more
+    uneven between sites than observed; the extinct share matches.
+*R. rubescens* refit on the 2016 state (user, 2026-12-17: the last survey word at a site should
+count most). The v1 fit missed the 2016 loss because three of its five statistics describe the
+2014 snapshot (few dead, many spared sites), which selects draws that cannot make the later deaths.
+New derived statistic: cumulative loss of surveyed trees by the 2016 resurvey,
+cum_dead_2016 = 1 - (1 - S1 dead)(1 - S2); field 1 - (1 - 0.081)(1 - 0.371) = 0.42. 21% of the
+wave draws (2,300) lie in 0.32-0.52, reaching it with about 22% dead by 2014.
+- v2: weights on the squared distance terms cum_dead_2016 2, Olney stand 1, the three 2014
+  statistics 0.5 each. Fresh-seed check: cum_dead_2016 0.13 (0.06-0.35): still held down by 2014.
+- v3 (adopted): cum_dead_2016 (weight 2) and Olney stand (1) only; the 2014 statistics kept as
+  checks. Fresh-seed check (50 draws): cum_dead_2016 0.44 (0.28-0.59; 0.42), within 50% in 92% of
+  draws; S2 0.23 (0.04-0.42; 0.37); Olney stand 0.06 (0.02-0.62; 0.53; bimodal, set by the one draw
+  of the Olney site's effects). The cost: deaths come early and evenly, S1 dead 0.25 (0.15-0.35;
+  0.08), share none 0.25 (0.16-0.36; 0.60), tail 0.44 (0.28-0.60; 0.14). For a Criterion A window of
+  decades the loss by 2016 matters more than its timing within 2010-16; the missing timing and
+  spatial pattern (lag, pulse, spared sites) is reported as a gap.
+  `results/abc_mortality/r_rubescens/` (v1, v2 kept in subfolders).
+Projection plan: both species by the model posterior (v3 for *R. rubescens*), through the
+range-wide ensemble with joint posterior draws, generation length inferred per run as for
+*M. nodosa* (user, 2026-12-17). For *R. rubescens*, scenarios from the field rates after 2016
+(losses stop; rate slowing; rate constant) as a sensitivity check on the post-2016 part, where the
+model runs on its own rate.
+Projection runs (`runner/range_posterior.R`; `run_range_ensemble(..., param_draws = list(),
+posterior = load_posterior(...))`, `runner/range_ensemble.R`): each run draws a cell by abundance
+weight (its fire regime and rust pressure, as *M. nodosa*), then one joint posterior row by weight.
+Benchmark, 2 runs each at full stand size (N0 10,000): *R. rubescens* about 9.5 min per run,
+T_g 56-59 yr, decline 99.6-100%; *R. psidioides* about 4 min per run, T_g 35-38 yr, decline 100%.
+The *R. psidioides* T_g is well above the ~15 yr expected (T26, T33), so its 1810-1910 gen-time
+window failed the T11 check (>= 3 T_g); run setting changed to the *R. rubescens* windows (spin-up
+1300, gen-time window 1660-1910; `rust_species_params.csv`). 100 runs per species launched
+(`results/range_post/<slug>/`). In the model the debt keeps building under persistent damage, so
+decline does not level off; the post-2016 part of the projection is not constrained by data.
+*R. psidioides* result (2026-12-17): 92 of 100 runs collected (one worker process died without
+returning; its 8 runs are missing, not failed fits). Category shares CR 76%, EN 12%, VU 3%,
+LC/NT 9%; median A4 decline 99.6% (10-90%: 44-100%); T_g median 36 yr (10-90%: 32-48);
+all windows pass the T11 check. NSW 61 runs (CR 79%), Qld 31 runs (CR 71%).
+Low-decline runs (2026-12-17): the 8 LC/NT runs are core-range cells (lon ~153, lat -27.8 to
+-30.6), all at the constant pressure 0.70; their pressure was cut to 0.01-0.14 by the persistent
+random site effect (z -2.7 to -5.7; rust_site_sd posterior median ~2). Decline tracks the site
+draw (Spearman 0.53), not the cell's SDM value (0.14). A range run is one population with one
+site draw, so a persistent site effect fitted to between-site spread in the surveys makes the
+whole species a lucky stand, and extrapolates spared stands indefinitely. User 2026-12-17: such
+persistent refuges are not seen over the longer record; try no between-site variation.
+Zero-spread fit (`fit_mortality.R --nosite 0.75`): ABC on the existing draws with both site
+spreads < 0.75 (rr 211, rp 110 draws), spreads then set to 0. Fresh-seed checks (50 draws):
+*R. rubescens* (fitted cum16, Olney) cum16 0.44 (10-90%: 0.28-0.75; field 0.42), Olney 0.25
+(0.14-0.45; field 0.53) -- fitted statistics hold (Olney better than with spread, 0.06); the
+unfitted 2014 site spread is lost (share none 0 vs 0.60). *R. psidioides* fails: mean dead 0.11
+(field 0.44), share tail 0, share extinct 0 (field 0.23) -- extinct and surviving populations in
+the same survey need sites to differ. Decision pending (user): rr range projection relaunched with
+the zero-spread posterior (`results/range_post_nosite/`); rp needs a non-persistent form of site
+variation (episodic sparing proposed by the user: jumps to a sparing maximum at some frequency,
+relaxing with a half-life drawn around 3 yr; design note to follow).
+Mean-only fits (user 2026-12-17: fit plant numbers on the mean, both species, for generality):
+`fit_mortality.R --nosite 0.75 --stats <stat>` with *R. psidioides* on P1_mean_dead only (accepted
+draws 0.42 vs field 0.435) and *R. rubescens* on cum_dead_2016 only (0.36 vs 0.42). Fresh-seed
+checks (50 draws): *R. psidioides* mean dead 0.44 (10-90%: 0.21-0.54; field 0.435), but share none
+0, share tail 0, share extinct 0 (field 0.17, 0.22, 0.23); *R. rubescens* cum16 0.34 (0.12-0.49;
+field 0.42), Olney 0.18 (field 0.53). For *R. rubescens* the zero-spread fit on cum16 + Olney fits
+both better (0.44, 0.25) and stays the zero-spread choice. A look at the private range-wide data
+(scratchpad only, corroboration) follows.
+Zero-spread *R. rubescens* range projection (cum16 + Olney fit, 100 runs): CR 97%, EN 3%, median
+decline 100%.
+Episodic sparing built (`docs/design_episodic_sparing.md`, approved by the user 2026-12-17): new
+fields `sparing_rate` (prior [0, 0.5], fitted), `sparing_floor` 0.1, `sparing_half_life` 3 yr,
+`sparing_half_life_sd` 0.5 (assumptions; CSV rows for both species, schema defaults 0 / no
+sparing). The runner draws a per-site multiplier series (`draw_sparing_series()`,
+`runner/site_params.R`, 20-yr burn-in from the stationary state) for survey sites, the Olney site
+and range runs; the simulator multiplies the year's rust pressure by it (`rust_sparing_series`,
+`R/simulate.R`; also the mean pressure in `rust_resprout_delay()`). Rate 0 draws nothing, so all
+earlier runs are unchanged. Tests: `test-episodic-sparing.R`. Fit: `runner/fit_sparing.R`, 300
+draws uniform on the priors of the 8 fitted parameters plus `sparing_rate`, site spreads fixed at
+0; ABC (tol 0.15) on *R. rubescens* cum_dead_2016 (weight 2), Olney, S1_share_none and on *R.
+psidioides* P1 mean dead, share none, share tail, share extinct; fresh-seed checks (50 draws);
+then range projections (`results/range_post_sparing/`).
+Sparing fits (2026-12-18, 300 draws each, 45 accepted). *R. psidioides* (ESS 20): sparing_rate
+0.38 (10-90%: 0.29-0.47), a new spell every 2-3 yr, so sites are partly spared most of the time
+(mean pressure about a third of the unspared value, offset by stronger damage terms). Fresh-seed
+check (50 draws): mean dead 0.51 (0.33-0.74; field 0.435), share tail 0.25 (0.06-0.51; field
+0.22), share extinct 0.06 (0-0.24; field 0.23), share none 0 (0-0.11; field 0.17). First fit to
+give heavily hit, extinct and surviving populations in the same survey without persistent site
+effects; extinct and spared shares still low. Range projection run on it. *R. rubescens* (ESS 33):
+sparing_rate 0.32 (0.12-0.48); check cum16 0.25 (0.09-0.67; field 0.42), Olney 0.055 (field
+0.53), share none 0.33 (field 0.60): the gain in spared sites costs the fitted means, worse than
+the zero-spread fit (0.44, 0.25). Not projected; 300 more draws (301-600, same sequence) and a
+refit before projecting; first fit kept in `results/abc_sparing/r_rubescens/first300/`.
+*R. psidioides* sparing range projection (`results/range_post_sparing/r_psidioides`, 89 of 100
+runs; one worker died, 11 runs to be filled by a rerun): CR 96.6%, EN 3.4%, no VU or LC/NT;
+median decline 99.8%, lowest 79%. The lucky-stand LC/NT runs of the persistent-spread fit are gone.
+*R. rubescens* 600-draw refit (90 accepted, ESS 65): sparing_rate 0.36 (0.20-0.48); accepted
+draws' own statistics still short of the field (cum16 0.32, Olney 0.23, share none 0.24), so the
+trade-off between spared sites and the means holds with more draws. Its first check reused the
+cached check runs of the 300-draw fit (the runner skips draws already on disk); rerun with fresh
+runs: cum16 0.28 (0.10-0.52; field 0.42), Olney 0.057 (0.02-0.32; field 0.53), share none 0.36
+(0.16-0.52; field 0.60). Sparing improves the spared-site share but under-predicts mortality, so the
+zero-spread fit (cum16 + Olney) stays the *R. rubescens* choice; its sparing projection is run as a
+comparison only (it should understate decline).
+*R. rubescens* sparing range projection (comparison, 100 runs): CR 80%, EN 14%, VU 6%, no LC/NT;
+median decline 92%, lowest 36%. The runs below 80% decline have ordinary sparing states (mean state
+0.26-0.73 against a median 0.35), so the milder outcome comes from the weaker fitted mortality, not
+from sites escaping.
+Sensitivity runs queued (user 2026-12-18), *R. psidioides*: half-life 1.5 and 6 yr, floor 0.3,
+one at a time, each refitted on the same 300 draws (`fit_sparing.R --set k=v`, output
+`results/abc_sparing/r_psidioides_<k><v>`; the fixed values are written into the posterior so the
+projections use them), then 100-run range projections (`results/range_post_sens/`).
+Knowledge gaps: `docs/knowledge_gaps.md` (draft; user 2026-12-17).
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -1869,3 +3080,27 @@ Code: `runner/morris_survey.R`; tests in `test-morris-survey.R`. Design note dec
 | 2026-12-08 | T39 | Spatial pipeline run for R. psidioides (279 cells, 21 added to the fire tables); its survey sites take fire from cells and keep constant pressure. Decided (user): every ABC draw runs its own full spin-ups (T38) |
 | 2026-12-08 | T40 | Morris screening of the survey statistics (`runner/morris_survey.R`): 44 factors, r = 10, unit-scale design, common random numbers, full spin-ups. Phase 5 to run in stages (1,000 prior draws locally, then ABC-SMC elsewhere); parameters the data leave open feed the fieldwork priorities |
 | 2026-12-08 | T41 | Morris: no prior draw reproduces the R. rubescens surveys (60% of sites without deaths). Background stem death (1/weibull_lambda) alone exceeds the observed mortality. Decided (user): survey clumps (genets), dead only when the whole plant is dead; effect small, as nearly all genets have one stem. Decided (user): weibull_lambda priors raised, R. rubescens 150 [40, 400], R. psidioides 20 [10, 60] |
+| 2026-12-08 | T42 | Morris re-run after T41: rust-damage terms lead, fire last; fit set 10-11 parameters. Stage 1: 1,000 prior draws per species (`runner/prior_survey.R`), all priors drawn, independent seeds; result 2026-12-09: no draw reproduces the surveys; field mortality accelerates after arrival, model death rate plateaus within ~2 yr; options (hazard accumulation, observation changes) with the user |
+| 2026-12-09 | T43 | Chosen (user): damage memory, death risk from a running average of crown damage (one parameter, nests the current damage mode); design note approved and built (prior [0.15, 1], M survives fire); prior run repeated with it. Observation-model refinements (T42 option 2) parked |
+| 2026-12-09 | T43 | Result: memory barely changes the fit (memory delays deaths but cannot exceed the settled damage's risk); a focused 300-draw check over the fit set shows the misfit is structural |
+| 2026-12-09 | T44 | Agreed (user): R. psidioides scored as recorded: "reduced to suckers" = no mature stem with a living canopy (D < 0.9); fruit = mean fruit success of flowering plants with years without flowering as 0 (census `fruit_score`; "any fruit" tried and dropped). Rust arrival spread between sites proposed and declined (user): arrival in 2010 everywhere |
+| 2026-12-10 | T45 | Variable rust years (conc 5, per site or shared) tested for both *Rhodo-* species: no improvement; anchor conc kept at 20 |
+| 2026-12-10 | T46 | Background death without rust too high for the surveys. Survey counts stems past the juvenile stage; juvenile decline a first-year process (half-age [0.5, 1], Hill [4, 8]); adult priors shifted to lower death (R. rubescens lifespan [150, 600], senescence [100, 300]; R. psidioides [50, 200], [60, 150]). Conflict with the committee's short generation length for R. psidioides logged; habitat change as a possible explanation, outside scope |
+| 2026-12-11 | T47 | Flush escape years (U-shaped yearly pressure, conc 1) tested for R. rubescens: no effect on the conflict between sites without deaths in 2014 and the 2014-16 rise; not pursued |
+| 2026-12-11 | T48 | Phase 5 attempts consolidated; damage memory (T43) removed from the model; damage debt (accumulated damage above a tolerance) proposed in docs/design_damage_debt.md |
+| 2026-12-11 | T49 | Damage debt built as an optional switch (`damage_debt`, default none = the model as before, tested identical); off for M. nodosa and all species files; for use where exclusion data allow fitting it (R. rubescens, Olney), as an illustration of cumulative impact |
+| 2026-12-11 | T50 | Olney fitted for R. rubescens damage debt (two damage levels, Olney and surveys, separate tolerance from reserve; Olney alone does not); partially treated arm stays a check; HAVPlot range-wide decline becomes validation; priors tolerance [0.2, 0.8], reserve [0.5, 6] (user). Result: stop rule met, debt no better than the current model (sites barely differ in modelled damage; site variation is in response, not damage). Open: site-varying tolerance (proposal) |
+| 2026-12-11 | T51 | Damage debt removed from the code (documented in design_damage_debt.md section 9 and T49-T50); site tolerance proposed (design_site_tolerance.md): a persistent site shift of the damage-to-death threshold, one parameter, with optional shared stressful years |
+| 2026-12-11 | T52 | Site tolerance stage 1 built (`damage_tolerance_site_sd`, logit shift of the damage-death half-saturation per site; default 0 = unchanged; Rhodo- prior [0, 2]); focused check against T50 |
+| 2026-12-11 | T53 | Site tolerance stage 2 built at the user's request (`damage_tolerance_year_sd`, yearly logit shift of the damage-death half-saturation shared by the sites of a run; 0 turns it off; Rhodo- prior [0, 1.5]); whether it is needed to be judged against the HAVPlot decline; tolerance site prior not widened |
+| 2026-12-12 | T53 | Working model is stage 1 only: `damage_tolerance_year_sd` fixed at 0 for both Rhodo- species (user); revisit only if both species need it; R. rubescens S2 misfit carried as unexplained variation; next R. psidioides |
+| 2026-12-12 | T54 | R. psidioides check of site tolerance (stage 1): helps the 2014 per-site pattern (13 vs 1 draws within 50%), sd inside prior; 2018 collapse not reached in either arm (no extinctions); clonal/rootstock parameters are the next candidates |
+| 2026-12-13 | T55 | R. psidioides: rootstock and sucker parameters fitted; no effect on the 2018 collapse (extinct max 0.045, suckers max 0.42); binding constraint is canopy status (mature stems with damage < 0.9); next: trace which stems keep populations out of the 'suckers' class |
+| 2026-12-13 | T56 | Share of trees above 90% (R. psidioides, 0.82) and 60% (R. rubescens, 0.79) transparency added as targets; the same 11-parameter fit set for both species; sucker counts only a loose check (user: suckers count little for conservation); species differences reflect available data |
+| 2026-12-13 | T57 | Bare living crowns (R. psidioides): field definitions checked (dead = 100%, epicormic shoots on dead stems scored dead; transparency pooled over trees, 57% dead); misfit survives on living trees; accepted, share above 90% not fitted; no new structure |
+| 2026-12-14 | T58 | Stock-take (user): lagged death pulse plus site spread, corroborated by independent range-wide data (now corroboration, not validation; not fitted). Debt reopened, with site-varying tolerance, as one mechanism; approved for both species, theta [0.2, 0.9], R. psidioides 2018 extinct share fitted |
+| 2026-12-14 | T59 | Calibration in waves (history matching with GAM emulators, then one rejection ABC); no SMC (user) |
+| 2026-12-14 | T59 | Waves built; from wave 3 a joint implausibility (residual correlation, chi-squared 99.5%) in place of the one-at-a-time cut (user) |
+| 2026-12-14 | T60 | R. psidioides 2018 extinct share counts visible stems only (age >= min_age), not seedlings; was 0 in every draw |
+| 2026-12-17 | T61 | Wrap-up (user): fit only plant-number statistics (crowns dropped), ABC on existing wave draws with importance weights; projections as a lower bound beside a precautionary pulse scenario; knowledge-gaps report; paused runs abandoned; range-wide data corroboration only |
+| 2026-12-17 | T61 | R. rubescens fitted on cumulative loss by the 2016 resurvey and the Olney stand only (v3); 2014 snapshot statistics kept as checks; projections from the model posterior for both species, generation length inferred per run (user) |

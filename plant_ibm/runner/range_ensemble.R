@@ -25,6 +25,9 @@
 #   # species with rust_anchor mode sdm_gradient (notes T18): a fixed gradient,
 #   # paired with the per-run draw or with no gradient (rust_gradient = 0)
 #   run_range_ensemble(300, "results/range_v1_grad/", rust_gradient = -0.5)
+#   # fitted species (notes T61): joint draws from a posterior table (keys + weight)
+#   post <- load_posterior("results/abc_mortality/r_rubescens/posterior.csv")
+#   run_range_ensemble(300, "results/range_rr_post/", param_draws = list(), posterior = post)
 #   R <- collect_range_ensemble("results/range_v1/")
 #   range_category_shares(R$runs)            # overall and by region
 #   plot_range_drivers(R, "results/range_v1/drivers.png")
@@ -75,6 +78,13 @@ load_range_sites <- function(path = SITE_PARAMS_PATH) {
   s
 }
 
+# A fitted posterior (runner/fit_mortality.R): columns i, seed, parameter keys, weight, dist.
+load_posterior <- function(path) {
+  d <- utils::read.csv(path, check.names = FALSE)
+  attr(d, "keys") <- setdiff(names(d), c("i", "seed", "weight", "dist"))
+  d
+}
+
 # ---- Planning ---------------------------------------------------------------
 # Short label of a fire-change scenario for the plan table ("none" if NULL).
 fire_change_label <- function(fc) {
@@ -93,11 +103,21 @@ fire_change_label <- function(fc) {
 plan_range_run <- function(i, sites, base, param_draws = DEFAULT_PARAM_DRAWS,
                            master_seed = 20261022L, fire_regime = "wild", fire_scale = 1,
                            fire_change = NULL, rust_gradient = NULL,
-                           anchor = if (exists("RUST_ANCHOR")) RUST_ANCHOR else list()) {
+                           anchor = if (exists("RUST_ANCHOR")) RUST_ANCHOR else list(),
+                           posterior = NULL) {
   set.seed(master_seed + i)
   k  <- sample.int(nrow(sites), 1L, prob = sites$weight_n_raw)
   sd <- sample.int(99999L, 1L)
   dr <- draw_params(base, param_draws)
+  # Joint posterior draw (notes T61): one row, by weight, of a fitted posterior table whose
+  # columns are parameter keys (runner/params_utils.R) plus 'weight'; made after the other draws
+  # so plans with and without a posterior keep the same cells and seeds.
+  if (!is.null(posterior)) {
+    j  <- sample.int(nrow(posterior), 1L, prob = posterior$weight)
+    pk <- attr(posterior, "keys")
+    dr$params <- vec_to_params(dr$params, unlist(posterior[j, pk]))
+    dr$values <- c(dr$values, list(posterior_row = j), as.list(posterior[j, pk]))
+  }
   p  <- build_site_params(dr$params, sites[k, ], fire_regime = fire_regime, fire_scale = fire_scale,
                           fire_change = fire_change)
   mode <- if (is.null(anchor$mode)) "sdm" else anchor$mode
@@ -105,6 +125,13 @@ plan_range_run <- function(i, sites, base, param_draws = DEFAULT_PARAM_DRAWS,
   if (identical(mode, "sdm_gradient"))
     p <- apply_rust_gradient(p, g, sites$lat_centre[k], anchor$cell_lat)
   p  <- apply_rust_site_effect(p, draw_rust_site_effect(p))   # no draw when rust_site_sd = 0
+  p  <- apply_damage_tolerance_effect(p, draw_damage_tolerance_effect(p))   # notes T52; none when sd 0
+  # stressful years (notes T53): each run is one population with its own series; none when sd 0
+  p  <- apply_damage_tolerance_years(p, draw_damage_tolerance_years(
+          p, seq(min(p$rust_start_year, ASSESS$year_rust), ASSESS$year_end)))
+  # episodic sparing (notes T61): one series per run, over every year with rust; none at rate 0
+  p  <- apply_sparing_series(p, draw_sparing_series(
+          p, seq(min(p$rust_start_year, ASSESS$year_rust), ASSESS$year_end)))
   p$seed <- sd
   row <- data.frame(run = i, cell_row = k, cell_id = sites$cell_id[k],
                     lon = sites$lon_centre[k], lat = sites$lat_centre[k],
@@ -117,6 +144,8 @@ plan_range_run <- function(i, sites, base, param_draws = DEFAULT_PARAM_DRAWS,
                     site_rust = p$annual_env_alpha / (p$annual_env_alpha + p$annual_env_beta),
                     run_id = iucn_run_id(p, ASSESS))
   if (identical(mode, "sdm_gradient")) row$rust_gradient <- if (is.null(g)) 0 else g
+  if (!is.null(p$damage_tolerance_z)) row$damage_tolerance_z <- p$damage_tolerance_z
+  if (!is.null(p$rust_sparing_series)) row$sparing_mean <- mean(p$rust_sparing_series)
   for (nm in names(dr$values)) row[[nm]] <- dr$values[[nm]]
   list(params = p, row = row)
 }
@@ -131,7 +160,8 @@ run_range_ensemble <- function(n_runs, results_dir,
                                fire_regime = "wild",
                                fire_scale  = 1,
                                fire_change = NULL,
-                               rust_gradient = NULL) {
+                               rust_gradient = NULL,
+                               posterior   = NULL) {
   dir.create(file.path(results_dir, "range"), recursive = TRUE, showWarnings = FALSE)
   base$fire_years <- integer(0)
   message(sprintf(
@@ -141,7 +171,7 @@ run_range_ensemble <- function(n_runs, results_dir,
   plans <- lapply(seq_len(n_runs), plan_range_run, sites = sites, base = base,
                   param_draws = param_draws, master_seed = master_seed,
                   fire_regime = fire_regime, fire_scale = fire_scale, fire_change = fire_change,
-                  rust_gradient = rust_gradient)
+                  rust_gradient = rust_gradient, posterior = posterior)
   plan  <- do.call(rbind, lapply(plans, `[[`, "row"))
   write.csv(plan, file.path(results_dir, "range_plan.csv"), row.names = FALSE)
 

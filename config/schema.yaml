@@ -134,6 +134,26 @@ params:
   annual_env_alpha: {layer: species, type: double, min: 0, derive: anchor_alpha}
   annual_env_beta:  {layer: species, type: double, min: 0, derive: anchor_beta}
   rust_site_sd:     {layer: species, type: double, min: 0}
+  # Site tolerance (docs/design_site_tolerance.md; notes T52): sd of a persistent
+  # site shift u ~ N(0, sd) in the logit of damage_mortality_dose_response$half_sat
+  # (u > 0: more tolerant site). Damage mode only; 0 (the default) draws nothing.
+  # With damage_debt accumulate the same draw shifts the logit of damage_tolerance
+  # instead (docs/design_damage_debt.md section 10; notes T58).
+  damage_tolerance_site_sd: {layer: species, type: double, min: 0, optional: true, default: 0}
+# Stressful years (design_site_tolerance.md 3.2; notes T53): sd of a yearly shift
+# v_t ~ N(0, sd) in the same logit, drawn by the runner and shared by the sites of
+# one run (v_t < 0: a stressful year). Damage mode only; 0 (the default) draws nothing
+# and turns it off.
+  damage_tolerance_year_sd: {layer: species, type: double, min: 0, optional: true, default: 0}
+  # Episodic sparing (docs/design_episodic_sparing.md; notes T61): each site has a
+  # yearly chance sparing_rate of a spell that multiplies its rust pressure by
+  # sparing_floor, fading with a half-life drawn per spell (lognormal, median
+  # sparing_half_life years, log-sd sparing_half_life_sd). Drawn by the runner as
+  # rust_sparing_series; sparing_rate 0 (the default) draws nothing.
+  sparing_rate:         {layer: species, type: double, min: 0, max: 1, optional: true, default: 0}
+  sparing_floor:        {layer: species, type: double, min: 0, max: 1, optional: true, default: 0.1}
+  sparing_half_life:    {layer: species, type: double, min: 0, optional: true, default: 3}
+  sparing_half_life_sd: {layer: species, type: double, min: 0, optional: true, default: 0.5}
   # Rust timing per species (notes T18): no rust pressure before
   # rust_arrival_year (calendar year; never earlier than the run's
   # rust_start_year), then pressure rising linearly to full over
@@ -177,6 +197,15 @@ params:
     form:       {layer: species, type: character, choices: [linear, power, saturating, sigmoid, threshold], optional: true, required_when: {rust_hazard_mode: damage}}
     half_sat:   {layer: species, type: double, min: 0, optional: true, required_when: {rust_hazard_mode: damage}}
     hill:       {layer: species, type: double, min: 0, optional: true, required_when: {rust_hazard_mode: damage}}
+  # Damage debt (docs/design_damage_debt.md; notes T49, T58). Optional, damage mode only;
+  # none (the default) runs nothing and adds no column, so the model is exactly as
+  # without it. accumulate: each plant carries a debt C <- max(0, C + D - damage_tolerance)
+  # (damage-years above what it can carry), and a death risk min(1, C / damage_reserve)
+  # joins the union beside the damage_mortality_dose_response risk (set that
+  # max_effect to 0 to use the debt alone).
+  damage_debt: {layer: species, type: character, choices: [none, accumulate], optional: true, default: none}
+  damage_tolerance: {layer: species, type: double, min: 0, max: 1, optional: true, required_when: {damage_debt: accumulate}}
+  damage_reserve: {layer: species, type: double, min: 0, optional: true, required_when: {damage_debt: accumulate}}
   # Fire top-kill resets a resprouting plant's damage to 0 (reset), or keeps it.
   damage_fire_reset: {layer: species, type: character, choices: [reset, keep], optional: true, default: reset}
 

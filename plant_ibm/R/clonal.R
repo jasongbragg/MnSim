@@ -205,6 +205,7 @@ clonal_sucker <- function(pop, resist_gt, genets, t, params, next_id) {
     genet_id            = g$genet_id[gr],
     origin              = "sucker")
   if (!is.null(pop$rust_damage)) new$rust_damage <- 0        # damage mode (notes T19)
+  if (!is.null(pop$rust_debt))   new$rust_debt   <- 0        # damage debt (notes T49)
   list(pop = append_rows(pop, new), resist_gt = rbind(resist_gt, gt), n_suckers = S)
 }
 

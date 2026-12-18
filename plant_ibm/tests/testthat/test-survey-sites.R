@@ -35,6 +35,19 @@ test_that("R. rubescens survey sites: surveyable stems, fates and site cells", {
   expect_identical(sv2$sites, sv$sites)
 })
 
+test_that("surveyed stems are past the juvenile stage (notes T46)", {
+  set.seed(1)
+  p <- scale_stand(rr$params, 40L); p$fire_prob_annual <- 0
+  p$age_first_flower_mean <- 6; p$age_first_flower_sd <- 2
+  st <- run_survey_stand(p, 11L, SURVEY$year_survey, 30L)
+  pre <- st$pre$individuals; sv <- st[[as.character(SURVEY$year_survey)]]$individuals
+  ids <- pre$id[pre$alive]; k <- match(ids, sv$id)
+  expect_true(any(sv$age[k] < sv$age_first_flower[k]))          # juveniles present in the stand
+  s <- simulate_survey_site(p, 11L, spinup_years = 30L)$stems
+  adult <- k[sv$age[k] >= sv$age_first_flower[k]]
+  expect_setequal(s$id, unique(sv$genet_id[adult]))             # rows are clumps (notes T41)
+})
+
 test_that("R. psidioides: cells set fire, pressure stays constant; status populations and fruit", {
   set.seed(1)
   rp <- species_config("r_psidioides", root = repo_root)
@@ -51,7 +64,10 @@ test_that("R. psidioides: cells set fire, pressure stays constant; status popula
   expect_false("dead_resurvey" %in% names(sv$sites[[1]]))
   expect_true(all(sv$site_info$cell_id %in% rp_sites$cell_id))
   expect_identical(nrow(sv$populations), 3L)
+  expect_true(all(sv$populations$n_visible <= sv$populations$n_alive))
   expect_true(all(sv$populations$n_mature <= sv$populations$n_alive))
+  expect_true(all(sv$populations$n_canopy <= sv$populations$n_mature))
+  expect_true(all(sv$site_fruit >= 0 & sv$site_fruit <= 1))            # fruit_score: never NA (0 when none flowered)
   expect_true(all(sv$populations$n_mature_pre > 0))
   expect_length(sv$site_fruit, 2L)
   d <- list(n_sites = 2L, trees_per_site = 20L, tail_cut = 0.9, n_populations = 3L)

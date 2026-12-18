@@ -127,6 +127,85 @@ apply_rust_site_effect <- function(p, z) {
   p
 }
 
+# ---- Persistent site effect on damage tolerance (notes T52) -----------------
+# docs/design_site_tolerance.md. Sites differ in how lethal a given crown damage
+# is (site stress, idealised): u ~ Normal(0, damage_tolerance_site_sd) shifts the
+# logit of the damage-to-death curve's half-saturation point, fixed for the run
+# and shared by the site's plants. u > 0: more tolerant. Drawn after the rust
+# site effect; with sd 0 (the default) no random number is used and nothing
+# changes. Damage mode only.
+draw_damage_tolerance_effect <- function(p) {
+  sd <- if (is.null(p$damage_tolerance_site_sd)) 0 else p$damage_tolerance_site_sd
+  if (sd <= 0) return(0)
+  if (!identical(p$rust_hazard_mode, "damage"))
+    stop("damage_tolerance_site_sd > 0 needs rust_hazard_mode: damage")
+  stats::rnorm(1, 0, sd)
+}
+
+# With the damage debt on (damage_debt accumulate), the same draw shifts the debt's
+# tolerance instead, and the level curve is untouched (design_damage_debt.md
+# section 10; notes T58): the site sets how much damage a plant there can sustain.
+apply_damage_tolerance_effect <- function(p, u) {
+  if (is.null(u) || u == 0) return(p)
+  if (identical(p$damage_debt, "accumulate")) {
+    p$damage_tolerance <- stats::plogis(stats::qlogis(p$damage_tolerance) + u)
+  } else {
+    h <- p$damage_mortality_dose_response$half_sat
+    p$damage_mortality_dose_response$half_sat <- stats::plogis(stats::qlogis(h) + u)
+  }
+  p$damage_tolerance_z <- u
+  p
+}
+
+# Stressful years (design_site_tolerance.md 3.2; notes T53): one shift per model
+# year in 'years', v_t ~ N(0, damage_tolerance_year_sd), as a series named by
+# year for nominate_deaths(). Draw it once per run and give the same series to
+# every site of the run (shared regional weather). sd 0 or unset: no draw, NULL.
+draw_damage_tolerance_years <- function(p, years) {
+  sd <- if (is.null(p$damage_tolerance_year_sd)) 0 else p$damage_tolerance_year_sd
+  if (sd <= 0) return(NULL)
+  if (!identical(p$rust_hazard_mode, "damage"))
+    stop("damage_tolerance_year_sd > 0 needs rust_hazard_mode: damage")
+  if (identical(p$damage_debt, "accumulate"))       # stage 2 is defined on the level curve only (T58)
+    stop("damage_tolerance_year_sd > 0 is not defined with damage_debt accumulate")
+  stats::setNames(stats::rnorm(length(years), 0, sd), years)
+}
+apply_damage_tolerance_years <- function(p, series) {
+  if (!is.null(series)) p$damage_tolerance_year_series <- series
+  p
+}
+
+# ---- Episodic sparing (docs/design_episodic_sparing.md; notes T61) ----------
+# A site's sparing state s in [0, 1]: each year a spell starts with probability
+# sparing_rate (s jumps to 1), else s decays with the current spell's half-life,
+# drawn per spell from a lognormal (median sparing_half_life, log-sd
+# sparing_half_life_sd). The year's rust pressure is multiplied by
+# 1 - (1 - sparing_floor) * s. Every site has the same rate, so no site is a
+# lasting refuge. The process starts SPARING_BURNIN years before the first year
+# so the state in that year is drawn from its stationary distribution.
+# sparing_rate 0 or unset: no random numbers, NULL.
+SPARING_BURNIN <- 20L
+draw_sparing_series <- function(p, years) {
+  f <- if (is.null(p$sparing_rate)) 0 else p$sparing_rate
+  if (f <= 0) return(NULL)
+  get <- function(k, d) if (is.null(p[[k]])) d else p[[k]]
+  floor <- get("sparing_floor", 0.1); hl <- get("sparing_half_life", 3); hsd <- get("sparing_half_life_sd", 0.5)
+  n <- length(years) + SPARING_BURNIN
+  onset <- stats::runif(n) < f
+  hls   <- hl * exp(stats::rnorm(n, 0, hsd))       # one per year; used in the years a spell starts
+  s <- numeric(n); cur <- 0; k <- Inf
+  for (i in seq_len(n)) {
+    if (onset[i]) { cur <- 1; k <- log(2) / hls[i] } else cur <- cur * exp(-k)
+    s[i] <- cur
+  }
+  s <- s[(SPARING_BURNIN + 1L):n]
+  stats::setNames(1 - (1 - floor) * s, years)
+}
+apply_sparing_series <- function(p, series) {
+  if (!is.null(series)) p$rust_sparing_series <- series
+  p
+}
+
 # ---- North-south gradient in rust pressure (rust_anchor mode sdm_gradient) --
 # docs/design_rust_pressure_modes.md section 3.2; notes T18. Shifts the cell's
 # mean annual pressure on the logit scale by
