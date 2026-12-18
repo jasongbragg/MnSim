@@ -1,6 +1,6 @@
 # Knowledge gaps exposed by modelling myrtle rust decline in *Rhodamnia rubescens* and *Rhodomyrtus psidioides*
 
-Status: draft, 2026-12-17 (methodological notes T40-T61). Written to support future research
+Status: draft, 2026-12-17, projections updated 2026-12-19 (methodological notes T40-T63). Written to support future research
 proposals. It contains no unpublished data: the range-wide comparison is referred to only as
 "independent range-wide data (private)".
 
@@ -217,12 +217,17 @@ enough sites to separate shared from site-level effects.
   slow (notes T61). Where all scenarios give the same category, the listing does not depend on this
   gap. Where they differ, the range of categories is the honest result.
 - Projection results (range-wide runs at full stand size, cells drawn by abundance with their fire
-  regime and rust pressure, parameters drawn from the fitted posterior; notes T61):
-  - *R. psidioides* (92 runs): CR 76%, EN 12%, VU 3%, LC/NT 9% of runs. Median decline over the
-    A4 window 99.6% (10-90%: 44-100%); generation length 36 years (10-90%: 32-48).
-  - *R. rubescens*: runs in progress.
-- These projections are the model's continuing-decline case (4.5). The scenarios in which losses
-  stop or slow after the die-off are still to be run.
+  regime and rust pressure, parameters drawn from the fitted posterior; notes T61, T63), 100 runs each:
+  - *R. psidioides* (fit with episodic sparing of sites, notes T61): CR 97%, EN 3% of runs. Median
+    decline over the A4 window 99.8% (10% of runs below 94%); generation length 35 years (10-90%:
+    32-54). With the assumed sparing half-life halved or doubled (1.5 or 6 years), CR 89% and 93%.
+    A higher sparing floor (0.3) gave no acceptable fit, so no projection is reported for it.
+  - *R. rubescens* (fit without between-site variation, on the loss by 2016 and the Olney stand):
+    CR 97%, EN 3%; median decline 100%.
+- These projections are the model's continuing-decline case (4.5). Because the fit brings deaths
+  forward and the model keeps killing plants after the last survey, they are not a lower bound. The
+  open question is the optimistic side: scenarios in which losses stop or slow after the die-off are
+  proposed (`docs/design_pulse_scenario.md`) but not yet run.
 
 ## References
 

@@ -1,6 +1,7 @@
 # Design note: episodic sparing of sites from rust
 
-Status: approved by the user 2026-12-17 and built (notes T61).
+Status: approved by the user 2026-12-17 and built (notes T61). Sensitivity run 2026-12-19 (notes T63):
+half-life 1.5 and 6 yr move 4-8% of *R. psidioides* runs out of CR; floor 0.3 gave no acceptable fit.
 
 ## 1. Why
 

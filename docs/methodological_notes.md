@@ -3017,6 +3017,63 @@ one at a time, each refitted on the same 300 draws (`fit_sparing.R --set k=v`, o
 projections use them), then 100-run range projections (`results/range_post_sens/`).
 Knowledge gaps: `docs/knowledge_gaps.md` (draft; user 2026-12-17).
 
+**T62. Precautionary pulse scenario reconsidered; scenarios after the die-off proposed** [proposed, 2026-12-18]
+Design note `docs/design_pulse_scenario.md` (draft, awaiting the user's decisions in its section 8).
+The T61 plan treated the fitted projections as a lower bound, because the v1 *R. rubescens* posterior
+missed the 2014-16 deaths. The posteriors now used (R. rubescens zero-spread cum16 + Olney; R.
+psidioides episodic sparing) give CR 97% and 96.6% with median decline 100% and 99.8%: they bring
+deaths forward rather than missing them, and keep killing after the last survey. A pulse can then
+change only the few EN runs. The category depends on whether losses continue after the die-off (gap
+4.5), which no data constrain. Proposed: one optional mechanism, `rust_death_series` (a yearly
+multiplier on the rust-caused death hazards, shared by all sites of a run, default absent =
+unchanged), giving S1 losses stop, S2 slowing (half-life 10 yr) and S3 recurring shared pulses
+(precautionary), from the year after the last fitted survey, paired with the existing S0 plans. A
+pulse fitted inside 2010-16 (two more parameters) is proposed for later, when annual site data exist.
+Nothing built.
+
+**T63. Episodic sparing sensitivity for *R. psidioides*; base projection completed** [result, 2026-12-19]
+Runs as queued in T61 (`fit_sparing.R --sim 300 6 --set k=v`, same draw sequence as the base fit,
+then `--abc --tol 0.15 --check 50 6`, then 100 range runs, `results/range_post_sens/`; 6 cores).
+Base sparing projection filled to 100 of 100 runs: CR 97%, EN 3%, no VU or LC/NT (NSW 67 runs CR
+98.5%, Qld 33 runs CR 93.9%); median A4 decline 99.8% (10%: 94%, lowest 73%); T_g median 35 yr
+(10-90%: 32-54); all windows pass the T11 check.
+
+| Fixed setting | sparing_rate (10-90%) | ESS | check: mean dead, share tail, extinct (field 0.435, 0.22, 0.23) | runs | CR / EN / VU / LC-NT | median decline (10%, lowest) |
+|---|---|---|---|---|---|---|
+| base (half-life 3, floor 0.1) | 0.38 (0.29-0.47) | 20 | 0.51, 0.25, 0.06 | 100 | 97 / 3 / 0 / 0 | 99.8 (94, 73) |
+| half-life 1.5 yr | 0.44 (0.38-0.47) | 18 | 0.60, 0.28, 0.06 | 100 | 89 / 5 / 6 / 0 | 99.7 (62, 34) |
+| half-life 6 yr | 0.40 (0.22-0.48) | 23 | 0.50, 0.22, 0.06 | 100 | 93 / 4 / 1 / 2 | 99.8 (89, 27) |
+| floor 0.3 | 0.40 (0.30-0.48) | 22 | **0.10, 0, 0** | 90 | 4 / 43 / 51 / 1 | 49 (39, 28) |
+
+- Half-life: either way 4-8% of runs leave CR; the median decline does not move. None of the fits
+  gives spared sites (check share none 0 against 0.17), as in the base fit.
+- Floor 0.3: **no acceptable fit**. No draw came close (smallest distance 4.3 against about 2 for the
+  other fits); the local-linear adjustment then pushed several parameters to their prior edges
+  (gain max_effect near 0.5, senescence max_effect near 0.6, age at first flowering near 2), and the
+  fresh-seed check kills a quarter of the observed share with no between-site spread. Its projection
+  describes that under-killing model, so its milder categories are not a sensitivity result. Read
+  as: with a floor of 0.3, sparing within these priors is too weak to give extinct and surviving
+  populations in one survey. Not refitted (user 2026-12-19: no new runs); possible later: more
+  draws, or rejection without the adjustment.
+- Lost runs: one R worker (about 2.5 GB resident at N0 10,000) was killed by the kernel's
+  out-of-memory killer (dmesg), as in the earlier 92/100 and 89/100 runs. With 15 GB RAM, 6 workers
+  plus other programs are too many; use at most 4-5 workers on such a machine, or check memory first.
+
+**T64. Direction: a stripped-back average-decline model, on the M. nodosa form** [decided in principle; design proposed, 2026-12-19]
+User 2026-12-19: the mechanisms tried for site spread and timing (T43-T63) did not improve the average
+fits and none reconciled average death rates with spared sites; they are reported as good-faith
+attempts, and work moves to the best model of the average decline. Decided (user): (1) where the
+model is simplified, go back to the M. nodosa form; the Rhodo- species illustrate the generality of
+that model, so depart from it only where their biology or decline demands; (2) build simple first
+and add complexity only when a comparison shows it is needed; (3) the clonal stage stays (biology;
+generality, e.g. U. australis); (4) the damage chain is replaced by rust death with a lag (Hill in
+cumulative exposure time; site-varying lag a possible later step, for abrupt deaths and site
+heterogeneity, consistent with few remaining sites with healthy trees); (5) non-rust parameters
+fixed, fire left out of the fit, far fewer statistics (means); zero between-site variation run as
+the comparison ("if it does just as well, it is in"). Design note `docs/design_average_decline_model.md`
+(draft, decisions in its section 9). Supersedes the pulse-scenario proposal's fitting context
+(T62); the post-die-off scenarios there still apply to whatever model is projected.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -3104,3 +3161,6 @@ Knowledge gaps: `docs/knowledge_gaps.md` (draft; user 2026-12-17).
 | 2026-12-14 | T60 | R. psidioides 2018 extinct share counts visible stems only (age >= min_age), not seedlings; was 0 in every draw |
 | 2026-12-17 | T61 | Wrap-up (user): fit only plant-number statistics (crowns dropped), ABC on existing wave draws with importance weights; projections as a lower bound beside a precautionary pulse scenario; knowledge-gaps report; paused runs abandoned; range-wide data corroboration only |
 | 2026-12-17 | T61 | R. rubescens fitted on cumulative loss by the 2016 resurvey and the Olney stand only (v3); 2014 snapshot statistics kept as checks; projections from the model posterior for both species, generation length inferred per run (user) |
+| 2026-12-18 | T62 | Pulse scenario reconsidered (proposal): fitted projections no longer a lower bound; one yearly multiplier on rust-caused death for scenarios after the die-off (losses stop, slowing, recurring pulses); docs/design_pulse_scenario.md, awaiting decisions |
+| 2026-12-19 | T63 | R. psidioides sparing: base projection 100/100 runs CR 97%; half-life 1.5 and 6 yr give CR 89% and 93%; floor 0.3 has no acceptable fit (check mean dead 0.10), its projection not used; lost runs were out-of-memory kills |
+| 2026-12-19 | T64 | Direction (user): stripped-back average-decline model on the M. nodosa form; simple first; clonal stage kept; rust death with an exposure lag replaces the damage chain; demographic and fire parameters fixed; means only; docs/design_average_decline_model.md proposed |
