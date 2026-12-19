@@ -3074,6 +3074,67 @@ the comparison ("if it does just as well, it is in"). Design note `docs/design_a
 (draft, decisions in its section 9). Supersedes the pulse-scenario proposal's fitting context
 (T62); the post-die-off scenarios there still apply to whatever model is projected.
 
+**T65. Average-decline model: fits and projections against the current model** [result, 2026-12-20]
+Runs as set out in T64 and `docs/design_average_decline_model.md` sections 7 and 9:
+`runner/fit_simple.R` (3,000 draws, tolerance 0.05, then a 100-draw check on fresh stands) and
+`runner/range_simple.R` (100 range runs, 4 workers; output in `results/fit_simple/` and
+`results/range_simple/`, git-ignored). Stage A has no between-site variation; stage B adds a
+per-site lag, E50 x exp(z), z ~ N(0, `rust_lag_site_sd`).
+
+Departures from the *M. nodosa* form, logged here. (1) Rust death is multiplied by the exposure lag
+L(E) = E^n / (E^n + E50^n), where E is years since rust arrival at the site (shared clock, E = 1 in
+2010, not weighted by pressure; Hill n = 4 fixed). (2) Flowering suppression is off rather than
+driven by pressure. Fruit suppression and the clonal stage are kept. (3) Demographic parameters are
+fixed at the species-file values, so the pre-rust spin-up is cached (10 stands per site); fire is
+fixed (fire_exposure 0.5 placeholder).
+
+Fitted (adjusted posterior median, 10-90%):
+
+| | stage | age_floor | E50 (yr) | lag site sd | smallest distance |
+|---|---|---|---|---|---|
+| R. rubescens | A | 0.42 (0.33-0.48) | 5.4 (4.8-5.8) | - | 0.12 |
+| R. rubescens | B | 0.40 (0.31-0.48) | 9.1 (8.2-9.9) | 1.11 (0.82-1.39) | 0.40 |
+| R. psidioides | A | 0.34 (0.24-0.47) | 1.6 (0.6-2.5) | - | 4.08 |
+| R. psidioides | B | 0.43 (0.34-0.48) | 2.3 (1.2-4.3) | 1.43 (1.19-1.49), at prior edge | 4.09 |
+
+Checks on fresh stands (median, 10-90%), against the field and the current model (T61 / T63 checks):
+
+| statistic | field | current | A | B |
+|---|---|---|---|---|
+| rr S1 mean dead | 0.081 | 0.25 (0.15-0.35) | 0.090 (0.07-0.11) | 0.11 (0.07-0.15) |
+| rr cum. dead by 2016 | 0.42 | 0.44 (0.28-0.59) | 0.28 (0.23-0.35) | 0.21 (0.13-0.34) |
+| rr share none | 0.60 | 0.25 (0.16-0.36) | 0.17 (0.07-0.26) | 0.45 (0.38-0.55) |
+| rr Olney stand | 0.53 | 0.06 (0.02-0.62) | 0.09 (0.07-0.11) | 0.04 (0.01-0.39) |
+| rp P1 mean dead | 0.435 | 0.51 (0.33-0.74) | 0.43 (0.39-0.49) | 0.38 (0.26-0.48) |
+| rp share none | 0.17 | 0 (0-0.11) | 0 | 0.06 (0-0.17) |
+| rp extinct by 2018 | 0.23 | 0.06 (0-0.24) | 0 in every draw | 0 in every draw |
+
+Projections, 100 runs each (A4 window, 3 T_g capped at 100 yr; the cap binds in every run):
+
+| | current | A | A, fire 0.2 | A, fire 1.0 | B |
+|---|---|---|---|---|---|
+| R. rubescens | CR 97, EN 3 | CR 100 | CR 100 | CR 100 | CR 99, EN 1 |
+| R. psidioides | CR 97, EN 3 | CR 100 | CR 100 | CR 100 | CR 100 |
+
+Decline (min / 10% / median): rr A 99.93 / 99.93 / 99.99; rr B 53.6 / 99.96 / 99.96; rp A
+99.66 / 99.66 / 99.82; rp B 99.39 / 99.39 / 99.99; current rr 77 / 93 / 99.98, rp 72 / 94 / 99.8.
+T_g (10-50-90%): rr 63-66-66 yr, rp 38-39-40 yr (current rr 54-57-69, rp 32-35-54).
+
+Reading. (a) The average-decline model fits the mean death rates as well as, or better than, the
+current model (rr survey mean far better; rr loss by 2016 low, 0.28 against 0.42) and gives the same
+IUCN category, CR in essentially every run: by the user's rule ("if it does just as well, it is in")
+it replaces the damage-chain model for the Rhodo- projections. (b) The runs are more uniform than the
+current model's: no between-site rust variation and fixed demography remove the tail of 72-94%
+declines; parameter uncertainty in demography is no longer carried into the projection, which should
+be stated with the result. (c) Fire exposure 0.2-1.0 changes neither category nor decline: rust
+drives the result, so fixing fire is safe for the listing (design note section 6). (d) Stage B
+recovers the rr share of sites with no deaths and gives Olney-like stands in the upper tail, at a
+cost to the loss by 2016; for rp its site sd sits at the prior edge and still yields no extinct
+sites. (e) What the model misses, to be stated plainly: whole-site loss of rp by 2018 (23% of sites;
+neither stage produces any), the rr Olney stand (A never; B rarely), the rr loss by 2016 (low), and
+the spared sites of rp. Choice between A and B left to the user; A is the simpler and gives the same
+category.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -3164,3 +3225,4 @@ the comparison ("if it does just as well, it is in"). Design note `docs/design_a
 | 2026-12-18 | T62 | Pulse scenario reconsidered (proposal): fitted projections no longer a lower bound; one yearly multiplier on rust-caused death for scenarios after the die-off (losses stop, slowing, recurring pulses); docs/design_pulse_scenario.md, awaiting decisions |
 | 2026-12-19 | T63 | R. psidioides sparing: base projection 100/100 runs CR 97%; half-life 1.5 and 6 yr give CR 89% and 93%; floor 0.3 has no acceptable fit (check mean dead 0.10), its projection not used; lost runs were out-of-memory kills |
 | 2026-12-19 | T64 | Direction (user): stripped-back average-decline model on the M. nodosa form; simple first; clonal stage kept; rust death with an exposure lag replaces the damage chain; demographic and fire parameters fixed; means only; docs/design_average_decline_model.md proposed |
+| 2026-12-20 | T65 | Average-decline model fitted (stages A, B) and projected: means fitted as well as or better than the current model; CR 99-100% for both species (current CR 97%); fire exposure 0.2-1.0 no effect; misses rp site extinctions by 2018 and the rr Olney stand; A vs B pending user |

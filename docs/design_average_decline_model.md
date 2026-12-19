@@ -1,7 +1,8 @@
 # Design note: a stripped-back model of average decline for the *Rhodo-* species
 
-Status: **draft for the user's approval, 2026-12-19** (notes T64). Nothing built. Section 9 lists the
-decisions needed.
+Status: **approved by the user 2026-12-19 and built** (notes T64; decisions in section 9). Stage A and
+stage B both fitted and compared (user: build stage B too, for the full comparison). Results
+2026-12-20 in notes T65: CR 99-100% for both species, fire exposure no effect; A vs B pending the user.
 
 ## 1. Principle
 
@@ -23,7 +24,7 @@ unchanged.
 | Part | Current *Rhodo-* model | Proposed | *M. nodosa* |
 |---|---|---|---|
 | Rust death | crown damage D (gain, recovery) → damage hazard + damage debt (tolerance, reserve) | **M. nodosa disease-triangle hazard × an exposure lag** (section 3) | disease-triangle hazard, no lag |
-| Flowering under rust | driven by crown damage | **driven by pressure** (schema default) | pressure |
+| Flowering under rust | driven by crown damage | **off** (as built: `rust_flower_dose_response` max_effect 0, as *M. nodosa*; fruit suppression alone stops recruitment) | off |
 | Fruit under rust | saturating in pressure | unchanged | as *Rhodo-* (hook added T21) |
 | Between-site variation | episodic sparing (*R. psidioides*), persistent site effects (earlier fits) | **none**: `rust_site_sd` 0, site tolerance off, `sparing_rate` 0 | `rust_site_sd` 0 |
 | Clonal stage | genets, root suckering, rootstock survival | **kept** (user: the biology matters, and it carries the model to *U. australis*) | none |
@@ -44,12 +45,14 @@ factor is added:
 
     p_rust <- p_rust × L(E_t),   L(E) = E^n / (E^n + E50^n)
 
-- **E_t is the site's cumulative exposure**: the sum, over the years since rust arrived, of that
-  year's rust pressure relative to the anchor. Under full pressure it equals the years since
-  arrival. It is a property of the site, so every plant there shares it. Young plants born after
+- **E_t is the site's exposure time**: the years since rust arrived at the site, counting the
+  current year (E = 1 in 2010). As built it is not weighted by pressure: the SDM pressure is nearly
+  uniform over *R. rubescens* cells (T37) and *R. psidioides* uses constant pressure, so the two
+  would hardly differ, and a count of years needs no state carried between run segments. It is a
+  property of the site, so every plant there shares it. Young plants born after
   arrival therefore meet the full hazard (seedling susceptibility is high from the start, T27, T30).
   Fire does not reset it.
-- **E50** (`rust_lag_half`, pressure-years) is the lag. **n** (`rust_lag_hill`) sets how abruptly
+- **E50** (`rust_lag_half`, years) is the lag. **n** (`rust_lag_hill`) sets how abruptly
   the risk switches on. A large n gives a delayed pulse.
 - The lag applies to death only. Flowering and fruit suppression act from the first year (no fruit
   seen since 2010, T32).
@@ -74,7 +77,7 @@ now.
 | Species | Fitted statistics (means only) | Fitted parameters | Checks, not fitted |
 |---|---|---|---|
 | *R. rubescens* | 2014 mean dead (0.081); cumulative loss by 2016 (0.42) | `age_floor`, `rust_lag_half` | Olney stand (held out, T35); share of sites with no deaths; tail |
-| *R. psidioides* | 2014 mean dead (0.435) | `age_floor` (`rust_lag_half` prior only, or fitted if the 2018 extinct share is used) | 2018 extinct share; shares none / tail |
+| *R. psidioides* | 2014 mean dead (0.435); 2018 share of populations extinct (0.23) | `age_floor`, `rust_lag_half` (user: fit the lag) | shares none / tail |
 
 - For *R. rubescens*, the 2014 and 2016 means together identify the level and the lag. In T61 the
   2014 statistic held the fit down, but that was a fit without a lag, where an early death rate
@@ -88,7 +91,7 @@ now.
   3 years or more).
 - Priors: `age_floor` widened to [0, 0.5]. The current [0, 0.05] assumed adults die by damage, and
   42% loss in six years needs an annual adult risk of about 0.1 or more once the lag has passed.
-  `rust_lag_half` [0, 10] pressure-years. Both need CSV rows (rule 5).
+  `rust_lag_half` [0, 10] years. Both need CSV rows (rule 5).
 
 ## 5. Fixed demographic parameters and a shared spin-up
 
@@ -144,7 +147,17 @@ every draw), which assumed demographic parameters in the fit.
   E accumulates pressure; a cached spin-up and a full run give identical results; flowering by
   pressure as for *M. nodosa*.
 
-## 9. Decisions for the user
+## 9. Decisions (user, 2026-12-19)
+
+Answers: (1) site clock; (2) fit the lag for both species (for *R. psidioides* with the 2018 extinct
+share as the second statistic); (3) fixed demographic parameters and the cached spin-up, for now;
+(4) fire as section 6; (5) stage B built now as well, for the full comparison. Stage B fits the
+level, the lag and `rust_lag_site_sd`, on the stage A statistics plus the share of sites with no
+deaths. Fit sizes: 3,000 draws per species and stage, rejection at the nearest 5%, 100-draw
+fresh-seed checks on fresh stands (`runner/fit_simple.R`); projections `runner/range_simple.R`.
+
+Original questions:
+
 
 1. The rust hazard: the *M. nodosa* disease triangle × an exposure lag, with E counted from rust
    arrival at the site (shared by all plants there), as in section 3? Or per plant (time each plant

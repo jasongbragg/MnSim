@@ -1,6 +1,6 @@
 # Knowledge gaps exposed by modelling myrtle rust decline in *Rhodamnia rubescens* and *Rhodomyrtus psidioides*
 
-Status: draft, 2026-12-17, projections updated 2026-12-19 (methodological notes T40-T63). Written to support future research
+Status: draft, 2026-12-17, projections updated 2026-12-19 (methodological notes T40-T65). Written to support future research
 proposals. It contains no unpublished data: the range-wide comparison is referred to only as
 "independent range-wide data (private)".
 
@@ -224,6 +224,11 @@ enough sites to separate shared from site-level effects.
     A higher sparing floor (0.3) gave no acceptable fit, so no projection is reported for it.
   - *R. rubescens* (fit without between-site variation, on the loss by 2016 and the Olney stand):
     CR 97%, EN 3%; median decline 100%.
+- The stripped-back average-decline model (rust death with an exposure lag, on the *M. nodosa* form;
+  notes T64, T65), fitted to the mean death rates only: CR 100% for both species without between-site
+  variation, CR 99-100% with a site-varying lag; median decline above 99.8%; unchanged with fire
+  exposure 0.2 or 1.0. It fits the means as well as or better than the model above, but produces no
+  *R. psidioides* site extinctions by 2018 and does not reproduce the Olney stand.
 - These projections are the model's continuing-decline case (4.5). Because the fit brings deaths
   forward and the model keeps killing plants after the last survey, they are not a lower bound. The
   open question is the optimistic side: scenarios in which losses stop or slow after the die-off are
