@@ -3133,7 +3133,33 @@ cost to the loss by 2016; for rp its site sd sits at the prior edge and still yi
 sites. (e) What the model misses, to be stated plainly: whole-site loss of rp by 2018 (23% of sites;
 neither stage produces any), the rr Olney stand (A never; B rarely), the rr loss by 2016 (low), and
 the spared sites of rp. Choice between A and B left to the user; A is the simpler and gives the same
-category.
+category. (Decided 2026-12-20: stage A; T66.)
+
+**T66. Stage A adopted as the Rhodo- projection model; synthesis written** [decided, 2026-12-20]
+User 2026-12-20, after the T65 comparison and a look at the range-wide data (HAVPlot; private,
+scratchpad only): stage A "is fitting quite nicely... fit on one dataset, compares quite nicely to
+HAVPlot... can present the simplest model... use more detailed available data to show where it now
+misses, and light a path for future research... we have iterated close to a final formula for
+moving forward".
+Decided: (1) Stage A, the *M. nodosa* disease-triangle hazard times an exposure lag with no
+between-site variation and two fitted parameters per species, is the *Rhodo-* projection model. It
+replaces the damage-chain fits of T61-T63, whose projections are kept as the record of the earlier
+model. (2) Stage B, the site-varying lag, is reported as the first test of between-site variation.
+It stays built for when site-level data can fit it. (3) Presentation: the simplest model, fitted
+to the survey means only; the more detailed data (2014 site spread, Olney, 2018 extinctions,
+crowns, range-wide timing) show where it misses, and each miss is tied to a hypothesis and a
+research need. Synthesis: `docs/rhodo_average_decline.md`.
+Range-wide look (corroboration, not validation; the data were seen before this model was built,
+T58): 30 posterior draws x 20 populations, paired runs with and without rust, 2005-2019, model
+abundance converted to plot occupancy with the Poisson link and survey-year weights used before
+(T58, T61). Stage A comes closer than any earlier version for both species. It sits at the edge of
+the data's plausible range with somewhat less decline. For *R. rubescens* it shows the delay and
+then the drop after 2014. For *R. psidioides* the modelled decline still starts too early. Stage B
+is further from the data than A, because long-lag sites delay the range-wide decline. Numbers
+are not recorded in the repository (private data).
+Open, carried forward: post-die-off scenarios on stage A (`docs/design_pulse_scenario.md`, T62);
+a demographic sensitivity run, because the fixed demography makes the projection runs nearly
+uniform; fire exposure from vegetation-type fire rates (FESM).
 
 ## Decision log
 
@@ -3226,3 +3252,4 @@ category.
 | 2026-12-19 | T63 | R. psidioides sparing: base projection 100/100 runs CR 97%; half-life 1.5 and 6 yr give CR 89% and 93%; floor 0.3 has no acceptable fit (check mean dead 0.10), its projection not used; lost runs were out-of-memory kills |
 | 2026-12-19 | T64 | Direction (user): stripped-back average-decline model on the M. nodosa form; simple first; clonal stage kept; rust death with an exposure lag replaces the damage chain; demographic and fire parameters fixed; means only; docs/design_average_decline_model.md proposed |
 | 2026-12-20 | T65 | Average-decline model fitted (stages A, B) and projected: means fitted as well as or better than the current model; CR 99-100% for both species (current CR 97%); fire exposure 0.2-1.0 no effect; misses rp site extinctions by 2018 and the rr Olney stand; A vs B pending user |
+| 2026-12-20 | T66 | Stage A (exposure lag, no site variation, 2 fitted parameters) adopted as the Rhodo- projection model (user); stage B reported as the test of site variation; closest of all versions to the range-wide data (corroboration, numbers private); synthesis docs/rhodo_average_decline.md |

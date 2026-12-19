@@ -1,6 +1,7 @@
 # Knowledge gaps exposed by modelling myrtle rust decline in *Rhodamnia rubescens* and *Rhodomyrtus psidioides*
 
-Status: draft, 2026-12-17, projections updated 2026-12-19 (methodological notes T40-T65). Written to support future research
+Status: draft, 2026-12-17; revised 2026-12-20 for the adopted average-decline model (methodological notes T40-T66;
+synthesis `docs/rhodo_average_decline.md`). Written to support future research
 proposals. It contains no unpublished data: the range-wide comparison is referred to only as
 "independent range-wide data (private)".
 
@@ -12,10 +13,11 @@ For *R. rubescens* and *R. psidioides* it was fitted to the published field data
 and tree death (2014 site surveys, a 2016 resurvey, a fungicide exclusion trial, a 2018 status
 survey of *R. psidioides* populations).
 
-The fit for the IUCN projection works on numbers of plants: the model reproduces the cumulative
-loss of trees by the last survey (section 3). But the calibration also showed, repeatedly and
-across many model versions, a set of field patterns that a model in which rust damage drives
-death cannot produce. These failures are informative. Each points to a process that matters for
+The model adopted for the IUCN projection (notes T66) is the *M. nodosa* model with rust death
+switched on gradually after arrival (an exposure lag), fitted to the mean death rates only
+(section 3). It was reached after many richer model versions, including ones where crown damage
+drives death, had failed to reproduce a set of field patterns (notes T42-T63). The adopted model
+does not reproduce them either. These failures are informative. Each points to a process that matters for
 how these species decline, and that is currently unmeasured. This document lists them, states
 hypotheses that could explain them, and outlines a monitoring and measurement programme that
 would test those hypotheses.
@@ -39,14 +41,20 @@ what the model gets wrong.
 
 ## 3. What the model reproduces
 
-- **Cumulative loss of *R. rubescens* trees by 2016.** Field: 8% dead in 2014, and 37% of the
-  survivors dead by 2016, a cumulative loss of 42%. Fitted on that loss (notes T61), the model
-  gives 44% (10-90%: 28-59%) in runs with fresh random seeds.
-- **Mortality and population loss in *R. psidioides*.** Mean share dead per site 0.54 (field 0.44);
-  share of populations extinct by 2018 0.24 (field 0.23).
-- **Range-wide decline.** The fitted model was compared with independent range-wide data
-  (private) as corroboration. That comparison depends on an assumed link between plant numbers
-  and plot occupancy, so it is not a validation, and its results are not reported here.
+The adopted model (notes T64-T66) fits two parameters per species, the adult rust hazard and the
+lag, to mean death rates. Fresh-seed checks (median, 10-90%):
+
+- **Mean share of trees dead per site in 2014.** *R. rubescens* 0.090 (0.07-0.11; field 0.081);
+  *R. psidioides* 0.43 (0.39-0.49; field 0.435). The damage-driven model it replaces gave 0.25 for
+  *R. rubescens*.
+- **Delay, then rising death, in *R. rubescens*.** The fitted lag (half the full hazard reached
+  about 5 years after arrival) gives few deaths by 2014 and a steep rise after. The loss by 2016 is
+  low: 0.28 (0.23-0.35) against 0.42.
+- **Range-wide decline.** Compared with independent range-wide data (private) as corroboration, the
+  adopted model comes closer than any earlier version for both species. It still shows somewhat
+  less decline, and for *R. psidioides* an earlier start. The comparison depends on an assumed link
+  between plant numbers and plot occupancy, so it is not a validation, and its numbers are not
+  reported here.
 
 ## 4. What the model cannot reproduce
 
@@ -59,12 +67,11 @@ Each gap is stated with the evidence from the calibration (notes T-numbers in
 transparency 0.76; 79% of trees above 60%), but only 8% of trees dead. Over the next two years,
 37% of the survivors died.
 
-**Model.** Rust damage on a plant settles within about two years of arrival. Death risk then rises
-at a steady rate (a damage "debt" that builds while damage exceeds the plant's tolerance), so
-deaths spread out over time. When the model is made to match the total loss by 2016, it does so by
-bringing deaths forward: 25% dead by 2014 instead of 8%. Making the death risk a steeper function
-of accumulated damage (a Hill curve) did not create a pulse in any tested setting (T61, 175
-fresh-seed runs).
+**Model.** In the damage-driven versions, damage settled within about two years of arrival and the
+death risk then rose steadily, so deaths spread out: matched to the loss by 2016, they gave 25% dead
+by 2014 instead of 8% (T61). The adopted model puts the delay in directly, as a lag on rust death
+since arrival, shared by all sites. It reproduces the 2014 mean and most of the rise, but the lag is
+fitted, not explained: the model does not say what the plants are doing during the delay.
 
 **Why it matters.** The rate of decline in the first years after rust arrived understates later
 loss. An early survey can make a species look less threatened than it is.
@@ -74,9 +81,12 @@ loss. An early survey can make a species look less threatened than it is.
 **Field.** In 2014, 60% of *R. rubescens* sites had no dead trees, while 14% had more than 20%
 dead, under damage that was heavy almost everywhere.
 
-**Model.** Even with a site-level tolerance to damage that varies between sites (T52), the model
-gives 25% of sites without deaths when fitted to the 2016 loss. Deaths are spread too evenly
-across sites.
+**Model.** The adopted model has no between-site variation and gives 17% of sites without deaths.
+It also gives 9% mortality at the Olney trial stand (field 53%) and no *R. psidioides* population
+extinct by 2018 (field 23%). Earlier versions with site tolerance (T52) or episodic sparing (T63)
+did no better on the spared sites, and the persistent site effects carried lucky refuges into the
+projections. Letting the lag vary between sites (notes T65, stage B) gives 45% of sites without
+deaths, but no *R. psidioides* extinctions and a worse fit to the average loss.
 
 **Why it matters.** What makes one site survive and another collapse is the basis of any targeted
 protection or translocation. It also bears on the synchrony question in 4.1: why sites spared in
@@ -87,9 +97,9 @@ protection or translocation. It also bears on the synchrony question in 4.1: why
 **Field.** *R. rubescens* mean crown transparency 0.76 in 2014; *R. psidioides* 0.95, with most
 living trees almost leafless (T57). Plants persist for years with very little canopy.
 
-**Model.** Crowns that thin need high damage every year, and that same damage drives death. In the
-model, a thin crown and imminent death are the same thing: no tested setting produced bare but
-long-lived plants (T42-T58). The final fit ignores crown condition.
+**Model.** In the damage-driven versions, crowns that thinned needed high damage every year, and the
+same damage drove death: no tested setting produced bare but long-lived plants (T42-T58). The
+adopted model does not link crowns to death at all, and is not fitted to crown condition.
 
 **Why it matters.** Bare plants may be functionally dead (no flowering, no fruit) long before they
 die, so counts of living plants overstate the reproductive population. How long a bare plant can
@@ -111,8 +121,9 @@ populations already lost.
 
 **Field.** No data after 2016 (*R. rubescens*) or 2018 (*R. psidioides*) at the population level.
 
-**Model.** Damage stays above tolerance under persistent rust, so in the model the death rate
-never settles and populations decline to extinction within a few generations. Nothing in the data
+**Model.** Once the lag has passed, the rust hazard stays at its full level under persistent rust,
+so in the model the death rate never settles and populations decline to near extinction within a
+few generations. Nothing in the data
 constrains this part of the projection. In the model nothing levels the decline off: there is no
 recovery, no build-up of resistance in the population, and no refuge sites.
 
@@ -210,29 +221,27 @@ enough sites to separate shared from site-level effects.
 
 ## 7. Implications for the IUCN assessments
 
-- The projections rest on the fitted cumulative loss to the last survey, not on the model reproducing
-  every pattern.
+- The projections rest on the fitted mean death rates, not on the model reproducing every pattern.
 - How the decline continues after the observed die-off is unconstrained by data. The model
   projection, in which decline continues, should be read beside scenarios in which losses stop or
   slow (notes T61). Where all scenarios give the same category, the listing does not depend on this
   gap. Where they differ, the range of categories is the honest result.
-- Projection results (range-wide runs at full stand size, cells drawn by abundance with their fire
-  regime and rust pressure, parameters drawn from the fitted posterior; notes T61, T63), 100 runs each:
-  - *R. psidioides* (fit with episodic sparing of sites, notes T61): CR 97%, EN 3% of runs. Median
-    decline over the A4 window 99.8% (10% of runs below 94%); generation length 35 years (10-90%:
-    32-54). With the assumed sparing half-life halved or doubled (1.5 or 6 years), CR 89% and 93%.
-    A higher sparing floor (0.3) gave no acceptable fit, so no projection is reported for it.
-  - *R. rubescens* (fit without between-site variation, on the loss by 2016 and the Olney stand):
-    CR 97%, EN 3%; median decline 100%.
-- The stripped-back average-decline model (rust death with an exposure lag, on the *M. nodosa* form;
-  notes T64, T65), fitted to the mean death rates only: CR 100% for both species without between-site
-  variation, CR 99-100% with a site-varying lag; median decline above 99.8%; unchanged with fire
-  exposure 0.2 or 1.0. It fits the means as well as or better than the model above, but produces no
-  *R. psidioides* site extinctions by 2018 and does not reproduce the Olney stand.
-- These projections are the model's continuing-decline case (4.5). Because the fit brings deaths
-  forward and the model keeps killing plants after the last survey, they are not a lower bound. The
-  open question is the optimistic side: scenarios in which losses stop or slow after the die-off are
-  proposed (`docs/design_pulse_scenario.md`) but not yet run.
+- Projection results from the adopted model (notes T65, T66; range-wide runs at full stand size,
+  cells drawn by abundance with their fire regime and rust pressure, parameters drawn from the
+  fitted posterior), 100 runs each:
+  - *R. rubescens*: CR 100%; decline over the A4 window 99.93% in the lowest run; generation length
+    66 years (the 100-year window cap binds).
+  - *R. psidioides*: CR 100%; decline 99.66% in the lowest run; generation length 39 years (cap
+    binds).
+  - Unchanged with fire exposure 0.2 or 1.0; with the lag varying between sites, CR 99-100%.
+  - The earlier damage-driven fits (T61, T63) gave CR 97%, EN 3% for both species, with a tail of
+    runs at 72-94% decline.
+- With demography fixed and no site variation, the runs are nearly uniform. Uncertainty in the
+  demographic parameters is not carried into the projection. A sensitivity run is planned.
+- These projections are the model's continuing-decline case (4.5). Because the model keeps killing
+  plants after the last survey, they are not a lower bound. The open question is the optimistic
+  side: scenarios in which losses stop or slow after the die-off are proposed
+  (`docs/design_pulse_scenario.md`) but not yet run.
 
 ## References
 
