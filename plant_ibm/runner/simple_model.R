@@ -13,6 +13,12 @@ SIMPLE_CHECK_SEED <- 20261222L
 
 SIMPLE_KEYS <- list(A = c("rust_dose_response__age_floor", "rust_lag_half"),
                     B = c("rust_dose_response__age_floor", "rust_lag_half", "rust_lag_site_sd"))
+# Demographic and clonal parameters held fixed in the fit (design note section 5), drawn on their
+# priors in the demographic sensitivity of the projections (runner/range_simple.R demog; notes T67).
+SIMPLE_DEMOG_KEYS <- c("weibull_lambda", "senescence_dose_response__max_effect",
+                       "senescence_dose_response__half_sat", "juv_decline_dose_response__max_effect",
+                       "R_max", "K_half", "age_first_flower_mean", "sucker_rate",
+                       "rootstock_hazard_no_canopy")
 # Means only (stage A; user 2026-12-19); stage B adds the share of sites with no deaths, the
 # between-site pattern the site-varying lag is meant to give.
 SIMPLE_STATS <- list(

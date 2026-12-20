@@ -11,6 +11,11 @@ rust-affected species: *Rhodamnia rubescens*, *Rhodomyrtus psidioides*, *Archirh
 
 The work plan, with checklists, is in `PLAN.md`. Work on one phase at a time and tick items off as they are done.
 
+## Where to pick up
+Read the "Where things stand" section at the top of `PLAN.md` first. It says what is done, what is
+open and what is next. The decision log is `docs/methodological_notes.md`; the latest entries are at
+the end, just before its "Decision log" table.
+
 ## Repo layout
 - `plant_ibm/` — the IBM code
 - `species/` — one YAML parameter file per species (created in Phase 2/4): parameters, rust-pressure

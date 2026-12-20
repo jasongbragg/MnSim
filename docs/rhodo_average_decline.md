@@ -192,10 +192,11 @@ stays, switched off at defaults that leave runs unchanged.
   (`docs/design_pulse_scenario.md`, decisions pending). If they give the same category, the listing
   does not depend on this gap. If they differ, the range of categories is the result.
 - **The runs are more uniform than before.** With demography fixed and no site variation, declines
-  sit at 99.7-99.99% with almost no spread, and the uncertainty in demographic parameters is not
-  carried into the projection. With every run more than 19 points above the CR threshold of 80%,
-  the category is unlikely to depend on it, but this has not been tested. A demographic
-  sensitivity run is a next step.
+  sit at 99.7-99.99% with almost no spread. Drawing the nine demographic and clonal parameters on
+  their priors (notes T67) leaves CR at 100% for both species. The lowest decline is 99.2%
+  (*R. rubescens*) and 98.0% (*R. psidioides*), and generation length widens (10-90%: 48-100 and
+  28-54 yr). The main driver is the death rate of rootstocks without a canopy. The category does not
+  depend on demography within its priors.
 - **Generation length** for a clonal species (39 yr for *R. psidioides*, against 15 expected; T26)
   sets the window. Here the 100-year cap binds for both species, so the window does not change
   with it.

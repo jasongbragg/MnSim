@@ -3161,6 +3161,31 @@ Open, carried forward: post-die-off scenarios on stage A (`docs/design_pulse_sce
 a demographic sensitivity run, because the fixed demography makes the projection runs nearly
 uniform; fire exposure from vegetation-type fire rates (FESM).
 
+**T67. Demographic sensitivity of the stage A projections** [result, 2026-12-20]
+Question (T65, T66): with demography fixed, the stage A projection runs are nearly uniform. Does
+the category depend on the demographic values? Run: `runner/range_simple.R 100 4 A demog`. Each run
+draws the nine demographic and clonal parameters held fixed in the fit (`SIMPLE_DEMOG_KEYS`,
+`runner/simple_model.R`: weibull_lambda, senescence max_effect and half_sat, juvenile decline
+max_effect, R_max, K_half, age_first_flower_mean, sucker_rate, rootstock_hazard_no_canopy)
+uniformly on the species file's priors. The rust parameters come from the stage A posterior, which
+was fitted with demography fixed, so this tests the projection's robustness and is not a joint refit.
+Output: `results/range_simple/<slug>_A_demog/`.
+
+| | CR | decline: lowest / 1% / 10% / median | T_g, 10-50-90% |
+|---|---|---|---|
+| R. rubescens | 100% | 99.15 / 99.30 / 99.85 / 100.0 | 48 / 77 / 100 yr |
+| R. psidioides | 100% | 98.04 / 98.42 / 99.56 / 99.96 | 28 / 41 / 54 yr |
+
+The strongest driver of decline is `rootstock_hazard_no_canopy` (Spearman with decline 0.83 rr, 0.47
+rp). Every other parameter is at |0.23| or below. Generation length now varies widely, but the
+100-yr window cap binds whenever T_g > 33 yr, which is nearly every run. In 55 rr runs (1 rp run)
+the T_g estimation window was short relative to the run's T_g (`check_tg_windows()`). That affects
+the T_g estimate, not the capped A4 window.
+Reading: the category does not depend on the demographic values within their priors. Demographic
+uncertainty widens generation length but moves the decline by at most 2 points, against a margin of
+about 18 points above the CR threshold. The uniformity of the stage A runs (T65) is not hiding a
+category risk. What remains category-relevant is the post-die-off trajectory (T62).
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -3253,3 +3278,4 @@ uniform; fire exposure from vegetation-type fire rates (FESM).
 | 2026-12-19 | T64 | Direction (user): stripped-back average-decline model on the M. nodosa form; simple first; clonal stage kept; rust death with an exposure lag replaces the damage chain; demographic and fire parameters fixed; means only; docs/design_average_decline_model.md proposed |
 | 2026-12-20 | T65 | Average-decline model fitted (stages A, B) and projected: means fitted as well as or better than the current model; CR 99-100% for both species (current CR 97%); fire exposure 0.2-1.0 no effect; misses rp site extinctions by 2018 and the rr Olney stand; A vs B pending user |
 | 2026-12-20 | T66 | Stage A (exposure lag, no site variation, 2 fitted parameters) adopted as the Rhodo- projection model (user); stage B reported as the test of site variation; closest of all versions to the range-wide data (corroboration, numbers private); synthesis docs/rhodo_average_decline.md |
+| 2026-12-20 | T67 | Demographic sensitivity of stage A (9 demographic/clonal parameters drawn on priors, rust from posterior): CR 100% both species, lowest decline 99.2% rr / 98.0% rp; rootstock hazard the main driver; category robust to demography |

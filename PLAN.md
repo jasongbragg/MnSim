@@ -8,6 +8,28 @@ parameters set rather than fitted. *U. australis* (added 2026-11-20, notes T16) 
 rainforest species with no seedling recruitment and strong fire × rust data; it needs the clonal
 stage (Phase 3) before it can run.
 
+## Where things stand (read this first in a new session)
+
+Updated 2026-12-20. Branch `multispecies`; `main` has not moved since the branch point (2026-11-05).
+
+- ***M. nodosa*** is behaviourally unchanged: the Phase 1 regression harness reproduces the frozen
+  outputs in `tests/reference/` exactly, and its values now live in `species/m_nodosa.yaml` with
+  citations in `data/m_nodosa_params.csv`. Its open items are in `ROADMAP.md` (the original
+  *M. nodosa* plan, Phases 1-4). Next phase of work (user, 2026-12-20): **return to *M. nodosa***, on
+  this branch, with every species in the same format and nomenclature (planning in progress).
+- ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
+  average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
+  demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
+  `docs/knowledge_gaps.md`. Projections CR 100% for both species, robust to fire exposure and to
+  demography drawn on its priors (notes T67). The stage A settings are applied by
+  `simple_variant()` in `plant_ibm/runner/simple_model.R`, not yet written into the species YAMLs.
+- **Open for the Rhodo- species:** post-die-off
+  scenarios (`docs/design_pulse_scenario.md`, user decisions pending); fire exposure from FESM; Phase 6
+  committee-mode comparison; Phase 7 independent check.
+- **Not started:** *A. beckleri*, *D. humile*, *B. leptopetala*, *U. australis*.
+- Running long jobs: range runs at full stand size need about 2.5 GB per R worker; use at most 4-5
+  workers on a 15 GB machine (notes T63). Tests: `cd plant_ibm && /opt/R/4.3.1/bin/Rscript tests/testthat.R`.
+
 ---
 
 ## Phase 0 — Setup  [you]

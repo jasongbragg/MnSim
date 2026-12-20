@@ -236,8 +236,9 @@ enough sites to separate shared from site-level effects.
   - Unchanged with fire exposure 0.2 or 1.0; with the lag varying between sites, CR 99-100%.
   - The earlier damage-driven fits (T61, T63) gave CR 97%, EN 3% for both species, with a tail of
     runs at 72-94% decline.
-- With demography fixed and no site variation, the runs are nearly uniform. Uncertainty in the
-  demographic parameters is not carried into the projection. A sensitivity run is planned.
+- With demography fixed and no site variation, the runs are nearly uniform. With the demographic
+  and clonal parameters drawn on their priors (notes T67), CR stays at 100% for both species (lowest
+  decline 98.0%). The death rate of rootstocks without a canopy (4.4, H5) is the main driver.
 - These projections are the model's continuing-decline case (4.5). Because the model keeps killing
   plants after the last survey, they are not a lower bound. The open question is the optimistic
   side: scenarios in which losses stop or slow after the die-off are proposed
