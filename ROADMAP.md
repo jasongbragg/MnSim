@@ -1,5 +1,8 @@
 # MnSim roadmap: to a completed IUCN A4 assessment for *Melaleuca nodosa*
 
+> **Superseded 2026-12-21:** the open items below continue on the `multispecies` branch as Phase 8
+> of `PLAN.md`, on the tools shared by all species (notes T68). This file is kept for its history.
+
 Status as of November 2026. Tick items off as they land; add the commit or
 date after each. Assumptions and decisions: `docs/methodological_notes.md`.
 

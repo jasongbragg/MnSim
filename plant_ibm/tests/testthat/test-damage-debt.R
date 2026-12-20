@@ -40,12 +40,12 @@ test_that("off (unset or 'none') is the model without debt, death for death", {
   expect_true("mean_debt" %in% names(c1$census))
 })
 
-test_that("M. nodosa leaves it off; both Rhodo- species switch it on, level curve off (T58)", {
+test_that("M. nodosa and the Rhodo- stage A files leave it off (T68; on from T58 to T67)", {
   expect_null(load_species("m_nodosa", root = repo_root)$damage_debt)
   for (sp in c("r_rubescens", "r_psidioides")) {
     s <- load_species(sp, root = repo_root)
-    expect_identical(s$damage_debt, "accumulate")
-    expect_identical(s$damage_mortality_dose_response$max_effect, 0)
+    expect_null(s$damage_debt)                                     # none, the default
+    expect_null(s$damage_mortality_dose_response)                  # damage chain not in the file
   }
 })
 

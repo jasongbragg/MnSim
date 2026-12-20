@@ -67,6 +67,7 @@ test_that("the Rhodo- species files build from the CSV and load, settings cited 
     expect_identical(c(a$year_spinup, a$year_gentime_start, a$year_gentime_end), win[[s]])
     expect_identical(unlist(cfg$spatial$range_box), c(lon_min = 148, lon_max = 155, lat_min = -38, lat_max = -23))
     expect_identical(cfg$params$clonal_mode, "genet")
-    expect_identical(cfg$params$rust_hazard_mode, "damage")
+    expect_null(cfg$params$rust_hazard_mode)                # instant, the default (stage A; notes T68)
+    expect_identical(cfg$params$rust_lag_mode, "exposure_hill")
   }
 })

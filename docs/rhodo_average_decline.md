@@ -71,8 +71,11 @@ Fixed rather than fitted:
   projections do not respond to it (section 5).
 - **Between-site variation**: none (`rust_site_sd`, site tolerance, sparing all 0).
 
-As built, the species files keep the earlier settings (mode none). The average-decline settings are
-applied by `simple_variant()` in `runner/simple_model.R`, so earlier runs remain reproducible.
+These settings are in the species files (`species/r_rubescens.yaml`, `species/r_psidioides.yaml`;
+notes T68). There `rust_dose_response$age_floor` and `rust_lag_half` hold the posterior medians, for
+single runs. The fit and range runners also apply them through `simple_variant()` in
+`runner/simple_model.R`, which changes nothing on these files. Runs before T68 used the damage-mode
+files plus `simple_variant()`; they give identical results.
 
 ## 4. Fitting
 

@@ -10,19 +10,21 @@ stage (Phase 3) before it can run.
 
 ## Where things stand (read this first in a new session)
 
-Updated 2026-12-20. Branch `multispecies`; `main` has not moved since the branch point (2026-11-05).
+Updated 2026-12-21. Branch `multispecies`, pushed to GitHub (not merged into `main`, by choice:
+user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
 
 - ***M. nodosa*** is behaviourally unchanged: the Phase 1 regression harness reproduces the frozen
   outputs in `tests/reference/` exactly, and its values now live in `species/m_nodosa.yaml` with
   citations in `data/m_nodosa_params.csv`. Its open items are in `ROADMAP.md` (the original
-  *M. nodosa* plan, Phases 1-4). Next phase of work (user, 2026-12-20): **return to *M. nodosa***, on
-  this branch, with every species in the same format and nomenclature (planning in progress).
+  *M. nodosa* plan, Phases 1-4), now taken over by **Phase 8** below. Next phase of work (user,
+  2026-12-20/21): **return to *M. nodosa***, on this branch, with every species in the same format
+  and nomenclature. Start with Phase 8a.
 - ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
   average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
   demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
   `docs/knowledge_gaps.md`. Projections CR 100% for both species, robust to fire exposure and to
-  demography drawn on its priors (notes T67). The stage A settings are applied by
-  `simple_variant()` in `plant_ibm/runner/simple_model.R`, not yet written into the species YAMLs.
+  demography drawn on its priors (notes T67). The stage A settings are in the species files
+  (`species/r_rubescens.yaml`, `species/r_psidioides.yaml`; notes T68).
 - **Open for the Rhodo- species:** post-die-off
   scenarios (`docs/design_pulse_scenario.md`, user decisions pending); fire exposure from FESM; Phase 6
   committee-mode comparison; Phase 7 independent check.
@@ -213,6 +215,59 @@ likelihood over simulated sites). Decide whether that stays the M. nodosa route 
 ## Phase 7 — Independent check  [fresh agent session]
 - [ ] Start a new Claude Code session with no history. Prompt: *"Check every value in species/*.yaml against data/rust_species_params.csv and the cited source. Report mismatches, unsourced values and priors without a reason. Do not edit anything."*
 - [ ] [you] Resolve the findings; update `docs/methodological_notes.md`
+
+## Phase 8 — Return to *M. nodosa* on the shared tools  [agent builds, you judge]
+
+Decided 2026-12-21 (user): continue *M. nodosa* on this branch, not in the earlier browser and
+GitHub workflow, so that every species shares one model, one file format and one nomenclature.
+This phase takes over the open items of `ROADMAP.md` (the original *M. nodosa* plan, kept for its
+history). The general model already holds *M. nodosa* as a special case: `rust_hazard_mode`
+instant with `rust_lag_mode` none is the *M. nodosa* model, and the Rhodo- stage A model is the
+same with the lag on (notes T66, T68).
+
+**8a. One format** (no change to *M. nodosa* behaviour: the regression harness must stay exact)
+- [ ] [agent] Audit *M. nodosa*-only code paths against the shared ones and list them, with a
+  proposal for each: `runner/pegg_sites.R` and `runner/pegg_validation.R` (Pegg fitting) against the
+  survey fit framework (`runner/fit_simple.R`, `runner/abc_waves.R`); `talk/make_talk_figures.R`
+  against `runner/range_ensemble.R`; any constant still in `params.R` that is not in
+  `species/m_nodosa.yaml` or `config/`. Note every name that differs between species for the same thing
+- [ ] [agent] Make the fit runners take a species' statistics from its validation file
+  (`species/<sp>_validation.yaml`) in place of the Rhodo-specific lists in `runner/simple_model.R`, so
+  one fit runner serves all species. Design note first if it changes model structure (rule 7)
+- [ ] [agent] Rename the "simple" runners to say what they are (e.g. the fit and the range runs of
+  a species' file and posterior), keeping the old names as thin wrappers until the docs are updated
+
+**8b. Fitting** (ROADMAP Phase 2)
+- [ ] [agent] Refit *M. nodosa* to the seven Pegg plots with the shared ABC (cached spin-up,
+  rejection ABC, local-linear adjustment, fresh-stand checks), in place of the grid search. Fitted:
+  resprout rust mortality (`rust_dose_response$resprout$max_effect`) and the between-site term
+- [ ] [both] **Does *M. nodosa* need the exposure lag?** Compare lag off (the current model) and
+  on, on the Pegg plots. A lag fitted near zero keeps *M. nodosa* as it is; a clear lag would bring
+  it into line with the Rhodo- species. Decide with the user which form goes forward
+- [ ] [both] Where the between-site term acts (ROADMAP item; the interim persistent site effect
+  was best at the grid edge). Compare with the Rhodo- stage B result (site-varying lag; notes T65)
+- [ ] [you] Per-tree data from G. Pegg (requested Nov 2026); refit when they arrive
+- [ ] [agent] Flowering target (ROADMAP): share of surviving resprouters flowering by year after
+  fire, against the pre-rust ~0.7; check the flowering and fruit settings use the same names and
+  meaning as the Rhodo- species (`rust_flower_dose_response`, `rust_recruit_dose_response`)
+
+**8c. Projections and scenarios** (ROADMAP Phase 1)
+- [ ] [agent] Range ensemble with the new site table and the shared fire tables (ROADMAP
+  `results/range_v2/`), through `runner/range_ensemble.R` with draws from the new posterior
+- [ ] [agent] Fire, fire exposure and demography sensitivity as for the Rhodo- species (notes T65, T67)
+- [ ] [both] Planned-burn scenarios (second fire process; ROADMAP 1a, notes D5). Shared with the
+  Rhodo- species, which also need fire exposure from FESM: design once for all species
+- [ ] [agent] Optional: the spread among SDM ensemble members carried into the runs (ROADMAP 1b)
+- [ ] [you] Resistance (ROADMAP 1c): parked until the screening is published. Code uses
+  placeholders from the species file only (rule 1)
+
+**8d. Sensitivity and write-up** (ROADMAP Phases 3-4; overlaps Phase 6)
+- [ ] [agent] Morris screen, then Sobol on the top parameters, on the A4 outputs; the ranked list
+  of what to measure. Use one set-up for all species (Phase 6)
+- [ ] [agent] A synthesis note like `docs/rhodo_average_decline.md`: the model, the fit, the
+  projections, what the data leave open, and the research each gap needs
+- [ ] [both] Final ensemble, robustness checks (flowering-only count, with and without
+  resistance, no-rust counterfactual, averaging window) and the methods write-up
 
 ---
 

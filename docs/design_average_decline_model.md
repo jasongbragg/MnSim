@@ -3,8 +3,8 @@
 Status: **approved by the user 2026-12-19 and built** (notes T64; decisions in section 9). Stage A and
 stage B both fitted and compared (user: build stage B too, for the full comparison). Results
 2026-12-20 in notes T65: CR 99-100% for both species, fire exposure no effect. Stage A adopted (T66);
-synthesis in `docs/rhodo_average_decline.md`. As built, the settings in section 8's species-file list
-are applied by `simple_variant()` (`runner/simple_model.R`); the species files keep mode none.
+synthesis in `docs/rhodo_average_decline.md`. Section 8's species-file settings are in the Rhodo-
+species files since 2026-12-21 (notes T68); `simple_variant()` (`runner/simple_model.R`) still sets them in the runners.
 
 ## 1. Principle
 

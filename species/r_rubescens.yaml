@@ -1,6 +1,6 @@
 # species/r_rubescens.yaml
 #
-# Rhodamnia rubescens: generated on 2026-12-19 by scripts/csv_to_yaml.R from data/rust_species_params.csv.
+# Rhodamnia rubescens: generated on 2026-12-21 by scripts/csv_to_yaml.R from data/rust_species_params.csv.
 # Do not edit by hand: change the CSV rows and regenerate (notes T22).
 # Each value cites its CSV row (species + parameter = the path joined with '__')
 # or is a prior whose range and reason come from that row (CLAUDE.md rule 5).
@@ -363,7 +363,7 @@ params:
     derived: rust_anchor
     cite: rust_species_params.csv
   rust_site_sd:
-    value: 1.0
+    value: 0.0
     prior: yes
     min: 0.0
     max: 3.0
@@ -371,10 +371,11 @@ params:
       to each species'' own data in Phase 5. Strong between-site spread in mortality
       (R. rubescens deaths at 18 of 43 sites; R. psidioides sites ~50-100% dead; site_mortality_distribution,
       site_mortality_by_site). M. nodosa: 0, interim fit ~2 (V6). Fitted to the per-site
-      tables'
+      tables. Value 0 in stage A (notes T66, T68): no persistent between-site variation;
+      the range is kept for the stage B and earlier fits'
     cite: rust_species_params.csv
   damage_tolerance_site_sd:
-    value: 1.0
+    value: 0.0
     prior: yes
     min: 0.0
     max: 2.0
@@ -387,7 +388,8 @@ params:
       0.763, 79% of trees >60%) with site mortality 0-73% (site_mortality_distribution,
       site_mortality_by_site); both species ''susceptible to drought and frost'' (Carnegie
       et al. 2016). 0 = no site variation in tolerance. Fitted to the per-site tables
-      and Olney (notes T50-T52)'
+      and Olney (notes T50-T52). Value 0 in stage A (notes T66, T68): no persistent
+      between-site variation; the range is kept for the stage B and earlier fits'
     cite: rust_species_params.csv
   damage_tolerance_year_sd:
     value: 0.0
@@ -413,10 +415,10 @@ params:
     value: 0.5
     cite: rust_species_params.csv
   rust_lag_mode:
-    value: none
+    value: exposure_hill
     cite: rust_species_params.csv
   rust_lag_half:
-    value: 4.0
+    value: 5.4
     prior: yes
     min: 0.0
     max: 10.0
@@ -424,7 +426,9 @@ params:
       at which rust death reaches half its full level. R. rubescens: 8% of surveyed
       trees dead 4 yr after arrival, 42% by 6 yr (Carnegie et al. 2016; NSW TSSC 2018);
       Olney trees died after about 3 yr of heavy damage (Carnegie et al. 2016). Fitted
-      in the average-decline fit; unused when rust_lag_mode is none'
+      in the average-decline fit; unused when rust_lag_mode is none. Value: the stage
+      A posterior median (notes T65, T66, T68); fits and projections sample the range
+      or the posterior, not this value'
     cite: rust_species_params.csv
   rust_lag_hill:
     value: 4.0
@@ -458,7 +462,7 @@ params:
         Extremely Susceptible (susceptibility_class). M. nodosa 0.3 [0.1, 0.6]
       cite: rust_species_params.csv
     age_floor:
-      value: 0.01
+      value: 0.42
       prior: yes
       min: 0.0
       max: 0.5
@@ -468,7 +472,9 @@ params:
         after the lag. Was [0, 0.05], set by the user 2026-12-07; same prior for both
         Rhodo- species, fitted to each species'' own data in Phase 5. Damage mode:
         adults die mainly through crown damage, so the memoryless adult hazard is
-        low (notes T19, decision 2). M. nodosa 0.025 [0, 0.1]'
+        low (notes T19, decision 2). M. nodosa 0.025 [0, 0.1]. Value: the stage A
+        posterior median (notes T65, T66, T68); fits and projections sample the range
+        or the posterior, not this value'
       cite: rust_species_params.csv
     age_half_sat:
       value: 2.0
@@ -548,112 +554,14 @@ params:
           value (the linear form ignores hill)'
         cite: rust_species_params.csv
   rust_hazard_mode:
-    value: damage
+    value: instant
     cite: rust_species_params.csv
-  damage_gain_dose_response:
-    max_effect:
-      value: 0.9
-      prior: yes
-      min: 0.5
-      max: 1.0
-      reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
-        to each species'' own data in Phase 5. Untreated Olney trees held crown damage
-        at ~0.76-0.83 (transparency 0.83-0.88, baseline 0.30; olney_untreated_trajectory)
-        against recovery ~0.85: needs an annual gain of ~0.8 at the anchor'
-      cite: rust_species_params.csv
-    form:
-      value: saturating
-      prior: yes
-      choices:
-        - saturating
-      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
-        to each species' own data in Phase 5. Extremely susceptible species saturate
-        at moderate pressure; a linear form cannot reach the ~0.8 annual gain implied
-        at Olney (max_effect <= 1, effective susceptibility ~0.56)
-      cite: rust_species_params.csv
-    half_sat:
-      value: 0.2
-      prior: yes
-      min: 0.05
-      max: 1.0
-      reason: Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
-        to each species' own data in Phase 5. No data; with max_effect 0.9 gives a
-        gain of ~0.66 at mean effective susceptibility at the anchor
-      cite: rust_species_params.csv
-    hill:
-      value: 1.0
-      prior: yes
-      min: 1.0
-      max: 1.0
-      reason: 'Inactive: the saturating form ignores hill; fixed at this value'
-      cite: rust_species_params.csv
-  damage_recovery:
-    value: 0.85
-    prior: yes
-    min: 0.5
-    max: 0.95
-    reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
-      to each species'' own data in Phase 5. Fungicide-treated Olney trees recovered
-      ~0.8-0.95 of crown damage per year (olney_treated_recovery; notes T20). Range
-      from the data, replacing T19''s condition that it include 0 (decided 2026-12-07,
-      notes T30). R. psidioides: from R. rubescens (T20, decision 5)'
-    cite: rust_species_params.csv
-  damage_mortality_dose_response:
-    max_effect:
-      value: 0.0
-      cite: rust_species_params.csv
-    form:
-      value: sigmoid
-      prior: yes
-      choices:
-        - sigmoid
-      reason: 'Set by the user 2026-12-07; same prior for both Rhodo- species, fitted
-        to each species'' own data in Phase 5. Death once the crown is mostly gone
-        (olney_untreated_trajectory): a threshold-like rise with damage'
-      cite: rust_species_params.csv
-    half_sat:
-      value: 0.8
-      cite: rust_species_params.csv
-    hill:
-      value: 8.0
-      cite: rust_species_params.csv
   damage_debt:
-    value: accumulate
-    cite: rust_species_params.csv
-  damage_tolerance:
-    value: 0.6
-    prior: yes
-    min: 0.2
-    max: 0.9
-    reason: 'Set by the user 2026-12-11 as [0.2, 0.8] (T50), upper end raised to 0.9
-      by the user 2026-12-14 (T58: living R. psidioides crowns averaged damage ~0.83
-      in 2014, T57); same prior for both Rhodo- species. Crown damage a plant can
-      sustain indefinitely; varies between sites through damage_tolerance_site_sd
-      (logit shift). Olney and the surveys together separate it from damage_reserve
-      (T50)'
-    cite: rust_species_params.csv
-  damage_reserve:
-    value: 2.0
-    prior: yes
-    min: 0.5
-    max: 6.0
-    reason: Set by the user 2026-12-11 (T50), kept 2026-12-14 (T58); same prior for
-      both Rhodo- species. Damage-years above the tolerance at which the rust death
-      risk reaches 1. R. psidioides lost over half its trees within 2-3 yr of rust
-      at damage ~0.9 (tree_mortality_2014), needing ~1-3 if tolerance is 0.3-0.6;
-      upper end allows a slower species
+    value: none
     cite: rust_species_params.csv
   rust_flower_dose_response:
     max_effect:
-      value: 0.95
-      prior: yes
-      min: 0.5
-      max: 1.0
-      reason: 'Set by the user 2026-12-07; same for both species. Driver: crown damage
-        D (rust_flower_driver damage, T21/T24). R. psidioides: no flowering or seed
-        since 2010 (fruit_production_post_rust); R. rubescens: severe decline in fruit
-        production since 2012 (fruit_production_trend, low confidence); Olney trial
-        trees produced no flowers or fruit (possibly below reproductive size)'
+      value: 0.0
       cite: rust_species_params.csv
     form:
       value: sigmoid
@@ -681,7 +589,7 @@ params:
         8 = near step at half_sat
       cite: rust_species_params.csv
   rust_flower_driver:
-    value: damage
+    value: pressure
     cite: rust_species_params.csv
   rust_recruit_dose_response:
     max_effect:

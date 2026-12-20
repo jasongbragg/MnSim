@@ -13,6 +13,38 @@ FIT_KEYS <- c("damage_gain_dose_response__half_sat", "damage_gain_dose_response_
               "age_first_flower_mean", "R_max", "damage_tolerance", "damage_reserve",
               "damage_tolerance_site_sd")
 
+# The Rhodo- species files select the stage A model since notes T68. The damage-mode fits and
+# screens (T40-T63: this file, runner/abc_waves.R, runner/morris_survey.R) need the earlier files:
+# damage_mode_root() writes a separate root (config, data, species) whose copy of
+# data/rust_species_params.csv holds these values (the rows' values before T68) and whose species
+# files are built from it by scripts/csv_to_yaml.R. Pass it as 'root'. The repository is not changed.
+# For the command-line runs, write it to a lasting directory (dir = ...) and set MNSIM_ROOT to it
+# (runner/fit_sparing.R takes '..' as its root and needs that line changed). Not yet tried end to end.
+DAMAGE_MODE_SET <- list(rust_hazard_mode = "damage", damage_debt = "accumulate", rust_flower_driver = "damage",
+                        rust_flower_dose_response__max_effect = "0.95", rust_lag_mode = "none",
+                        rust_site_sd = "1", damage_tolerance_site_sd = "1",
+                        rust_dose_response__age_floor = "0.01", rust_lag_half = "4")
+damage_mode_root <- function(slugs = c("r_rubescens", "r_psidioides"), root = mnsim_root(),
+                             dir = tempfile("mnsim_damage_")) {
+  dir.create(file.path(dir, "species"), recursive = TRUE)
+  for (d in c("config", "data")) file.copy(file.path(root, d), dir, recursive = TRUE)
+  c2y <- new.env(); sys.source(file.path(root, "scripts", "csv_to_yaml.R"), envir = c2y)
+  f <- file.path(dir, "data", "rust_species_params.csv")
+  d <- utils::read.csv(f, colClasses = "character", check.names = FALSE)
+  for (s in slugs) for (k in names(DAMAGE_MODE_SET)) {
+    i <- which(d$species == c2y$SPECIES[[s]] & d$parameter == k & d$role == "parameter")
+    if (length(i) != 1L) stop("damage-mode set: no single row for ", s, " ", k)
+    d$value[i] <- DAMAGE_MODE_SET[[k]]
+  }
+  utils::write.csv(d, f, row.names = FALSE)
+  for (s in slugs) {
+    r <- suppressWarnings(c2y$build_species_yaml(s, dir))
+    if (!r$ok) stop("damage-mode build of ", s, " has gaps: ", paste(r$gaps$key, collapse = ", "))
+    writeLines(r$text, file.path(dir, "species", paste0(s, ".yaml")))
+  }
+  dir
+}
+
 # Seeds of the T58 checks (wave 1). Later waves use seed + 250000 with a draw step of 2e5, so no
 # survey seed of a later wave equals one of wave 1 (step 1e6) and the per-site offsets (< 1e5 +
 # 100) of two draws never overlap.

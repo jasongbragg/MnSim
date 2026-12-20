@@ -8,8 +8,10 @@ source(file.path(repo_root, "scripts", "targets.R"))
 source(file.path(proj_root, "runner", "olney_validation.R"))
 source(file.path(proj_root, "runner", "survey_sites.R"))
 source(file.path(proj_root, "runner", "morris_survey.R"))
+source(file.path(proj_root, "runner", "fit_survey.R"))
 
-rr <- species_config("r_rubescens", root = repo_root)
+# The screen was of the damage-mode model: the files as before notes T68 (damage_mode_root)
+rr <- species_config("r_rubescens", root = damage_mode_root("r_rubescens", root = repo_root))
 
 test_that("factors are the ranged numeric priors, without site-set fire values", {
   set.seed(1)

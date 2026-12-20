@@ -27,3 +27,18 @@ test_that("the variant sets the M. nodosa-form rust settings and turns site vari
   expect_identical(q$sparing_rate, 0); expect_identical(q$rust_site_sd, 0)
   expect_identical(q$rust_lag_mode, "exposure_hill")
 })
+
+test_that("the Rhodo- species files carry the stage A settings: the variant changes nothing (notes T68)", {
+  set.seed(1)
+  for (s in c("r_rubescens", "r_psidioides")) {
+    p <- species_config(s, root = normalizePath(file.path(proj_root, "..")))$params
+    p$N0 <- 300L; p$clonal_founder_genets <- 60L; p$n_years <- 20L; p$rust_start_year <- 2000
+    p$rust_pressure <- 1; p$seed <- 3L
+    a <- run_simulation(p, year0 = 1985)
+    b <- run_simulation(simple_variant(p), year0 = 1985)
+    expect_identical(a, b)
+    expect_identical(p$rust_lag_mode, "exposure_hill")
+    p0 <- p; p0$rust_pressure <- 0
+    expect_false(identical(a$census, run_simulation(p0, year0 = 1985)$census))   # rust is live
+  }
+})

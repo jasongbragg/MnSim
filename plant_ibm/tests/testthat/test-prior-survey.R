@@ -9,8 +9,10 @@ source(file.path(proj_root, "runner", "olney_validation.R"))
 source(file.path(proj_root, "runner", "survey_sites.R"))
 source(file.path(proj_root, "runner", "morris_survey.R"))
 source(file.path(proj_root, "runner", "prior_survey.R"))
+source(file.path(proj_root, "runner", "fit_survey.R"))
 
-rr <- species_config("r_rubescens", root = repo_root)
+# The prior survey was of the damage-mode model: the files as before notes T68 (damage_mode_root)
+rr <- species_config("r_rubescens", root = damage_mode_root("r_rubescens", root = repo_root))
 
 test_that("each draw has its own stream: same draw, same values, whatever the order", {
   set.seed(1)

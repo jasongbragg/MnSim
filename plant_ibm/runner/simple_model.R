@@ -27,7 +27,10 @@ SIMPLE_STATS <- list(
            r_psidioides = c("P1_mean_dead", "P2_share_extinct", "P1_share_none")))
 
 # The average-decline settings on top of a species' params (T64). Everything else stays at the
-# species file's values (demography, fire, clonal stage, fruit suppression).
+# species file's values (demography, fire, clonal stage, fruit suppression). Since notes T68 the
+# Rhodo- species files carry these settings themselves (stage A, adopted in T66), so this changes
+# nothing there (tests/testthat/test-fit-simple.R); it is kept so the fit and range runners state
+# the model they assume, whatever file they are given.
 simple_variant <- function(p) {
   p$rust_hazard_mode <- "instant"
   p$damage_debt <- "none"

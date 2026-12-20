@@ -12,6 +12,8 @@ source(file.path(proj_root, "runner", "morris_survey.R"))
 source(file.path(proj_root, "runner", "prior_survey.R"))
 source(file.path(proj_root, "runner", "fit_survey.R"))
 source(file.path(proj_root, "runner", "abc_waves.R"))
+# The damage-mode fit needs the files as before notes T68 (runner/fit_survey.R, damage_mode_root)
+dm_root <- damage_mode_root(root = repo_root)
 
 # Toy simulator: two statistics of a and b (unit scale) with noise; truth a = 0.3, b = 0.7.
 toy_stats <- function(U, noise = 0.15) {
@@ -86,7 +88,7 @@ test_that("units given to run_prior_survey() reproduce the default draws; offset
 test_that("fit set-up: keys, targets and field sd for both species", {
   set.seed(4)
   for (slug in c("r_rubescens", "r_psidioides")) {
-    cfg <- fit_config(slug, root = repo_root)
+    cfg <- fit_config(slug, root = dm_root)
     expect_identical(cfg$priors$key, FIT_KEYS)
     tg <- fit_targets(slug, root = repo_root)
     expect_identical(names(tg$sd_p), names(tg$z))
@@ -94,6 +96,19 @@ test_that("fit set-up: keys, targets and field sd for both species", {
   }
   expect_length(fit_targets("r_rubescens", root = repo_root)$z, 8L)
   expect_true("P2_share_extinct" %in% names(fit_targets("r_psidioides", root = repo_root)$z))
+})
+
+test_that("the damage-mode build restores the earlier settings; the species files hold stage A (T68)", {
+  set.seed(4)
+  for (slug in c("r_rubescens", "r_psidioides")) {
+    d <- species_config(slug, root = dm_root)$params
+    expect_identical(d$rust_hazard_mode, "damage"); expect_identical(d$damage_debt, "accumulate")
+    expect_identical(d$rust_flower_driver, "damage"); expect_identical(d$rust_site_sd, 1)
+    expect_null(d$rust_lag_mode)                                   # none: the default
+    s <- species_config(slug, root = repo_root)$params
+    expect_null(s$rust_hazard_mode); expect_null(s$damage_debt)    # instant, none: the defaults
+    expect_identical(s$rust_lag_mode, "exposure_hill")
+  }
 })
 
 test_that("joint score: the formula; uncorrelated residuals give the sum of squared single scores", {
