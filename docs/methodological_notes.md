@@ -3220,6 +3220,19 @@ none. PLAN.md Phase 8 takes over the open items of `ROADMAP.md` on the shared to
 an audit of the *M. nodosa*-only code paths (8a), then a refit to the Pegg plots with the shared
 ABC that tests whether *M. nodosa* needs the lag (8b).
 
+**T69. *M. nodosa* audit for Phase 8** [result, 2026-12-21]
+Audit of *M. nodosa* against the shared tools: `docs/m_nodosa_audit.md`. The names are already
+common: every *M. nodosa* field exists under the same name in the Rhodo- files. *M. nodosa* is the
+general model with the clonal stage and the exposure lag off. It differs in its targets and fitting
+route (validation file and plot table with a binomial-mixture grid search, against CSV target rows
+and ABC). It also differs in projecting from a uniform `ensemble_draws` band rather than a posterior,
+in its fixed demography, its between-site term, and fruit loss to rust (off).
+Proposals P1-P9 await the user. One reading changes the plan. The Pegg plots were observed 10-12
+years after rust arrived, so they cannot test an exposure lag: L is 0.95 or more by then for the
+Rhodo- lag values (n = 4). Proposed: keep the lag off for *M. nodosa*, with a sensitivity run.
+Per-tree data from G. Pegg may not arrive (user, 2026-12-21). The plan proceeds on the interim
+plot-level table (P8), with its approximations listed as gaps.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -3314,3 +3327,4 @@ ABC that tests whether *M. nodosa* needs the lag (8b).
 | 2026-12-20 | T66 | Stage A (exposure lag, no site variation, 2 fitted parameters) adopted as the Rhodo- projection model (user); stage B reported as the test of site variation; closest of all versions to the range-wide data (corroboration, numbers private); synthesis docs/rhodo_average_decline.md |
 | 2026-12-20 | T67 | Demographic sensitivity of stage A (9 demographic/clonal parameters drawn on priors, rust from posterior): CR 100% both species, lowest decline 99.2% rr / 98.0% rp; rootstock hazard the main driver; category robust to demography |
 | 2026-12-21 | T68 | Stage A settings written into the Rhodo- species files (CSV rows, regenerated); identical runs to simple_variant(); damage-mode files rebuilt on demand (damage_mode_root) for the earlier fits; M. nodosa to continue on this branch as PLAN.md Phase 8, taking over ROADMAP.md (user) |
+| 2026-12-21 | T69 | M. nodosa audit (docs/m_nodosa_audit.md): names already common; differences in targets, fitting route, projection draws, demographic priors; Pegg plots cannot test the exposure lag; plan proceeds without per-tree Pegg data (user) |

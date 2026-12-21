@@ -18,7 +18,8 @@ user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
   citations in `data/m_nodosa_params.csv`. Its open items are in `ROADMAP.md` (the original
   *M. nodosa* plan, Phases 1-4), now taken over by **Phase 8** below. Next phase of work (user,
   2026-12-20/21): **return to *M. nodosa***, on this branch, with every species in the same format
-  and nomenclature. Start with Phase 8a.
+  and nomenclature. Phase 8a audit done (`docs/m_nodosa_audit.md`); next, the user's decisions
+  on its proposals P1-P9.
 - ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
   average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
   demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
@@ -226,8 +227,9 @@ instant with `rust_lag_mode` none is the *M. nodosa* model, and the Rhodo- stage
 same with the lag on (notes T66, T68).
 
 **8a. One format** (no change to *M. nodosa* behaviour: the regression harness must stay exact)
-- [ ] [agent] Audit *M. nodosa*-only code paths against the shared ones and list them, with a
-  proposal for each: `runner/pegg_sites.R` and `runner/pegg_validation.R` (Pegg fitting) against the
+- [x] [agent] Audit *M. nodosa*-only code paths against the shared ones and list them, with a
+  proposal for each. Done 2026-12-21: `docs/m_nodosa_audit.md` (notes T69). Proposals P1-P9 await the
+  user's decision. Scope as first listed: `runner/pegg_sites.R` and `runner/pegg_validation.R` (Pegg fitting) against the
   survey fit framework (`runner/fit_simple.R`, `runner/abc_waves.R`); `talk/make_talk_figures.R`
   against `runner/range_ensemble.R`; any constant still in `params.R` that is not in
   `species/m_nodosa.yaml` or `config/`. Note every name that differs between species for the same thing
@@ -241,12 +243,17 @@ same with the lag on (notes T66, T68).
 - [ ] [agent] Refit *M. nodosa* to the seven Pegg plots with the shared ABC (cached spin-up,
   rejection ABC, local-linear adjustment, fresh-stand checks), in place of the grid search. Fitted:
   resprout rust mortality (`rust_dose_response$resprout$max_effect`) and the between-site term
-- [ ] [both] **Does *M. nodosa* need the exposure lag?** Compare lag off (the current model) and
-  on, on the Pegg plots. A lag fitted near zero keeps *M. nodosa* as it is; a clear lag would bring
-  it into line with the Rhodo- species. Decide with the user which form goes forward
+- [ ] [both] **The exposure lag for *M. nodosa*.** The Pegg plots, observed 10-12 yr after rust
+  arrived, cannot test it: a Rhodo-like lag is nearly saturated by then (audit P5). Proposed: lag off
+  for *M. nodosa*, as now, with a projection sensitivity run at the Rhodo- lag values
 - [ ] [both] Where the between-site term acts (ROADMAP item; the interim persistent site effect
-  was best at the grid edge). Compare with the Rhodo- stage B result (site-varying lag; notes T65)
-- [ ] [you] Per-tree data from G. Pegg (requested Nov 2026); refit when they arrive
+  was best at the grid edge). Without per-tree infection records this may stay open: carry both
+  forms as a sensitivity if the plot data cannot separate them. Compare with the Rhodo- stage B result (site-varying lag; notes T65)
+- [ ] [you] Per-tree data from G. Pegg (requested Nov 2026): **delayed and may not arrive (user
+  2026-12-21). Plan without them.** The fit, the projections and the write-up use the plot-level
+  table already in hand. The write-up names the per-tree data as a gap: what they would resolve
+  (where the site effect acts, flowering by year) and how much the result could move. If they do
+  arrive, refit as an update, not a prerequisite
 - [ ] [agent] Flowering target (ROADMAP): share of surviving resprouters flowering by year after
   fire, against the pre-rust ~0.7; check the flowering and fruit settings use the same names and
   meaning as the Rhodo- species (`rust_flower_dose_response`, `rust_recruit_dose_response`)
