@@ -19,7 +19,8 @@ user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
   *M. nodosa* plan, Phases 1-4), now taken over by **Phase 8** below. Next phase of work (user,
   2026-12-20/21): **return to *M. nodosa***, on this branch, with every species in the same format
   and nomenclature. Phase 8a audit done (`docs/m_nodosa_audit.md`); next, the user's decisions
-  on its proposals P1-P9.
+  on its proposals P1-P9: approved 2026-12-22. Next, the user's decisions on
+  `docs/design_shared_fit.md` section 8 and the priors in `docs/m_nodosa_priors.md`; then build.
 - ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
   average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
   demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
@@ -233,6 +234,9 @@ same with the lag on (notes T66, T68).
   survey fit framework (`runner/fit_simple.R`, `runner/abc_waves.R`); `talk/make_talk_figures.R`
   against `runner/range_ensemble.R`; any constant still in `params.R` that is not in
   `species/m_nodosa.yaml` or `config/`. Note every name that differs between species for the same thing
+- [ ] [agent] Design note written 2026-12-22: `docs/design_shared_fit.md` (one fit runner, one
+  range runner, the Pegg simulator; notes T70), and *M. nodosa* priors proposed in
+  `docs/m_nodosa_priors.md` (audit P4). **Waiting for the user's decisions** (design note section 8)
 - [ ] [agent] Make the fit runners take a species' statistics from its validation file
   (`species/<sp>_validation.yaml`) in place of the Rhodo-specific lists in `runner/simple_model.R`, so
   one fit runner serves all species. Design note first if it changes model structure (rule 7)

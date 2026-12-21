@@ -3233,6 +3233,28 @@ Rhodo- lag values (n = 4). Proposed: keep the lag off for *M. nodosa*, with a se
 Per-tree data from G. Pegg may not arrive (user, 2026-12-21). The plan proceeds on the interim
 plot-level table (P8), with its approximations listed as gaps.
 
+**T70. Shared fit design and *M. nodosa* priors proposed** [proposal, 2026-12-22]
+The user approved audit proposals P1-P9 (T69) and asked for the priors table and the design note.
+- `docs/m_nodosa_priors.md`: prior ranges for the eight *M. nodosa* demographic and fire values now
+  fixed. Check: no-rust stands at each range end, 250 yr, 2 seeds. Every stand persisted, and
+  generation time stayed within 21-26 yr (base 23.9).
+  - The *M. nodosa* window (3 T_g, 63-78 yr) is never capped at 100 yr, so demographic uncertainty
+    reaches the window length. That cap took this effect away for the Rhodo- species (T67).
+  - Also proposed: priors for the fitted parameters, resprout `max_effect` [0, 1] and `rust_site_sd`
+    [0, 4].
+- `docs/design_shared_fit.md`: one ABC driver for all species, configured per species by a `fit`
+  block in `species/<sp>_validation.yaml`.
+  - Two simulators: `survey` (Rhodo-, unchanged) and a new `pegg`, which samples 50 tagged trees per
+    plot as the paper did.
+  - Stage A fits resprout `max_effect` alone to the Yarringully and seven-plot means. Stage B adds
+    `rust_site_sd`, fitted to the share of plots with no deaths.
+  - A sensitivity refits on the five plots with exact counts.
+  - One range runner projects from the species' posterior, with `ensemble_draws` as the fallback.
+    It does not apply `simple_variant()`, which would wrongly switch the lag on for *M. nodosa*.
+- Open for the user: the statistics and stages, the priors, and whether a persistent site effect
+  (lasting low-rust sites) is acceptable for *M. nodosa* when the Rhodo- species set lasting refuges
+  aside. Also the runner names.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -3328,3 +3350,4 @@ plot-level table (P8), with its approximations listed as gaps.
 | 2026-12-20 | T67 | Demographic sensitivity of stage A (9 demographic/clonal parameters drawn on priors, rust from posterior): CR 100% both species, lowest decline 99.2% rr / 98.0% rp; rootstock hazard the main driver; category robust to demography |
 | 2026-12-21 | T68 | Stage A settings written into the Rhodo- species files (CSV rows, regenerated); identical runs to simple_variant(); damage-mode files rebuilt on demand (damage_mode_root) for the earlier fits; M. nodosa to continue on this branch as PLAN.md Phase 8, taking over ROADMAP.md (user) |
 | 2026-12-21 | T69 | M. nodosa audit (docs/m_nodosa_audit.md): names already common; differences in targets, fitting route, projection draws, demographic priors; Pegg plots cannot test the exposure lag; plan proceeds without per-tree Pegg data (user) |
+| 2026-12-22 | T70 | Audit P1-P9 approved (user); shared fit design (docs/design_shared_fit.md) and M. nodosa priors (docs/m_nodosa_priors.md) proposed; no-rust range-end check: all persist, T_g 21-26 yr (window never capped) |
