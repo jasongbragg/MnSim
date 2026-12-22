@@ -3384,6 +3384,73 @@ Run: `runner/fit_species.R m_nodosa <stage> --sim 3000 6`, then `--abc --check 3
 - Next: projections from stages A and B through the range runner (design step 4), with HAVPlot
   corroboration (numbers in `internal/`).
 
+**T75. Range runner; *M. nodosa* projections from stages A, B and Bx; what drives them** [results, 2026-12-23]
+Design step 4 (`docs/design_shared_fit.md` section 4).
+- **Runner.** `runner/range_species.R <slug> <n_runs> <cores> <stage> [fe=<x>] [demog] [lag=<E50>]`.
+  - It takes joint draws from `results/fit/<slug>_<stage>/posterior.csv` (or `results/fit_simple/`);
+    stage `ensemble` uses the species file's `ensemble_draws` instead.
+  - The species file is used as it is. `demog` draws the fit block's `demog_keys` on their priors,
+    with `resprout_yrs_base` drawn so each whole year is equally likely. `fe` sets fire exposure,
+    and `lag` switches on the exposure lag.
+  - Output goes to `results/range/<slug>_<stage>[...]/`, with a `summary.txt`. For the Rhodo-
+    species the run plans are identical to `range_simple.R` (test). `range_simple.R` is kept as the
+    old entry point.
+- **Bug found and fixed: single-key posteriors were ignored.** In `plan_range_run`
+  (`runner/range_ensemble.R`), a posterior with one key lost its name (`posterior[j, pk]` dropped
+  to an unnamed number). `vec_to_params` then set nothing, so every run kept the species file's
+  value.
+  - Only *M. nodosa* has a single-key posterior. Every Rhodo- and abc posterior has 2-12 keys
+    (checked), so no earlier result is affected.
+  - Fixed with `drop = FALSE`; a test was added. The first set of runs (all at the interim 0.53)
+    is kept as `results/range/m_nodosa_A_fixed053`.
+- **Projections.** 1,000 runs each, 7 cores, about 35 min each. The posterior draws were checked in
+  the run plans: max_effect medians A 0.57, B 0.34, Bx 0.47.
+
+| Ensemble | LC/NT | VU | EN | CR | Decline, 10/50/90% | T_g (yr) |
+|---|---|---|---|---|---|---|
+| A (base) | 1.4 | 66.1 | 26.4 | 6.1 | 40 / 48 / 74 | 23.7 |
+| B | 1.6 | 67.3 | 28.3 | 2.8 | 40 / 48 / 68 | 23.7 |
+| Bx | 1.6 | 66.5 | 27.4 | 4.5 | 40 / 48 / 71 | 23.7 |
+| A, all at 0.53 (pre-fix) | 1.4 | 66.0 | 27.8 | 4.8 | 40 / 48 / 73 | 23.7 |
+| A, demography drawn | 4.4 | 51.4 | 36.1 | 7.9 | 35 / 48 / 78 | 20.3 (12.8-29) |
+| A, lag E50 1.6 yr | 1.6 | 63.2 | 29.4 | 5.8 | 41 / 48 / 73 | 23.7 |
+| A, lag E50 5.4 yr | 1.4 | 67.3 | 26.8 | 4.5 | 40 / 48 / 73 | 23.7 |
+| A, fire exposure 0.5 | 1.9 | 75.0 | 21.1 | 2.0 | 42 / 48 / 64 | 23.7 |
+
+  - NSW (895 runs) and Qld (105) are close, with Qld slightly more LC/NT (about 6%). The window
+    is 70-72 yr, except under drawn demography (38-87 yr; 55 runs short relative to T_g).
+  - The flowering-only decline is within 1-3 points of the mature-plant decline in every ensemble.
+- **Stage choice barely matters.** A and B differ by 0.23 in max_effect, but the median decline is
+  48% in both. Only the upper tail moves (CR 6.1% vs 2.8%). Across the 2,000 A and B runs, decline
+  rises about 7 points per unit of max_effect, with no trend across bins. The lag (audit P5) and
+  fire exposure 0.5 also leave the median unchanged.
+- **What sets the decline: the age-dependent rust hazard.** A diagnostic decomposition used 140
+  paired runs on the stage A plans, with each rust term switched off in turn (ad hoc script, not
+  committed). Median decline:
+  - base 47.7%; no rust at all -0.5%;
+  - resprout `max_effect` 0: 47.2%;
+  - rust delay 0: 47.4%;
+  - age hazard off (`age_peak` and `age_floor` 0): 0%;
+  - adult floor alone 0: 28%.
+  The whole projected decline therefore comes from `rust_dose_response` `age_peak` (0.3, juvenile)
+  and `age_floor` (0.025 per year, adult). Both are T6 proposals carried over from the original
+  `params.R`, `prior: true` and not fitted. The fitted resprout term adds deaths only around fires.
+- **Sensitivity to those two.** 400 runs drew `age_peak` on [0.1, 0.6] and `age_floor` on [0, 0.1]
+  (their priors), with the stage A posterior:
+  - Median decline 69% (37-87%). LC/NT 6.5%, VU 14.5%, EN 54%, CR 25%.
+  - The category follows the adult floor:
+    - floor ≤ 0.0125: VU or EN (30% LC/NT);
+    - 0.025-0.05: 73% EN;
+    - above 0.075: 59% CR.
+  - In a linear model, decline rises 4.6 points per 0.01 of floor and 4.7 per 0.1 of peak.
+    max_effect is not significant once these are in.
+- **Consequence.** The *M. nodosa* category rests on an unfitted adult rust hazard. The Pegg fit
+  constrains a term that hardly moves the projection. The Pegg deaths also include `age_floor`
+  deaths (part of the background death measured in T74), so the two are not separable from
+  Yarringully alone. This is a question for the user; nothing is changed here (rule 7).
+- **Not done.** The HAVPlot comparison needs plot data held in `private/`, which the agent does
+  not read (rule 1). It is left to the user.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -3484,3 +3551,4 @@ Run: `runner/fit_species.R m_nodosa <stage> --sim 3000 6`, then `--abc --check 3
 | 2026-12-22 | T72 | Shared fit step 1: fit block in species/<sp>_validation.yaml (schema), Rhodo- validation files, runner/species_fit.R and runner/fit_species.R; fit_simple.R a wrapper; posteriors and a re-simulated draw identical to the saved ones |
 | 2026-12-22 | T73 | Shared fit step 2: Pegg simulator (runner/pegg_fit.R), M. nodosa fit block (stages A Y_dead, B plots_mean_dead, Bx exact plots); Yarringully in the anchor cell; Y_flowering structurally 0 under the fixed resprout window; 0.4 s per warm 7-plot draw |
 | 2026-12-22 | T74 | M. nodosa fitted by ABC: resprout max_effect A 0.57 (0.42-0.72; agrees with V4 0.53), B 0.34 (0.28-0.43), Bx 0.47; zero-death plots not reproduced (<1% of checks); background death alone allows them |
+| 2026-12-23 | T75 | Range runner (runner/range_species.R); single-key posterior bug in plan_range_run fixed (M. nodosa only); M. nodosa A/B/Bx about 66% VU, 27% EN, 3-6% CR, median decline 48%, insensitive to stage, lag and fire exposure; decline set by the unfitted age-dependent rust hazard (age_floor, age_peak): drawn on priors, 54% EN, 25% CR; question to the user |

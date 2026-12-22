@@ -115,8 +115,9 @@ plan_range_run <- function(i, sites, base, param_draws = DEFAULT_PARAM_DRAWS,
   if (!is.null(posterior)) {
     j  <- sample.int(nrow(posterior), 1L, prob = posterior$weight)
     pk <- attr(posterior, "keys")
-    dr$params <- vec_to_params(dr$params, unlist(posterior[j, pk]))
-    dr$values <- c(dr$values, list(posterior_row = j), as.list(posterior[j, pk]))
+    # drop = FALSE keeps the key name when the posterior has a single key (notes T75)
+    dr$params <- vec_to_params(dr$params, unlist(posterior[j, pk, drop = FALSE]))
+    dr$values <- c(dr$values, list(posterior_row = j), as.list(posterior[j, pk, drop = FALSE]))
   }
   p  <- build_site_params(dr$params, sites[k, ], fire_regime = fire_regime, fire_scale = fire_scale,
                           fire_change = fire_change)

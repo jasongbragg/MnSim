@@ -10,7 +10,7 @@ stage (Phase 3) before it can run.
 
 ## Where things stand (read this first in a new session)
 
-Updated 2026-12-22. Branch `multispecies`, pushed to GitHub (not merged into `main`, by choice:
+Updated 2026-12-23. Branch `multispecies`, pushed to GitHub (not merged into `main`, by choice:
 user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
 
 - ***M. nodosa*** is behaviourally unchanged: the Phase 1 regression harness reproduces the frozen
@@ -22,7 +22,10 @@ user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
   on its proposals P1-P9: approved 2026-12-22. Design (`docs/design_shared_fit.md`) and priors
   approved 2026-12-22 (notes T71): stage A fits Yarringully (base model), stage B the plots' mean,
   no persistent site term. Steps 1-3 done (notes T72-T74: one fit runner, the Pegg
-  simulator, fits: stage A max_effect 0.57, B 0.34); next, step 4, the range runner and projections.
+  simulator, fits: stage A max_effect 0.57, B 0.34). Step 4 done (notes T75: `runner/range_species.R`;
+  projections about 66% VU, 27% EN, median decline 48% for every stage). **Open for the user:** the
+  decline is set by the unfitted adult rust hazard (`age_floor`), not the fitted term; how to treat
+  it (PLAN 8b), and the HAVPlot comparison (data in `private/`).
 - ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
   average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
   demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
@@ -255,12 +258,20 @@ same with the lag on (notes T66, T68).
   the exact-plots sensitivity (notes T71). Done 2026-12-22 (notes T74)
 - [ ] [both] **The exposure lag for *M. nodosa*.** The Pegg plots, observed 10-12 yr after rust
   arrived, cannot test it: a Rhodo-like lag is nearly saturated by then (audit P5). Proposed: lag off
-  for *M. nodosa*, as now, with a projection sensitivity run at the Rhodo- lag values
+  for *M. nodosa*, as now, with a projection sensitivity run at the Rhodo- lag values. Sensitivity
+  run (notes T75): E50 1.6 and 5.4 yr leave the median decline at 48% (CR 5.8% and 4.5% vs 6.1%);
+  for the user to confirm lag off
+- [ ] [both] **The adult rust hazard sets the *M. nodosa* category** (notes T75). The projected
+  decline comes from `rust_dose_response` `age_floor` (0.025, adult) and `age_peak` (0.3), T6
+  proposals never fitted; the fitted resprout term barely moves it. Drawn on their priors: EN 54%,
+  CR 25%. User to decide how to treat them (e.g. drawn on priors in the projections, fitted with
+  `max_effect`, or set from other evidence)
 - [x] [both] Between-site variation (ROADMAP item). Decided 2026-12-22 (user, notes T71): no
   persistent site effect and no other explicit form, as for the Rhodo- species; the data cannot
   tell the hypotheses apart. The stage B check on zero-death plots is reported as a finding
 - [ ] [agent] Compare the stage A and B projections with the range-wide plot data (HAVPlot), as for
-  the Rhodo- species; numbers stay in `internal/`
+  the Rhodo- species; numbers stay in `internal/`. **Left to the user (2026-12-23, notes T75):** the
+  plot data are in `private/`, which the agent does not read
 - [ ] [you] Per-tree data from G. Pegg (requested Nov 2026): **delayed and may not arrive (user
   2026-12-21). Plan without them.** The fit, the projections and the write-up use the plot-level
   table already in hand. The write-up names the per-tree data as a gap: what they would resolve
@@ -271,9 +282,13 @@ same with the lag on (notes T66, T68).
   meaning as the Rhodo- species (`rust_flower_dose_response`, `rust_recruit_dose_response`)
 
 **8c. Projections and scenarios** (ROADMAP Phase 1)
-- [ ] [agent] Range ensemble with the new site table and the shared fire tables (ROADMAP
-  `results/range_v2/`), through `runner/range_ensemble.R` with draws from the new posterior
-- [ ] [agent] Fire, fire exposure and demography sensitivity as for the Rhodo- species (notes T65, T67)
+- [x] [agent] Range ensemble with the new site table and the shared fire tables (ROADMAP
+  `results/range_v2/`), through `runner/range_ensemble.R` with draws from the new posterior. Done
+  2026-12-23 with `runner/range_species.R` (notes T75): stages A, B, Bx about 66% VU, 27% EN,
+  3-6% CR, median decline 48%
+- [x] [agent] Fire, fire exposure and demography sensitivity as for the Rhodo- species (notes T65, T67).
+  Done 2026-12-23 (notes T75): fire exposure 0.5 gives VU 75%, CR 2%; demography drawn gives EN 36%,
+  CR 8%; median decline 48% in both
 - [ ] [both] Planned-burn scenarios (second fire process; ROADMAP 1a, notes D5). Shared with the
   Rhodo- species, which also need fire exposure from FESM: design once for all species
 - [ ] [agent] Optional: the spread among SDM ensemble members carried into the runs (ROADMAP 1b)
