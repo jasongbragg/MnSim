@@ -1,8 +1,8 @@
 # *M. nodosa* priors for the shared fit and sensitivity runs (audit P4)
 
-Status: proposal, 2026-12-22, for the user to accept or change (notes T70). Nothing is written to
-`data/m_nodosa_params.csv` until the user decides. Approved ranges go into the rows as
-`PRIOR [min, max]: reason`, citing this decision.
+Status: approved by the user 2026-12-22 (notes T70, T71). The ranges in sections 1 and 2 are in
+`data/m_nodosa_params.csv` as `PRIOR [min, max]: reason`, citing T71; the current values are
+unchanged, so runs are unchanged. `rust_site_sd` is not fitted (section 2).
 
 ## 1. Fixed values that need a range (demographic sensitivity, as T67)
 
@@ -38,17 +38,10 @@ parameter at a time, 250 yr, N0 10000, 2 seeds each, at the default fire regime.
 | Parameter | Now | Suggested prior | Reason |
 |---|---|---|---|
 | `rust_dose_response$resprout$max_effect` | 0.53 (V4, Yarringully alone) | [0, 1] | The full range. V4 range 0.32-0.78. With a site effect, V6's best was 0.8 |
-| `rust_site_sd` | 0 | [0, 4] | V6's best was sd 2, at the edge of the grid tried. Rhodo- prior [0, 3] |
+| `rust_site_sd` | 0 | *not fitted* (proposed [0, 4]) | Set aside by the user (T71); stays 0 |
 
-**A consequence to decide on.** A persistent `rust_site_sd` gives sites that keep low rust for
-good, which amounts to refuges across the range (V6 reading). The Rhodo- work set lasting refuges
-aside: the user judged that few sites with healthy trees remain, and episodic sparing and the
-site-varying lag were built so that every site is hit eventually. For *M. nodosa* the plot data
-(Bundjalung: heavy infection but no deaths) may point the other way, to site tolerance rather than
-pressure. With no infection records we cannot tell the two apart (audit P6).
-
-Proposed:
-- fit `rust_site_sd` as the one available form, and report what it implies for refuges;
-- project with and without it: stage A (no site term, as the Rhodo- species) and stage B (fitted
-  site term).
-The user then decides which goes forward, as for the Rhodo- species in T66.
+**Decision (user, 2026-12-22; T71).** A persistent `rust_site_sd` gives sites that keep low rust for
+good, which amounts to refuges across the range. The user judged that as inappropriate for
+*M. nodosa* as for the Rhodo- species. `rust_site_sd` stays 0. Stage A fits Yarringully, stage B
+the plots' mean; explicit variation between sites may follow later
+(`docs/design_shared_fit.md` sections 3 and 3a).

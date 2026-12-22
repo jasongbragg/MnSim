@@ -3255,6 +3255,38 @@ The user approved audit proposals P1-P9 (T69) and asked for the priors table and
   (lasting low-rust sites) is acceptable for *M. nodosa* when the Rhodo- species set lasting refuges
   aside. Also the runner names.
 
+**T71. *M. nodosa* fit decisions: Yarringully and the plots' mean, no persistent site term** [decided, 2026-12-22]
+User, on the T70 design: "1 Yes, accept these targets with resprout rust mortality alone as M nodosa
+base model. 2 yes, 3. no... I think this is likely inappropriate here, too, as for Rhodamnia /
+Rhodomyrtus... 4. new runner names fine"; stage A models Yarringully, "perhaps part B could be
+relaxing this, to model the average of outcomes across plots, including those where no mortality
+was recorded... this could be compared to havplot outcomes... then, we could try something with
+explicit heterogeneity across sites".
+- **Stages.** Both fit resprout `max_effect` alone, prior [0, 1], with no site term.
+  - Stage A, the base model: Yarringully alone (24/50 dead by Jan 2022).
+  - Stage B: the mean share dead over the seven plots (0.19), each at its own cell and interval.
+  - Fitting them separately shows the gap between Yarringully and the average; a joint fit (as T70
+    proposed) would sit between them and hide it.
+  - The share of plots with no deaths is a check on stage B, not a target. It shows whether the
+    variation already in the model is enough: cell pressure, year-to-year rust (C3) and the
+    50-tree sample.
+  - Projections from both are compared with the range-wide plot data (HAVPlot, private; numbers in
+    `internal/`), as corroboration.
+- **No persistent site effect.** `rust_site_sd` stays 0 for *M. nodosa*: lasting low-rust sites
+  are refuges, set aside as for the Rhodo- species (T66). Row recorded as a model choice.
+- **Explicit variation between sites** may follow if the stage B checks call for it. The user
+  has no mechanism in mind. Candidates, none designed (`docs/design_shared_fit.md` section 3a):
+  - more year-to-year rust variation (the unfitted Beta concentration, C3), which is episodic and
+    needs no new structure;
+  - rust timing against the post-fire flush;
+  - plant-side differences between populations;
+  - lower background death of adult resprouters, a demographic question.
+- **Priors.** Written into `data/m_nodosa_params.csv` and `species/m_nodosa.yaml` as approved:
+  - eight demographic and fire values;
+  - resprout `max_effect` [0, 1], keeping its RANGE note for `ensemble_draws` until the fit.
+  - Values are unchanged, so model runs are unchanged (params identical; 37 -> 46 priors).
+- **Names.** `fit_species.R`, `range_species.R`, `species_fit.R` accepted.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -3351,3 +3383,4 @@ The user approved audit proposals P1-P9 (T69) and asked for the priors table and
 | 2026-12-21 | T68 | Stage A settings written into the Rhodo- species files (CSV rows, regenerated); identical runs to simple_variant(); damage-mode files rebuilt on demand (damage_mode_root) for the earlier fits; M. nodosa to continue on this branch as PLAN.md Phase 8, taking over ROADMAP.md (user) |
 | 2026-12-21 | T69 | M. nodosa audit (docs/m_nodosa_audit.md): names already common; differences in targets, fitting route, projection draws, demographic priors; Pegg plots cannot test the exposure lag; plan proceeds without per-tree Pegg data (user) |
 | 2026-12-22 | T70 | Audit P1-P9 approved (user); shared fit design (docs/design_shared_fit.md) and M. nodosa priors (docs/m_nodosa_priors.md) proposed; no-rust range-end check: all persist, T_g 21-26 yr (window never capped) |
+| 2026-12-22 | T71 | M. nodosa fit: stage A Yarringully (base model), stage B plots' mean, both resprout max_effect alone; no persistent site term (user); share of zero-death plots a check; HAVPlot corroboration; demographic priors written (values unchanged) |

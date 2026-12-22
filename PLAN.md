@@ -10,7 +10,7 @@ stage (Phase 3) before it can run.
 
 ## Where things stand (read this first in a new session)
 
-Updated 2026-12-21. Branch `multispecies`, pushed to GitHub (not merged into `main`, by choice:
+Updated 2026-12-22. Branch `multispecies`, pushed to GitHub (not merged into `main`, by choice:
 user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
 
 - ***M. nodosa*** is behaviourally unchanged: the Phase 1 regression harness reproduces the frozen
@@ -19,8 +19,9 @@ user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
   *M. nodosa* plan, Phases 1-4), now taken over by **Phase 8** below. Next phase of work (user,
   2026-12-20/21): **return to *M. nodosa***, on this branch, with every species in the same format
   and nomenclature. Phase 8a audit done (`docs/m_nodosa_audit.md`); next, the user's decisions
-  on its proposals P1-P9: approved 2026-12-22. Next, the user's decisions on
-  `docs/design_shared_fit.md` section 8 and the priors in `docs/m_nodosa_priors.md`; then build.
+  on its proposals P1-P9: approved 2026-12-22. Design (`docs/design_shared_fit.md`) and priors
+  approved 2026-12-22 (notes T71): stage A fits Yarringully (base model), stage B the plots' mean,
+  no persistent site term. Now building, design section 7, step 1.
 - ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
   average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
   demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
@@ -234,9 +235,10 @@ same with the lag on (notes T66, T68).
   survey fit framework (`runner/fit_simple.R`, `runner/abc_waves.R`); `talk/make_talk_figures.R`
   against `runner/range_ensemble.R`; any constant still in `params.R` that is not in
   `species/m_nodosa.yaml` or `config/`. Note every name that differs between species for the same thing
-- [ ] [agent] Design note written 2026-12-22: `docs/design_shared_fit.md` (one fit runner, one
-  range runner, the Pegg simulator; notes T70), and *M. nodosa* priors proposed in
-  `docs/m_nodosa_priors.md` (audit P4). **Waiting for the user's decisions** (design note section 8)
+- [x] [agent] Design note written 2026-12-22: `docs/design_shared_fit.md` (one fit runner, one
+  range runner, the Pegg simulator; notes T70), and *M. nodosa* priors in `docs/m_nodosa_priors.md`
+  (audit P4). Approved 2026-12-22 with the stages changed (notes T71); priors written into
+  `data/m_nodosa_params.csv`
 - [ ] [agent] Make the fit runners take a species' statistics from its validation file
   (`species/<sp>_validation.yaml`) in place of the Rhodo-specific lists in `runner/simple_model.R`, so
   one fit runner serves all species. Design note first if it changes model structure (rule 7)
@@ -246,13 +248,18 @@ same with the lag on (notes T66, T68).
 **8b. Fitting** (ROADMAP Phase 2)
 - [ ] [agent] Refit *M. nodosa* to the seven Pegg plots with the shared ABC (cached spin-up,
   rejection ABC, local-linear adjustment, fresh-stand checks), in place of the grid search. Fitted:
-  resprout rust mortality (`rust_dose_response$resprout$max_effect`) and the between-site term
+  resprout rust mortality (`rust_dose_response$resprout$max_effect`) alone. Stage A: Yarringully
+  (base model); stage B: the seven plots' mean, with the share of zero-death plots as a check; and
+  the exact-plots sensitivity (notes T71)
 - [ ] [both] **The exposure lag for *M. nodosa*.** The Pegg plots, observed 10-12 yr after rust
   arrived, cannot test it: a Rhodo-like lag is nearly saturated by then (audit P5). Proposed: lag off
   for *M. nodosa*, as now, with a projection sensitivity run at the Rhodo- lag values
-- [ ] [both] Where the between-site term acts (ROADMAP item; the interim persistent site effect
-  was best at the grid edge). Without per-tree infection records this may stay open: carry both
-  forms as a sensitivity if the plot data cannot separate them. Compare with the Rhodo- stage B result (site-varying lag; notes T65)
+- [ ] [both] Between-site variation (ROADMAP item). The persistent site effect is set aside, as for
+  the Rhodo- species (user 2026-12-22, notes T71). If the stage B checks show the model's own
+  variation cannot give the zero-death plots, weigh an explicit form (candidates in
+  `docs/design_shared_fit.md` section 3a; design note first)
+- [ ] [agent] Compare the stage A and B projections with the range-wide plot data (HAVPlot), as for
+  the Rhodo- species; numbers stay in `internal/`
 - [ ] [you] Per-tree data from G. Pegg (requested Nov 2026): **delayed and may not arrive (user
   2026-12-21). Plan without them.** The fit, the projections and the write-up use the plot-level
   table already in hand. The write-up names the per-tree data as a gap: what they would resolve

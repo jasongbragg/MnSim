@@ -21,7 +21,13 @@ species: "Melaleuca nodosa"
 
 params:
   weibull_k: {value: 1, cite: m_nodosa_params.csv}
-  weibull_lambda: {value: 60, cite: m_nodosa_params.csv}
+  weibull_lambda:
+    value: 60
+    prior: true
+    min: 30
+    max: 120
+    reason: "Background death about 1/lambda, 0.8-3.3%/yr; a shrub, shorter-lived than the Rhodo- trees ([150, 600]); E1 gave 60 with no data. Approved 2026-12-22 (docs/m_nodosa_priors.md)"
+    cite: m_nodosa_params.csv
   senescence_dose_response:
     max_effect:
       value: 0.1
@@ -92,8 +98,20 @@ params:
     max: 4
     reason: "Proposed: 1 = near-exponential decay with age, 4 = gate-like"
     cite: m_nodosa_params.csv
-  R_max: {value: 1000, cite: m_nodosa_params.csv}
-  K_half: {value: 4000, cite: m_nodosa_params.csv}
+  R_max:
+    value: 1000
+    prior: true
+    min: 500
+    max: 2000
+    reason: "As the Rhodo- species (T28); E2 gave 1000 with no data. Approved 2026-12-22 (docs/m_nodosa_priors.md)"
+    cite: m_nodosa_params.csv
+  K_half:
+    value: 4000
+    prior: true
+    min: 2000
+    max: 8000
+    reason: "As the Rhodo- species (T28); E2 gave 4000 with no data. Approved 2026-12-22 (docs/m_nodosa_priors.md)"
+    cite: m_nodosa_params.csv
   shade_dose_response:
     max_effect:
       value: 0
@@ -122,7 +140,13 @@ params:
       max: 4
       reason: "Inactive: has no effect with the current settings; fixed at this value (shade is off)"
       cite: m_nodosa_params.csv
-  age_first_flower_mean: {value: 5, cite: m_nodosa_params.csv}
+  age_first_flower_mean:
+    value: 5
+    prior: true
+    min: 3
+    max: 8
+    reason: "A shrub reaching flowering size in a few years (Rhodo- [2, 8]); E2 gave 5 with no data cited. Approved 2026-12-22 (docs/m_nodosa_priors.md)"
+    cite: m_nodosa_params.csv
   age_first_flower_sd:
     value: 1.5
     prior: true
@@ -130,10 +154,28 @@ params:
     max: 3
     reason: "Proposed: between-plant spread in years; up to about half the mean (5 yr)"
     cite: m_nodosa_params.csv
-  selfing_rate: {value: 0.10, cite: m_nodosa_params.csv}
+  selfing_rate:
+    value: 0.10
+    prior: true
+    min: 0
+    max: 0.2
+    reason: "No data cited (E2); to be replaced by the user's mating-system estimate when supplied. Approved 2026-12-22 (docs/m_nodosa_priors.md)"
+    cite: m_nodosa_params.csv
   fire_extent_mode: {value: "stand", cite: m_nodosa_params.csv}
-  fire_stand_cover: {value: 0.9, cite: m_nodosa_params.csv}
-  fire_kill_scalar: {value: 0.30, cite: m_nodosa_params.csv}
+  fire_stand_cover:
+    value: 0.9
+    prior: true
+    min: 0.7
+    max: 1
+    reason: "Heath burns more evenly than rainforest margins (Rhodo- [0.5, 1]); D3: 0.9 not measured. Approved 2026-12-22 (docs/m_nodosa_priors.md)"
+    cite: m_nodosa_params.csv
+  fire_kill_scalar:
+    value: 0.30
+    prior: true
+    min: 0.1
+    max: 0.6
+    reason: "As the Rhodo- species (T31); D3: 0.30 not calibrated. Approved 2026-12-22 (docs/m_nodosa_priors.md)"
+    cite: m_nodosa_params.csv
   fire_kill_half_sat:
     value: 2
     prior: true
@@ -155,7 +197,13 @@ params:
     max: 0.35
     reason: "Inactive: has no effect with the current settings; fixed at this value (legacy fire mode, used only when fire_p_fimp = 0)"
     cite: m_nodosa_params.csv
-  resprout_yrs_base: {value: 2, cite: m_nodosa_params.csv}
+  resprout_yrs_base:
+    value: 2
+    prior: true
+    min: 1
+    max: 4
+    reason: "As the Rhodo- species (T31); D3 fixed 2 yr by judgement; V5 (4 of 26 survivors flowering at 2 yr) is a check. Approved 2026-12-22 (docs/m_nodosa_priors.md)"
+    cite: m_nodosa_params.csv
   resprout_delay_dist: {value: "fixed", cite: m_nodosa_params.csv}
   resprout_recovery:
     value: "countdown"
@@ -206,7 +254,13 @@ params:
       reason: "Proposed: 1 = gradual decline with age, 8 = sharp"
       cite: m_nodosa_params.csv
     resprout:
-      max_effect: {value: 0.53, cite: m_nodosa_params.csv}
+      max_effect:
+        value: 0.53
+        prior: true
+        min: 0
+        max: 1
+        reason: "Fitted in the shared fit, stages A and B (T71). Interim value 0.53 from V4 (Yarringully alone; ensemble_draws RANGE [0.32, 0.78] kept until the fit)"
+        cite: m_nodosa_params.csv
       form:
         value: "saturating"
         prior: true

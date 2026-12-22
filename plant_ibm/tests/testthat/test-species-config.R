@@ -86,13 +86,13 @@ test_that("validation rejects a field the schema does not know", {
 
 test_that("validation rejects a value of the wrong type", {
   set.seed(1)
-  expect_config_error("species/m_nodosa.yaml", "weibull_lambda: {value: 60,", "weibull_lambda: {value: sixty,",
-                      "expected a number, got 'sixty'")
+  expect_config_error("species/m_nodosa.yaml", "microclim_alpha: {value: 20,", "microclim_alpha: {value: twenty,",
+                      "expected a number, got 'twenty'")
 })
 
 test_that("validation rejects a value outside the schema bounds", {
   set.seed(1)
-  expect_config_error("species/m_nodosa.yaml", "selfing_rate: {value: 0.10,", "selfing_rate: {value: 1.5,",
+  expect_config_error("species/m_nodosa.yaml", "resist_freq0: {value: 0,", "resist_freq0: {value: 1.5,",
                       "1.5 is above the maximum 1")
 })
 
@@ -104,14 +104,14 @@ test_that("validation rejects a value not among the allowed choices", {
 
 test_that("validation rejects a species value with neither citation nor prior (rule 5)", {
   set.seed(1)
-  expect_config_error("species/m_nodosa.yaml", "weibull_lambda: {value: 60, cite: m_nodosa_params.csv}",
-                      "weibull_lambda: {value: 60}", "no citation")
+  expect_config_error("species/m_nodosa.yaml", "microclim_alpha: {value: 20, cite: m_nodosa_params.csv}",
+                      "microclim_alpha: {value: 20}", "no citation")
 })
 
 test_that("validation rejects a value that differs from its cited CSV row", {
   set.seed(1)
-  expect_config_error("species/m_nodosa.yaml", "weibull_lambda: {value: 60,", "weibull_lambda: {value: 61,",
-                      "value 61 differs from data/m_nodosa_params.csv (60)")
+  expect_config_error("species/m_nodosa.yaml", "microclim_alpha: {value: 20,", "microclim_alpha: {value: 21,",
+                      "value 21 differs from data/m_nodosa_params.csv (20)")
 })
 
 test_that("validation rejects a prior value outside its own range", {
