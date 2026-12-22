@@ -3347,6 +3347,43 @@ Built as designed (`docs/design_shared_fit.md` section 3; T71), in `runner/pegg_
 - **Benchmark** (1 core): stage A 0.6-0.9 s cold and 0.1 s warm; seven plots 3.0 s cold and 0.4 s
   warm. 3,000 draws take minutes, not the hour estimated.
 
+**T74. *M. nodosa* fitted with the shared ABC: stages A, B and Bx** [results, 2026-12-22]
+Run: `runner/fit_species.R m_nodosa <stage> --sim 3000 6`, then `--abc --check 300 6` (tolerance
+0.05; results in `results/fit/m_nodosa_<stage>/`). One fitted parameter, resprout `max_effect`, on
+[0, 1]. Simulating took 2 min (A) and 9 min (B, Bx) on 6 cores.
+
+| Stage | Fitted to | max_effect, 10/50/90% | Accepted (ESS) |
+|---|---|---|---|
+| A (base) | Yarringully, 0.48 | 0.42 / 0.57 / 0.72 | 192 (94) |
+| B | seven plots' mean, 0.19 | 0.28 / 0.34 / 0.43 | 157 (131) |
+| Bx | five exact plots' mean, 0.27 | 0.39 / 0.47 / 0.55 | 175 (119) |
+
+- **Agreement with the old route.** Stage A agrees with the V4 Yarringully calibration (0.53,
+  range 0.32-0.78), now with a narrower posterior.
+- **The gap between Yarringully and the average.** Fresh-stand checks, 300 posterior draws on fresh
+  stands, medians with 10-90%:
+  - stage A predicts a plots' mean of 0.29 (0.21-0.37) against 0.19 observed;
+  - stage B predicts Yarringully at 0.34 (0.24-0.44) against 0.48 observed.
+  - Bx lies between: Yarringully 0.42, plots' mean 0.24.
+- **Plots with no deaths are not reproduced.**
+  - In every stage, fewer than 1% of check draws give any plot without deaths (observed 3 of 7).
+  - The model's plots differ only by binomial sampling of 50 trees and small year-to-year rust
+    variation. Stage B, for example, gives every plot 0.06-0.40 dead (10-90%), against observed
+    0-0.56.
+  - Kiwarrak (0.56) is above the model's range in every stage.
+  - Reported as a finding, as decided (T71). No other between-site form is pursued.
+- **Background death (V6 risk), measured.** With almost no extra resprout mortality (`max_effect` <
+  0.05, 130 prior draws), deaths are 4% at the mid-north coast plots (18 months) and 10% at
+  Yarringully and Bundjalung (25-26 months). 11% of plots then have no deaths. So background death
+  alone does not rule out zero-death plots. They are lost because one rust level must also give the
+  plots with many deaths.
+- **Pattern by region.** Within a stage, the model gives Yarringully and Bundjalung (followed to
+  25-26 months) more deaths than the mid-north coast plots (18 months), because they are followed
+  longer at the same pressure. Observed, Bundjalung had none and Kiwarrak the most.
+- **Y_flowering** is 0 in every draw (structural; T73).
+- Next: projections from stages A and B through the range runner (design step 4), with HAVPlot
+  corroboration (numbers in `internal/`).
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -3446,3 +3483,4 @@ Built as designed (`docs/design_shared_fit.md` section 3; T71), in `runner/pegg_
 | 2026-12-22 | T71 | M. nodosa fit: stage A Yarringully (base model), stage B plots' mean, both resprout max_effect alone; no persistent site term (user); share of zero-death plots a check; HAVPlot corroboration; demographic priors written (values unchanged) |
 | 2026-12-22 | T72 | Shared fit step 1: fit block in species/<sp>_validation.yaml (schema), Rhodo- validation files, runner/species_fit.R and runner/fit_species.R; fit_simple.R a wrapper; posteriors and a re-simulated draw identical to the saved ones |
 | 2026-12-22 | T73 | Shared fit step 2: Pegg simulator (runner/pegg_fit.R), M. nodosa fit block (stages A Y_dead, B plots_mean_dead, Bx exact plots); Yarringully in the anchor cell; Y_flowering structurally 0 under the fixed resprout window; 0.4 s per warm 7-plot draw |
+| 2026-12-22 | T74 | M. nodosa fitted by ABC: resprout max_effect A 0.57 (0.42-0.72; agrees with V4 0.53), B 0.34 (0.28-0.43), Bx 0.47; zero-death plots not reproduced (<1% of checks); background death alone allows them |

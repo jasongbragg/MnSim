@@ -21,8 +21,8 @@ user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
   and nomenclature. Phase 8a audit done (`docs/m_nodosa_audit.md`); next, the user's decisions
   on its proposals P1-P9: approved 2026-12-22. Design (`docs/design_shared_fit.md`) and priors
   approved 2026-12-22 (notes T71): stage A fits Yarringully (base model), stage B the plots' mean,
-  no persistent site term. Steps 1-2 built (notes T72, T73: one fit runner, the Pegg
-  simulator); next, step 3, the M. nodosa fits.
+  no persistent site term. Steps 1-3 done (notes T72-T74: one fit runner, the Pegg
+  simulator, fits: stage A max_effect 0.57, B 0.34); next, step 4, the range runner and projections.
 - ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
   average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
   demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
@@ -248,11 +248,11 @@ same with the lag on (notes T66, T68).
   Fit runner done (T72: `runner/fit_simple.R` wraps `runner/fit_species.R`); range runner in step 4
 
 **8b. Fitting** (ROADMAP Phase 2)
-- [ ] [agent] Refit *M. nodosa* to the seven Pegg plots with the shared ABC (cached spin-up,
+- [x] [agent] Refit *M. nodosa* to the seven Pegg plots with the shared ABC (cached spin-up,
   rejection ABC, local-linear adjustment, fresh-stand checks), in place of the grid search. Fitted:
   resprout rust mortality (`rust_dose_response$resprout$max_effect`) alone. Stage A: Yarringully
   (base model); stage B: the seven plots' mean, with the share of zero-death plots as a check; and
-  the exact-plots sensitivity (notes T71)
+  the exact-plots sensitivity (notes T71). Done 2026-12-22 (notes T74)
 - [ ] [both] **The exposure lag for *M. nodosa*.** The Pegg plots, observed 10-12 yr after rust
   arrived, cannot test it: a Rhodo-like lag is nearly saturated by then (audit P5). Proposed: lag off
   for *M. nodosa*, as now, with a projection sensitivity run at the Rhodo- lag values
