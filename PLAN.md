@@ -21,8 +21,8 @@ user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
   and nomenclature. Phase 8a audit done (`docs/m_nodosa_audit.md`); next, the user's decisions
   on its proposals P1-P9: approved 2026-12-22. Design (`docs/design_shared_fit.md`) and priors
   approved 2026-12-22 (notes T71): stage A fits Yarringully (base model), stage B the plots' mean,
-  no persistent site term. Step 1 built (notes T72: fit block, one fit runner); next, step 2,
-  the Pegg simulator.
+  no persistent site term. Steps 1-2 built (notes T72, T73: one fit runner, the Pegg
+  simulator); next, step 3, the M. nodosa fits.
 - ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
   average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
   demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
@@ -256,10 +256,9 @@ same with the lag on (notes T66, T68).
 - [ ] [both] **The exposure lag for *M. nodosa*.** The Pegg plots, observed 10-12 yr after rust
   arrived, cannot test it: a Rhodo-like lag is nearly saturated by then (audit P5). Proposed: lag off
   for *M. nodosa*, as now, with a projection sensitivity run at the Rhodo- lag values
-- [ ] [both] Between-site variation (ROADMAP item). The persistent site effect is set aside, as for
-  the Rhodo- species (user 2026-12-22, notes T71). If the stage B checks show the model's own
-  variation cannot give the zero-death plots, weigh an explicit form (candidates in
-  `docs/design_shared_fit.md` section 3a; design note first)
+- [x] [both] Between-site variation (ROADMAP item). Decided 2026-12-22 (user, notes T71): no
+  persistent site effect and no other explicit form, as for the Rhodo- species; the data cannot
+  tell the hypotheses apart. The stage B check on zero-death plots is reported as a finding
 - [ ] [agent] Compare the stage A and B projections with the range-wide plot data (HAVPlot), as for
   the Rhodo- species; numbers stay in `internal/`
 - [ ] [you] Per-tree data from G. Pegg (requested Nov 2026): **delayed and may not arrive (user

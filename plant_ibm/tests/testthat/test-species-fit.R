@@ -71,7 +71,7 @@ test_that("the observed statistics come from the targets; a statistic without on
 test_that("fit block checks: unknown stage, keys without priors, unknown or ill-typed settings", {
   set.seed(1)
   expect_error(fit_spec("r_psidioides", "C", repo_root), "stage 'C' is not set", fixed = TRUE)
-  expect_error(fit_spec("m_nodosa", "A", repo_root), "has no fit block", fixed = TRUE)
+  expect_error(fit_spec("a_beckleri", "A", repo_root), "has no fit block", fixed = TRUE)
   f <- "species/r_psidioides_validation.yaml"
   root <- fit_broken_root(f, "value: [rust_dose_response__age_floor, rust_lag_half]",
                           "value: [rust_dose_response__age_floor, no_such_key]")

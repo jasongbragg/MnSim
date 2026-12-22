@@ -44,3 +44,53 @@ pegg:
     fire_stand_cover:
       value: 1
       source: "As fire_p_fimp: no unburnt patches"
+
+# The shared fit (runner/fit_species.R; docs/design_shared_fit.md section 3; notes T71, T73).
+# Statistics are computed from the plot table (runner/pegg_fit.R, pegg_targets()).
+fit:
+  simulator:
+    value: "pegg"
+    source: "docs/design_shared_fit.md section 3: the Pegg plots, sampled as the paper sampled them"
+  check_seed:
+    value: 20261224
+    source: "Chosen for this fit (notes T73)"
+  demog_keys:
+    value: [weibull_lambda, senescence_dose_response__max_effect, senescence_dose_response__half_sat,
+            juv_decline_dose_response__max_effect, R_max, K_half, age_first_flower_mean,
+            resprout_yrs_base, fire_kill_scalar, fire_stand_cover, selfing_rate]
+    source: "docs/m_nodosa_priors.md (approved, notes T71) plus the senescence and juvenile-decline priors (T6), as T67"
+  stages:
+    A:
+      seed:
+        value: 20261223
+        source: "Chosen for this fit (notes T73)"
+      keys:
+        value: [rust_dose_response__resprout__max_effect]
+        source: "docs/methodological_notes.md T71: resprout rust mortality alone"
+      stats:
+        value: [Y_dead]
+        source: "docs/methodological_notes.md T71: stage A, Yarringully alone (base model)"
+    B:
+      seed:
+        value: 20261230
+        source: "Stage A seed + 7, as the Rhodo- species (notes T73)"
+      keys:
+        value: [rust_dose_response__resprout__max_effect]
+        source: "docs/methodological_notes.md T71"
+      stats:
+        value: [plots_mean_dead]
+        source: "docs/methodological_notes.md T71: stage B, the mean of the seven plots"
+    Bx:
+      seed:
+        value: 20261231
+        source: "Stage B seed + 1 (notes T73)"
+      keys:
+        value: [rust_dose_response__resprout__max_effect]
+        source: "docs/methodological_notes.md T71"
+      stats:
+        value: [plots_mean_dead_exact]
+        source: "docs/design_shared_fit.md section 3: stage B on the five plots with exact totals (audit P8)"
+  checks:
+    Y_flowering:
+      cite: m_nodosa_params.csv
+      row: pegg_yarringully_flowering_survivors

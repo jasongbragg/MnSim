@@ -7,8 +7,8 @@
 # runner/fit_survey.R (fit_targets) and runner/fit_mortality.R (mort_derive) loaded.
 #
 # Simulators (FIT_SIMULATORS): 'survey', simulated site surveys with cached spin-ups (the Rhodo-
-# species; notes T64), and 'pegg', the Pegg et al. (2025) plots (M. nodosa; design section 3, built
-# in step 2).
+# species; notes T64), and 'pegg', the Pegg et al. (2025) plots (M. nodosa; runner/pegg_fit.R;
+# design section 3, notes T73).
 
 FIT_POOL            <- 10L
 FIT_POOL_BASE       <- 30000000L   # fit draws
@@ -51,6 +51,13 @@ fit_config <- function(spec, root = mnsim_root(), variant = identity) {
   cfg$params <- variant(cfg$params)
   cfg
 }
+
+# The design passed to the run function: the survey design, or the Pegg plots (all plots for checks).
+fit_design <- function(spec, root = mnsim_root(), check = FALSE)
+  switch(spec$simulator,
+    survey = observed_targets(spec$slug, root)$design,
+    pegg   = pegg_design(spec, root, all_plots = check),
+    stop("unknown simulator ", spec$simulator))
 
 # The simulator's run function (signature of morris_survey_run()).
 fit_run_fn <- function(spec)

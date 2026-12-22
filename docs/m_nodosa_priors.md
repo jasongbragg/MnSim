@@ -43,5 +43,4 @@ parameter at a time, 250 yr, N0 10000, 2 seeds each, at the default fire regime.
 **Decision (user, 2026-12-22; T71).** A persistent `rust_site_sd` gives sites that keep low rust for
 good, which amounts to refuges across the range. The user judged that as inappropriate for
 *M. nodosa* as for the Rhodo- species. `rust_site_sd` stays 0. Stage A fits Yarringully, stage B
-the plots' mean; explicit variation between sites may follow later
-(`docs/design_shared_fit.md` sections 3 and 3a).
+the plots' mean (`docs/design_shared_fit.md` section 3).

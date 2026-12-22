@@ -11,13 +11,15 @@
 #     assessment May 2021; dead % given for Kiwarrak (56), Wallabi Point (20),
 #     Knappinghat (10); Saltwater and McClymont Creek taken as 0, INFERRED
 #     from "tree deaths in three of the five" (deaths_exact = FALSE)
+# total_exact: the plot's total deaths are known (FALSE for the two inferred zeros;
+#   Yarringully's split is by eye but its total exact). Added 2026-12-22 (notes T73).
 # To be replaced by per-tree, per-visit records (requested Nov 2026).
-plot,lon,lat,coords_approx,fire_month,t1_months,t2_months,n_at_risk,deaths,deaths_exact,note
-Yarringully,153.21967,-29.09357,FALSE,2019-12,3,12,50,5,FALSE,Fig 3a: ~10% dead by Dec 2020
-Yarringully,153.21967,-29.09357,FALSE,2019-12,12,25,45,19,FALSE,24/50 dead by Jan 2022 (exact total)
-Bundjalung,153.33,-29.25,TRUE,2019-11,6,26,50,0,TRUE,no deaths May 2020-Jan 2022
-Kiwarrak,152.50,-31.98,TRUE,2019-11,10,18,50,28,TRUE,56% dead at final assessment
-Wallabi Point,152.56,-32.01,TRUE,2019-11,10,18,50,10,TRUE,20% dead at final assessment
-Knappinghat,152.54,-32.05,TRUE,2019-11,10,18,50,5,TRUE,10% dead at final assessment
-Saltwater,152.56,-32.07,TRUE,2019-11,10,18,50,0,FALSE,zero deaths inferred
-McClymont Creek,152.48,-32.10,TRUE,2019-11,10,18,50,0,FALSE,zero deaths inferred
+plot,lon,lat,coords_approx,fire_month,t1_months,t2_months,n_at_risk,deaths,deaths_exact,note,total_exact
+Yarringully,153.21967,-29.09357,FALSE,2019-12,3,12,50,5,FALSE,Fig 3a: ~10% dead by Dec 2020,TRUE
+Yarringully,153.21967,-29.09357,FALSE,2019-12,12,25,45,19,FALSE,24/50 dead by Jan 2022 (exact total),TRUE
+Bundjalung,153.33,-29.25,TRUE,2019-11,6,26,50,0,TRUE,no deaths May 2020-Jan 2022,TRUE
+Kiwarrak,152.50,-31.98,TRUE,2019-11,10,18,50,28,TRUE,56% dead at final assessment,TRUE
+Wallabi Point,152.56,-32.01,TRUE,2019-11,10,18,50,10,TRUE,20% dead at final assessment,TRUE
+Knappinghat,152.54,-32.05,TRUE,2019-11,10,18,50,5,TRUE,10% dead at final assessment,TRUE
+Saltwater,152.56,-32.07,TRUE,2019-11,10,18,50,0,FALSE,zero deaths inferred,FALSE
+McClymont Creek,152.48,-32.10,TRUE,2019-11,10,18,50,0,FALSE,zero deaths inferred,FALSE

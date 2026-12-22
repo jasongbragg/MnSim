@@ -3274,13 +3274,10 @@ explicit heterogeneity across sites".
     `internal/`), as corroboration.
 - **No persistent site effect.** `rust_site_sd` stays 0 for *M. nodosa*: lasting low-rust sites
   are refuges, set aside as for the Rhodo- species (T66). Row recorded as a model choice.
-- **Explicit variation between sites** may follow if the stage B checks call for it. The user
-  has no mechanism in mind. Candidates, none designed (`docs/design_shared_fit.md` section 3a):
-  - more year-to-year rust variation (the unfitted Beta concentration, C3), which is episodic and
-    needs no new structure;
-  - rust timing against the post-fire flush;
-  - plant-side differences between populations;
-  - lower background death of adult resprouters, a demographic question.
+- **Explicit variation between sites** is not pursued (user, 2026-12-22, on the follow-up): "in
+  the rhodos, this was not a very profitable exercise... not because we don't have good hypotheses,
+  but we don't have enough data to meaningfully distinguish among hypotheses". If the stage B check
+  misses the zero-death plots, that is reported as a finding.
 - **Priors.** Written into `data/m_nodosa_params.csv` and `species/m_nodosa.yaml` as approved:
   - eight demographic and fire values;
   - resprout `max_effect` [0, 1], keeping its RANGE note for `ensemble_draws` until the fit.
@@ -3317,6 +3314,38 @@ Built as approved (`docs/design_shared_fit.md` sections 2, 5 and 7, step 1; T71)
     re-simulated by both paths, gives identical statistics (56 s cold).
 - **Not yet.** The `pegg` simulator and the *M. nodosa* fit block (step 2), and the range runner
   (step 4). `range_simple.R` is unchanged.
+
+**T73. Shared fit, step 2: the Pegg simulator** [done, 2026-12-22]
+Built as designed (`docs/design_shared_fit.md` section 3; T71), in `runner/pegg_fit.R`.
+- **Scenario and cache.** The V2 scenario (spin-up 1910, rust 2010, one fire in model year 2020
+  burning every plant, no other fire), one stand per plot at N0 500, at the plot's nearest occupied
+  cell. The stand at the end of 2009 is cached per pool set and plot; each draw runs 2010-2022 with
+  its own seeds. No persistent site effect.
+- **Cells.** Yarringully falls in the rust anchor cell (pressure 0.700). The other plots' cells are
+  at 0.699-0.700; Wallabi Point, Knappinghat and Saltwater share one cell, each with its own stand.
+- **Observation.** The cohort is mature plants alive before the fire and not killed by it. Each
+  plot's 50 tagged trees die binomially interval by interval, those at risk being the previous
+  interval's survivors, at the plot's own months (constant rate within a year, as V6).
+- **Statistics, computed from the plot table** (`pegg_targets()`): Y_dead 0.48, plots_mean_dead
+  0.191, plots_share_none 0.429, the exact-plot versions 0.268 and 0.2, and each plot's share
+  dead. Yarringully's total is checked against its CSV row (V1).
+  - Small change from the design: computed in `runner/pegg_fit.R` from
+    `runner/data/pegg2025_mnodosa_plots.csv` (cited by the row `pegg_plots_interval_mortality`), not
+    as new rows through `scripts/targets.R`, which reads only the Rhodo- CSV. No values were copied.
+  - The plot table gains a `total_exact` column: FALSE for the two inferred zeros (Saltwater,
+    McClymont Creek). Yarringully's split between visits is read by eye, but its total is exact.
+- **Fit block** in `species/m_nodosa_validation.yaml`:
+  - stage A: Y_dead;
+  - stage B: plots_mean_dead;
+  - stage Bx: plots_mean_dead_exact.
+  Each fits resprout `max_effect` on [0, 1]. The demographic keys are the eight approved priors
+  plus the senescence and juvenile-decline terms. Y_flowering is a held-out check.
+- **Y_flowering is structurally 0** with the fixed two-year resprout window (D3). Resprouts from a
+  fire in model year 2020 recover in 2022 at the earliest, so none can be recovered by Jan 2022
+  (observed 4 of 26 flowering). V5's 13% predates the fixed window. Kept as a check and reported;
+  `resprout_yrs_base` [1, 4] is in the demographic sensitivity.
+- **Benchmark** (1 core): stage A 0.6-0.9 s cold and 0.1 s warm; seven plots 3.0 s cold and 0.4 s
+  warm. 3,000 draws take minutes, not the hour estimated.
 
 ## Decision log
 
@@ -3416,3 +3445,4 @@ Built as approved (`docs/design_shared_fit.md` sections 2, 5 and 7, step 1; T71)
 | 2026-12-22 | T70 | Audit P1-P9 approved (user); shared fit design (docs/design_shared_fit.md) and M. nodosa priors (docs/m_nodosa_priors.md) proposed; no-rust range-end check: all persist, T_g 21-26 yr (window never capped) |
 | 2026-12-22 | T71 | M. nodosa fit: stage A Yarringully (base model), stage B plots' mean, both resprout max_effect alone; no persistent site term (user); share of zero-death plots a check; HAVPlot corroboration; demographic priors written (values unchanged) |
 | 2026-12-22 | T72 | Shared fit step 1: fit block in species/<sp>_validation.yaml (schema), Rhodo- validation files, runner/species_fit.R and runner/fit_species.R; fit_simple.R a wrapper; posteriors and a re-simulated draw identical to the saved ones |
+| 2026-12-22 | T73 | Shared fit step 2: Pegg simulator (runner/pegg_fit.R), M. nodosa fit block (stages A Y_dead, B plots_mean_dead, Bx exact plots); Yarringully in the anchor cell; Y_flowering structurally 0 under the fixed resprout window; 0.4 s per warm 7-plot draw |

@@ -26,14 +26,15 @@ suppressMessages({ for (f in list.files("R", full.names = TRUE)) source(f)
   source("runner/params_utils.R"); source("runner/site_params.R"); source("runner/olney_validation.R")
   source("runner/survey_sites.R"); source("../scripts/targets.R"); source("runner/morris_survey.R")
   source("runner/prior_survey.R"); source("runner/fit_survey.R"); source("runner/abc_waves.R")
-  source("runner/fit_mortality.R"); source("runner/species_fit.R"); source("runner/simple_model.R") })
+  source("runner/fit_mortality.R"); source("runner/species_fit.R"); source("runner/simple_model.R")
+  source("runner/pegg_sites.R"); source("runner/pegg_fit.R") })
 
 fit_species_cli <- function(a, out_root = "results/fit", variant = identity) {
   slug <- a[1]; stage <- a[2]
   root <- normalizePath(".."); spec <- fit_spec(slug, stage, root)
   cfg <- fit_config(spec, root, variant); fac <- morris_factors(cfg$priors)
   zall <- fit_observed(spec, root)
-  tab <- fit_sites_table(cfg); run_fn <- fit_run_fn(spec)
+  tab <- fit_sites_table(cfg); run_fn <- fit_run_fn(spec); design <- fit_design(spec, root)
   out <- file.path(out_root, paste0(slug, "_", stage)); dir.create(out, recursive = TRUE, showWarnings = FALSE)
   cache <- file.path(out_root, "cache", paste0(slug, "_", fit_hash(cfg$params, fac$key)))
   sargs <- list(cache_dir = cache, pool_base = FIT_POOL_BASE)
@@ -43,7 +44,7 @@ fit_species_cli <- function(a, out_root = "results/fit", variant = identity) {
     for (rep in 1:2) {
       t0 <- Sys.time()
       st <- run_fn(slug, cfg$params, morris_values(rep(0.5, nrow(fac)), fac), tab,
-                   observed_targets(slug, root)$design, nseed + 1e6 * FIT_POOL, sargs)
+                   design, nseed + 1e6 * FIT_POOL, sargs)
       message(sprintf("draw %d (%s cache): %.1f s", rep, if (rep == 1) "cold" else "warm",
                       as.numeric(difftime(Sys.time(), t0, units = "secs"))))
     }
@@ -58,9 +59,9 @@ fit_species_cli <- function(a, out_root = "results/fit", variant = identity) {
     warm <- seq_len(min(n, FIT_POOL))
     t0 <- Sys.time()
     run_prior_survey(slug, cfg, tab, results_dir = out, seed = nseed, cores = min(cores, length(warm)),
-                     run_fn = run_fn, units = U[warm, , drop = FALSE], seed_step = 2e5, survey_args = sargs)
+                     design = design, run_fn = run_fn, units = U[warm, , drop = FALSE], seed_step = 2e5, survey_args = sargs)
     if (n > length(warm))
-      run_prior_survey(slug, cfg, tab, results_dir = out, seed = nseed, cores = cores, run_fn = run_fn,
+      run_prior_survey(slug, cfg, tab, results_dir = out, seed = nseed, cores = cores, design = design, run_fn = run_fn,
                        units = U[-warm, , drop = FALSE], offset = length(warm), seed_step = 2e5, survey_args = sargs)
     message("elapsed ", round(difftime(Sys.time(), t0, units = "secs")), " s")
   }
@@ -96,7 +97,8 @@ fit_species_cli <- function(a, out_root = "results/fit", variant = identity) {
       unlink(file.path(out, "check"), recursive = TRUE)
       cargs <- list(cache_dir = cache, pool_base = FIT_CHECK_POOL_BASE, olney = "olney_stand" %in% names(spec$checks))
       pc <- run_prior_survey(slug, cfg, tab, results_dir = file.path(out, "check"), seed = spec$check_seed,
-                             cores = cores, run_fn = run_fn, units = U, seed_step = 2e5, survey_args = cargs)
+                             cores = cores, design = fit_design(spec, root, check = TRUE), run_fn = run_fn,
+                             units = U, seed_step = 2e5, survey_args = cargs)
       zz <- c(zall, spec$checks)
       js <- intersect(names(zz), names(pc))
       qs <- t(vapply(js, function(j) c(obs = unname(zz[j]), stats::quantile(pc[[j]], c(0.1, 0.5, 0.9), na.rm = TRUE),

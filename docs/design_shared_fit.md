@@ -3,7 +3,7 @@
 Status: approved 2026-12-22 with changes to the *M. nodosa* stages (notes T70, T71). Section 3
 gives the approved stages; section 8 records the decisions. The priors are in
 `docs/m_nodosa_priors.md` (approved).
-Build progress: step 1 done (notes T72).
+Build progress: step 1 done (notes T72); step 2 done (notes T73).
 
 ## 1. Aim
 
@@ -96,8 +96,8 @@ design in `scripts/targets.R`):
 - **Corroboration.** Projections from stages A and B are compared with the range-wide plot data
   (HAVPlot), as for the Rhodo- species (`docs/rhodo_average_decline.md` section 6). The data are
   private: numbers stay in `internal/`.
-- **Later, if the checks call for it: explicit variation between sites.** Not designed yet. Any
-  form gets its own design note first (rule 7). The candidates are listed in section 3a.
+- **Explicit variation between sites** is not modelled. The user judged (2026-12-22) that, as for
+  the Rhodo- species, the data cannot tell the hypotheses apart, so they are not pursued now.
 
 **Inferred zeros (audit P8).** Two of the three zero-death plots (Saltwater, McClymont Creek) are
 inferred from "tree deaths in three of the five". A sensitivity run refits stage B on the five
@@ -119,24 +119,6 @@ extra resprout term. That may make zero-death plots nearly impossible.
   as such.
 - It is not a reason to hand-tune background mortality.
 - The demographic sensitivity (priors, P4) then shows how much lower background death would change.
-
-## 3a. Explicit variation between sites: candidates, not proposals
-
-The user set aside a persistent rust level per site (`rust_site_sd`) for *M. nodosa*, as for the
-Rhodo- species: it makes lasting refuges. If the stage B checks show the model's own variation is
-not enough, these are the forms to weigh. Each needs a design note and the user's approval.
-
-1. **More year-to-year variation in rust** (the Beta concentration, C3). Already in the model and
-   never fitted. A low concentration lets some plots meet a mild rust year or two while their
-   resprouts are young, then catch up later. No new structure, and no lasting refuges. The closest
-   to what the Rhodo- species adopted (episodic, not lasting).
-2. **Timing of rust against the post-fire flush.** The same idea tied to the fire: deaths depend
-   on rust being present while the resprouts are young. Would need new structure.
-3. **Plant-side differences between populations** (tolerance or resistance). Lasting, but biological
-   rather than a property of place. The resistance data needed to inform it are unpublished and
-   outside this work (CLAUDE.md rule 1).
-4. **Lower background mortality of adult resprouters** (the known risk above). A demographic
-   question, tested through the demographic priors, not a site effect.
 
 ## 4. One range runner (audit P3)
 
@@ -199,5 +181,6 @@ Each step ends with tests, a notes entry and a commit.
    resprout mortality alone.
 2. **Priors.** Accepted as in `docs/m_nodosa_priors.md`, written into `data/m_nodosa_params.csv`.
 3. **Persistent site effect.** Not used: lasting low-rust sites are as inappropriate here as for
-   the Rhodo- species. Explicit variation between sites may follow later (section 3a).
+   the Rhodo- species. Other forms of variation between sites are not pursued: the data cannot
+   tell them apart.
 4. **Names.** Accepted.
