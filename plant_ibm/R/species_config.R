@@ -133,6 +133,11 @@ coerce_config_value <- function(raw, spec) {
       if (length(v) < 1L || anyNA(v)) return(bad("expected one or more numbers"))
       list(value = as.double(v), error = NULL)
     },
+    character_vector = {
+      v <- unlist(raw)
+      if (!is.character(v) || length(v) < 1L || any(!nzchar(v))) return(bad("expected one or more strings"))
+      list(value = v, error = NULL)
+    },
     integer_vector = {
       v <- if (length(raw) == 0L) numeric(0) else vapply(as.list(unlist(raw)), config_number, numeric(1))
       if (anyNA(v) || any(v != round(v))) return(bad("expected whole numbers"))
@@ -202,7 +207,7 @@ read_settings <- function(schema_block, files, err, csv_of = NULL, species_name 
     f     <- files[[lf$spec$layer]]
     where <- paste0(f$label, "$", paste(lf$path, collapse = "$"))
     e     <- cfg_get(f$data, lf$path)
-    if (is.null(e)) { err(where, "missing"); next }
+    if (is.null(e)) { if (!isTRUE(lf$spec$optional)) err(where, "missing"); next }
     if (!is_setting(e)) { err(where, "expected a mapping with 'value' and 'source' (or 'cite' and 'row')"); next }
     if (!is.null(e$cite)) {
       tab <- if (is.null(csv_of)) NA else csv_of(e$cite)

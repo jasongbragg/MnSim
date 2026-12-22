@@ -4,6 +4,7 @@
 
 source(file.path(proj_root, "runner", "olney_validation.R"))
 source(file.path(proj_root, "runner", "survey_sites.R"))   # loads runner/site_params.R
+source(file.path(proj_root, "runner", "species_fit.R"))
 source(file.path(proj_root, "runner", "simple_model.R"))
 
 test_that("a cached spin-up gives the same stand as the run that wrote it; post-rust seeds vary", {

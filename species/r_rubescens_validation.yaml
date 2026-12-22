@@ -1,0 +1,47 @@
+# species/r_rubescens_validation.yaml
+#
+# Fit set-up of Rhodamnia rubescens (layer V; docs/design_shared_fit.md; notes T70-T72), read by
+# runner/fit_species.R. These are the values runner/simple_model.R held as constants for the
+# average-decline fit (notes T64-T66), moved here unchanged (tests/testthat/test-species-fit.R).
+# The statistics' observed values are calibration_target rows of data/rust_species_params.csv
+# (scripts/targets.R). Each value needs a 'source'.
+
+species: "Rhodamnia rubescens"
+
+fit:
+  simulator:
+    value: "survey"
+    source: "docs/methodological_notes.md T64: simulated site surveys (runner/survey_sites.R)"
+  check_seed:
+    value: 20261222
+    source: "runner/simple_model.R SIMPLE_CHECK_SEED (notes T64)"
+  demog_keys:
+    value: [weibull_lambda, senescence_dose_response__max_effect, senescence_dose_response__half_sat,
+            juv_decline_dose_response__max_effect, R_max, K_half, age_first_flower_mean, sucker_rate,
+            rootstock_hazard_no_canopy]
+    source: "docs/methodological_notes.md T67: demographic and clonal parameters held fixed in the fit"
+  stages:
+    A:
+      seed:
+        value: 20261220
+        source: "runner/simple_model.R SIMPLE_SEED (notes T64)"
+      keys:
+        value: [rust_dose_response__age_floor, rust_lag_half]
+        source: "docs/methodological_notes.md T64, T66: stage A, the adopted projection model"
+      stats:
+        value: [S1_mean_dead, cum_dead_2016]
+        source: "docs/methodological_notes.md T64: means only (user 2026-12-19)"
+    B:
+      seed:
+        value: 20261227
+        source: "runner/fit_simple.R: stage A seed + 7 (notes T65)"
+      keys:
+        value: [rust_dose_response__age_floor, rust_lag_half, rust_lag_site_sd]
+        source: "docs/methodological_notes.md T65: stage B adds the site-varying lag"
+      stats:
+        value: [S1_mean_dead, cum_dead_2016, S1_share_none]
+        source: "docs/methodological_notes.md T65: stage B adds the share of sites with no deaths"
+  checks:
+    olney_stand:
+      value: 0.533
+      source: "Carnegie et al. 2016 Table 2, Olney stand mortality (notes T50; runner/fit_survey.R)"

@@ -3,6 +3,7 @@
 Status: approved 2026-12-22 with changes to the *M. nodosa* stages (notes T70, T71). Section 3
 gives the approved stages; section 8 records the decisions. The priors are in
 `docs/m_nodosa_priors.md` (approved).
+Build progress: step 1 done (notes T72).
 
 ## 1. Aim
 

@@ -21,7 +21,8 @@ user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
   and nomenclature. Phase 8a audit done (`docs/m_nodosa_audit.md`); next, the user's decisions
   on its proposals P1-P9: approved 2026-12-22. Design (`docs/design_shared_fit.md`) and priors
   approved 2026-12-22 (notes T71): stage A fits Yarringully (base model), stage B the plots' mean,
-  no persistent site term. Now building, design section 7, step 1.
+  no persistent site term. Step 1 built (notes T72: fit block, one fit runner); next, step 2,
+  the Pegg simulator.
 - ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
   average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
   demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
@@ -239,11 +240,12 @@ same with the lag on (notes T66, T68).
   range runner, the Pegg simulator; notes T70), and *M. nodosa* priors in `docs/m_nodosa_priors.md`
   (audit P4). Approved 2026-12-22 with the stages changed (notes T71); priors written into
   `data/m_nodosa_params.csv`
-- [ ] [agent] Make the fit runners take a species' statistics from its validation file
+- [x] [agent] Make the fit runners take a species' statistics from its validation file
   (`species/<sp>_validation.yaml`) in place of the Rhodo-specific lists in `runner/simple_model.R`, so
-  one fit runner serves all species. Design note first if it changes model structure (rule 7)
+  one fit runner serves all species. Done 2026-12-22 (notes T72): `runner/fit_species.R`, fit block
 - [ ] [agent] Rename the "simple" runners to say what they are (e.g. the fit and the range runs of
-  a species' file and posterior), keeping the old names as thin wrappers until the docs are updated
+  a species' file and posterior), keeping the old names as thin wrappers until the docs are updated.
+  Fit runner done (T72: `runner/fit_simple.R` wraps `runner/fit_species.R`); range runner in step 4
 
 **8b. Fitting** (ROADMAP Phase 2)
 - [ ] [agent] Refit *M. nodosa* to the seven Pegg plots with the shared ABC (cached spin-up,

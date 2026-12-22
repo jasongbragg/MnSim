@@ -3287,6 +3287,37 @@ explicit heterogeneity across sites".
   - Values are unchanged, so model runs are unchanged (params identical; 37 -> 46 priors).
 - **Names.** `fit_species.R`, `range_species.R`, `species_fit.R` accepted.
 
+**T72. Shared fit, step 1: the fit block and one fit runner** [done, 2026-12-22]
+Built as approved (`docs/design_shared_fit.md` sections 2, 5 and 7, step 1; T71).
+- **Set-up.** The `validation` layer of `config/schema.yaml` gains a `fit` block:
+  - simulator (`survey` or `pegg`) and check seed;
+  - the demographic keys;
+  - stages A, B and Bx (B and Bx optional), each with seed, fitted keys and statistics;
+  - held-out checks with their observed values.
+  The loader accepts optional settings and string vectors.
+- **Rhodo- validation files.** New `species/r_rubescens_validation.yaml` and
+  `species/r_psidioides_validation.yaml` hold the constants of `runner/simple_model.R` unchanged:
+  seeds (stage B = A + 7, as `fit_simple.R` did), keys, statistics and demographic keys. The Olney
+  check value (0.533, T50) moves from code to the *R. rubescens* file.
+- **Code.**
+  - `runner/species_fit.R`: the generic helpers moved from `simple_model.R`, renamed
+    (`survey_run`, `fit_hash`, `fit_sites_table`, `fit_site_params`), plus `fit_spec()`,
+    `fit_config()`, `fit_observed()` and `fit_run_fn()`. `fit_spec()` refuses an unset stage;
+    `fit_config()` refuses keys without priors; `fit_observed()` refuses statistics without targets.
+  - `runner/fit_species.R`: the driver (--sim, --abc, --check, --bench), writing to `results/fit/`,
+    with no variant on the species file.
+  - `runner/fit_simple.R` is now a wrapper: the same driver, writing to `results/fit_simple/`
+    with `simple_variant()`, so the cache hash is as before. `simple_model.R` keeps its constants
+    and the old function names as aliases.
+- **Identity, checked.**
+  - Tests (`test-species-fit.R`): the files equal the constants, and the old-path config, priors and
+    cache hash equal the old `simple_config()`.
+  - Outside the suite: `--abc` on the saved draws gives posteriors identical to the saved ones, for
+    both species and stages, by the old and new paths. Saved draw 1 of *R. psidioides* stage A,
+    re-simulated by both paths, gives identical statistics (56 s cold).
+- **Not yet.** The `pegg` simulator and the *M. nodosa* fit block (step 2), and the range runner
+  (step 4). `range_simple.R` is unchanged.
+
 ## Decision log
 
 | Date | ID | Decision |
@@ -3384,3 +3415,4 @@ explicit heterogeneity across sites".
 | 2026-12-21 | T69 | M. nodosa audit (docs/m_nodosa_audit.md): names already common; differences in targets, fitting route, projection draws, demographic priors; Pegg plots cannot test the exposure lag; plan proceeds without per-tree Pegg data (user) |
 | 2026-12-22 | T70 | Audit P1-P9 approved (user); shared fit design (docs/design_shared_fit.md) and M. nodosa priors (docs/m_nodosa_priors.md) proposed; no-rust range-end check: all persist, T_g 21-26 yr (window never capped) |
 | 2026-12-22 | T71 | M. nodosa fit: stage A Yarringully (base model), stage B plots' mean, both resprout max_effect alone; no persistent site term (user); share of zero-death plots a check; HAVPlot corroboration; demographic priors written (values unchanged) |
+| 2026-12-22 | T72 | Shared fit step 1: fit block in species/<sp>_validation.yaml (schema), Rhodo- validation files, runner/species_fit.R and runner/fit_species.R; fit_simple.R a wrapper; posteriors and a re-simulated draw identical to the saved ones |
