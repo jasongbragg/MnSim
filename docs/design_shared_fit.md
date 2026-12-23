@@ -4,7 +4,7 @@ Status: approved 2026-12-22 with changes to the *M. nodosa* stages (notes T70, T
 gives the approved stages; section 8 records the decisions. The priors are in
 `docs/m_nodosa_priors.md` (approved).
 Build progress: step 1 done (notes T72); step 2 done (notes T73); step 3 fits done (notes T74);
-step 4 range runner and projections done (notes T75), except the HAVPlot comparison (data in `private/`).
+step 4 range runner, projections and HAVPlot corroboration done (notes T75).
 
 ## 1. Aim
 

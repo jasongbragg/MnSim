@@ -25,7 +25,7 @@ user 2026-12-21); `main` has not moved since the branch point (2026-11-05).
   simulator, fits: stage A max_effect 0.57, B 0.34). Step 4 done (notes T75: `runner/range_species.R`;
   projections about 66% VU, 27% EN, median decline 48% for every stage). **Open for the user:** the
   decline is set by the unfitted adult rust hazard (`age_floor`), not the fitted term; how to treat
-  it (PLAN 8b), and the HAVPlot comparison (data in `private/`).
+  it (PLAN 8b). HAVPlot corroboration done (numbers in `internal/` only).
 - ***R. rubescens* and *R. psidioides*** are done to the point of a final formula: the
   average-decline model (*M. nodosa* disease triangle x exposure lag, 2 fitted parameters,
   demography and fire fixed), notes T64-T66. Read `docs/rhodo_average_decline.md` first, then
@@ -269,9 +269,9 @@ same with the lag on (notes T66, T68).
 - [x] [both] Between-site variation (ROADMAP item). Decided 2026-12-22 (user, notes T71): no
   persistent site effect and no other explicit form, as for the Rhodo- species; the data cannot
   tell the hypotheses apart. The stage B check on zero-death plots is reported as a finding
-- [ ] [agent] Compare the stage A and B projections with the range-wide plot data (HAVPlot), as for
-  the Rhodo- species; numbers stay in `internal/`. **Left to the user (2026-12-23, notes T75):** the
-  plot data are in `private/`, which the agent does not read
+- [x] [agent] Compare the stage A and B projections with the range-wide plot data (HAVPlot), as for
+  the Rhodo- species; numbers stay in `internal/`. Done 2026-12-23 (notes T75; numbers in
+  `internal/` only)
 - [ ] [you] Per-tree data from G. Pegg (requested Nov 2026): **delayed and may not arrive (user
   2026-12-21). Plan without them.** The fit, the projections and the write-up use the plot-level
   table already in hand. The write-up names the per-tree data as a gap: what they would resolve

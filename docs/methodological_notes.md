@@ -3448,8 +3448,12 @@ Design step 4 (`docs/design_shared_fit.md` section 4).
   constrains a term that hardly moves the projection. The Pegg deaths also include `age_floor`
   deaths (part of the background death measured in T74), so the two are not separable from
   Yarringully alone. This is a question for the user; nothing is changed here (rule 7).
-- **Not done.** The HAVPlot comparison needs plot data held in `private/`, which the agent does
-  not read (rule 1). It is left to the user.
+- **HAVPlot corroboration** (2026-12-23, at the user's request). Stages A and B, and A with the
+  age hazard on its priors, were compared with the range-wide plot data. The comparison covered
+  overall occupancy and the post-fire contrast, using the method of the Rhodo- comparison. Private:
+  scripts and numbers are in `internal/` only. HAVPlot is used as corroboration, not validation:
+  the targets were known before the run. (An earlier draft of this entry said the data were in
+  `private/`. They are not.)
 
 ## Decision log
 
@@ -3551,4 +3555,4 @@ Design step 4 (`docs/design_shared_fit.md` section 4).
 | 2026-12-22 | T72 | Shared fit step 1: fit block in species/<sp>_validation.yaml (schema), Rhodo- validation files, runner/species_fit.R and runner/fit_species.R; fit_simple.R a wrapper; posteriors and a re-simulated draw identical to the saved ones |
 | 2026-12-22 | T73 | Shared fit step 2: Pegg simulator (runner/pegg_fit.R), M. nodosa fit block (stages A Y_dead, B plots_mean_dead, Bx exact plots); Yarringully in the anchor cell; Y_flowering structurally 0 under the fixed resprout window; 0.4 s per warm 7-plot draw |
 | 2026-12-22 | T74 | M. nodosa fitted by ABC: resprout max_effect A 0.57 (0.42-0.72; agrees with V4 0.53), B 0.34 (0.28-0.43), Bx 0.47; zero-death plots not reproduced (<1% of checks); background death alone allows them |
-| 2026-12-23 | T75 | Range runner (runner/range_species.R); single-key posterior bug in plan_range_run fixed (M. nodosa only); M. nodosa A/B/Bx about 66% VU, 27% EN, 3-6% CR, median decline 48%, insensitive to stage, lag and fire exposure; decline set by the unfitted age-dependent rust hazard (age_floor, age_peak): drawn on priors, 54% EN, 25% CR; question to the user |
+| 2026-12-23 | T75 | Range runner (runner/range_species.R); single-key posterior bug in plan_range_run fixed (M. nodosa only); HAVPlot corroboration done (private, internal/ only); M. nodosa A/B/Bx about 66% VU, 27% EN, 3-6% CR, median decline 48%, insensitive to stage, lag and fire exposure; decline set by the unfitted age-dependent rust hazard (age_floor, age_peak): drawn on priors, 54% EN, 25% CR; question to the user |
