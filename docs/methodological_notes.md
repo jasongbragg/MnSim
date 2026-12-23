@@ -3453,7 +3453,9 @@ Design step 4 (`docs/design_shared_fit.md` section 4).
   overall occupancy and the post-fire contrast, using the method of the Rhodo- comparison. Private:
   scripts and numbers are in `internal/` only. HAVPlot is used as corroboration, not validation:
   the targets were known before the run. (An earlier draft of this entry said the data were in
-  `private/`. They are not.)
+  `private/`. They are not.) In place of a fit to HAVPlot (user, 2026-12-23), a bracket with
+  `max_effect` fixed at 0 and 1 was run the same way, to see what the model can reach; results
+  in `internal/` only.
 
 ## Decision log
 
